@@ -145,7 +145,7 @@ def main():
     if not skill:
         print("ERROR: could not detect skill name; pass --skill <name>.")
         return 2
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from config_paths import companion_root
     out = a.out or companion_root()
     if not out:
@@ -179,7 +179,7 @@ def main():
     print("  1) For each tool: create tools/<slug>/{claude.json.template,env.template} and")
     print("     secrets/<slug>.env with real values (gitignored).")
     print("  2) export %s=%s   (or use the default path)" % (env_var(skill), out))
-    print("  3) python scripts/verify_config.py   # doctor: confirms the config is ready")
+    print("  3) python skills/market-intel/scripts/verify_config.py   # doctor: confirms the config is ready")
     return 0
 
 

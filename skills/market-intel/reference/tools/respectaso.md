@@ -15,7 +15,7 @@ Self-host from the repo (no MCP package, no hosted service):
 git clone https://github.com/respectlytics/respectaso
 cd respectaso && pip install -r requirements.txt
 ```
-Run its CLI/scripts locally; wrap in a thin MCP if you want it callable as a tool. See `reference/install-guide.md` for route-④ self-host + Python ≥3.10/uv prereqs and Windows notes; confirm the current install steps in `reference/volatile/pricing-install.md` → seo-keywords. ⚠ **AGPL-3.0**, if you host it as a network service, the copyleft obligations attach; keep it internal/self-use to avoid distribution requirements.
+Run its CLI/scripts locally; wrap in a thin MCP if you want it callable as a tool. See `reference/install-guide.md` for route-④ self-host + Python ≥3.10/uv prereqs and Windows notes; confirm the current install steps in `reference/pricing-install.md` → seo-keywords. ⚠ **AGPL-3.0**, if you host it as a network service, the copyleft obligations attach; keep it internal/self-use to avoid distribution requirements.
 
 ## Auth / keys
 None, it rides the **free, no-key iTunes Search API**, so there's no account, token, or paid tier. No secret-hygiene concern (nothing to leak). The "cost" is purely your own compute + the iTunes API's informal rate limits.

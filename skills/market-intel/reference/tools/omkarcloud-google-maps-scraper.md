@@ -22,7 +22,7 @@ Requires Google Chrome installed. An unknown-publisher warning is not proof of s
 do not bypass it or add firewall permissions merely because this card names the app.
 Confirm any permission is necessary for the intended operation. Headless/automation users can evaluate the separate REST
 **Google Maps Extractor API** (omkar.cloud/tools/google-maps-extractor-api, 200/mo free) instead of the
-GUI. See `reference/volatile/pricing-install.md` → leadgen-crm and `reference/install-guide.md` (L0
+GUI. See `reference/pricing-install.md` → leadgen-crm and `reference/install-guide.md` (L0
 route-④ mechanics). No MCP, so nothing to add to `~/.claude.json`.
 
 ## Auth / keys

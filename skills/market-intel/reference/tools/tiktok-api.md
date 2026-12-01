@@ -16,7 +16,7 @@ coverage use NanmiCoder/MediaCrawler ④ (抖音 + 6 more platforms).
 ## Install
 `pip install TikTokApi` then `python -m playwright install` (it needs a Playwright browser to sign
 requests). No ready MCP, wrap in a script. Windows: Playwright works but install the browser binary
-first. Volatile line: `reference/volatile/pricing-install.md` → browser-automation.
+first. Volatile line: `reference/pricing-install.md` → browser-automation.
 
 ## Auth / keys
 No API key. It needs a **`ms_token`** cookie value (grabbed from a logged-in/visiting browser) passed

@@ -26,7 +26,7 @@ Checks (the real failure modes of an unattended LLM refresh):
   AUDIT    (WARN) new source rows added with no independent cross-model audit line in the CHANGELOG
            (`AUDIT: <model> verdict=<pass|hold>`) — P4 editor!=verifier; WARN-tier launch, BLOCK later
 
-Usage: python tools/verify_matrix.py [--no-net] [--no-cache] [--base main]
+Usage: python skills/market-intel/scripts/verify_matrix.py [--no-net] [--no-cache] [--base main]
 Default cache persistence requires the PRIVATE companion. Use --no-cache to skip
 cache reads and writes intentionally while retaining current network checks.
 Run from the repo root (~/market-intel).
@@ -39,12 +39,12 @@ from private_cache import GH_CACHE_PATH, load_cache, prepare_write, save_entries
 from private_inventory import InventoryError
 from human_review import REVIEW_ENV, ReviewError, load_review
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SKILL = os.path.join(ROOT, "skills", "market-intel")
 REF = os.path.join(SKILL, "reference")
 DOMAINS = os.path.join(REF, "domains")
 INDEX = os.path.join(REF, "sources-index.md")
-PRICING = os.path.join(REF, "volatile", "pricing-install.md")
+PRICING = os.path.join(REF, "pricing-install.md")
 SKILLMD = os.path.join(SKILL, "SKILL.md")
 TOOLS_DIR = os.path.join(REF, "tools")
 TOOLS_INDEX = os.path.join(TOOLS_DIR, "index.md")
@@ -260,7 +260,7 @@ for txt in shard_text.values():
 # file exists to record. Its own header already binds it to C1 (real gh-api values at the noted
 # date). Scope is decided by whether a claim asserts a CURRENT value, not by where the glyph is.
 STAR_SCAN = ([("domains/%s.md" % d, t) for d, t in sorted(shard_text.items())]
-             + ([("volatile/pricing-install.md", read(PRICING))] if os.path.exists(PRICING) else [])
+             + ([("pricing-install.md", read(PRICING))] if os.path.exists(PRICING) else [])
              + ([("tools/index.md", tools_idx)] if tools_idx else [])
              + [("tools/%s.md" % s, t) for s, t in sorted(tool_docs_text.items())])
 star_pairs, star_unpaired, star_rows = [], [], 0
@@ -486,7 +486,7 @@ def _validated_dates(sections, label, *, historical=False):
 
 fresh_documents = {f"domains/{domain}.md": text for domain, text in shard_text.items()}
 fresh_documents.update({f"tools/{slug}.md": text for slug, text in tool_docs_text.items()})
-for relative, path in (("volatile/pricing-install.md", PRICING), ("install-guide.md", INSTALL_GUIDE)):
+for relative, path in (("pricing-install.md", PRICING), ("install-guide.md", INSTALL_GUIDE)):
     if os.path.isfile(path):
         fresh_documents[relative] = read(path)
 

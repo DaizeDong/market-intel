@@ -26,7 +26,7 @@ pip install -U "staffspy[browser]"
 ```
 Or latest from source: `pip install "git+https://github.com/cullenwatson/StaffSpy.git#egg=staffspy[browser]"`.
 Python ≥ 3.10. Library only, no MCP server, nothing added to `~/.claude.json`. See
-`reference/volatile/pricing-install.md` → leadgen-crm and `reference/install-guide.md` (route-④
+`reference/pricing-install.md` → leadgen-crm and `reference/install-guide.md` (route-④
 self-host mechanics + throwaway-account/proxy note).
 
 ## Auth / keys
@@ -39,7 +39,7 @@ do not echo the LinkedIn password or solver key into the transcript; have the US
 
 ## Usage and PRIVATE runtime paths
 Before any real run, resolve the full consumer checkout and use
-`tools/private_inventory.py`'s `resolve_destination(path=...)` for individual
+`skills/market-intel/scripts/private_inventory.py`'s `resolve_destination(path=...)` for individual
 config/output files and `resolve_directory(path=...)` for existing runtime or
 browser-profile directories. Pass the final absolute path. Each check resolves the
 containing Git worktree, including a repository rooted at the directory itself,

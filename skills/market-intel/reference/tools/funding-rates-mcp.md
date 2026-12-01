@@ -16,7 +16,7 @@ No HTTP transport, stdio only, so it's clone + run locally (flaky on Windows; pr
 ```
 git clone https://github.com/kukapay/funding-rates-mcp && cd funding-rates-mcp && uv sync
 ```
-Then register stdio: `command: uv`, `args: ["--directory", "/abs/path/funding-rates-mcp", "run", "funding-rates-mcp"]`. Restart / `/mcp` reconnect before use. Exact line: `reference/volatile/pricing-install.md` → crypto-defi.
+Then register stdio: `command: uv`, `args: ["--directory", "/abs/path/funding-rates-mcp", "run", "funding-rates-mcp"]`. Restart / `/mcp` reconnect before use. Exact line: `reference/pricing-install.md` → crypto-defi.
 
 ## Auth / keys
 None, it reads public funding endpoints, no key, no secret-hygiene step. (No `claude mcp add` key-leak concern here.)

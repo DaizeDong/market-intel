@@ -17,7 +17,7 @@ lower legal risk), not this. LinkedIn cookie-scraping (joeyism / PhantomBuster c
 ## Install
 `pip install linkedin-scraper` + a Selenium-driven Chrome/ChromeDriver. No MCP, call it as a Python
 lib from a script. Supply a logged-in LinkedIn session (cookie/credentials). Volatile line:
-`reference/volatile/pricing-install.md` → leadgen-crm (and browser-automation row). Prereqs (Chrome,
+`reference/pricing-install.md` → leadgen-crm (and browser-automation row). Prereqs (Chrome,
 driver, proxy pool): `reference/install-guide.md`. Route-④ → free software, proxies are the hidden cost.
 
 ## Auth / keys

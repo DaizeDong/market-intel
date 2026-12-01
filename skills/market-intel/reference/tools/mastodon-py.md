@@ -15,7 +15,7 @@ multi-platform aggregator (Buffer/Blotato/Postiz/Typefully) when you need Mastod
 networks in one call.
 
 ## Install
-`pip install Mastodon.py` (note the capital M and the `.py`). It is a **library, not an MCP**, no `claude mcp add`; the agent drives it from a Python script. Exact line: `reference/volatile/pricing-install.md → browser-automation` ("Mastodon: `pip install Mastodon.py`"). No transport/restart concerns. L0 mechanics: `reference/install-guide.md`.
+`pip install Mastodon.py` (note the capital M and the `.py`). It is a **library, not an MCP**, no `claude mcp add`; the agent drives it from a Python script. Exact line: `reference/pricing-install.md → browser-automation` ("Mastodon: `pip install Mastodon.py`"). No transport/restart concerns. L0 mechanics: `reference/install-guide.md`.
 
 ## Auth / keys
 Register an app on your instance to get client id/secret (`Mastodon.create_app(...)` once, or the

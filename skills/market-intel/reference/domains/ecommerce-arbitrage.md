@@ -31,4 +31,4 @@ route for live prices + self-built tracking; pay for Keepa only when you need ye
 any tool are *estimates*, cross-check, differences can be multiples. Amazon anti-bot is strong →
 proxies needed at scale (software free, proxies aren't).
 
-**Install guidance:** `reference/volatile/pricing-install.md` → ecommerce-arbitrage.
+**Install guidance:** `reference/pricing-install.md` → ecommerce-arbitrage.

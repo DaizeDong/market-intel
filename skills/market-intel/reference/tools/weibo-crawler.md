@@ -16,7 +16,7 @@ A focused crawler for **微博 (Weibo)**: pull a given user's posts (text, image
 
 ## Install in a PRIVATE runtime checkout
 Before any real run, resolve the full consumer checkout and use
-`tools/private_inventory.py`'s `resolve_destination(path=...)` for individual
+`skills/market-intel/scripts/private_inventory.py`'s `resolve_destination(path=...)` for individual
 config/output files and `resolve_directory(path=...)` for existing runtime or
 browser-profile directories. Pass the final absolute path. Each check resolves the
 containing Git worktree, including a repository rooted at the directory itself,

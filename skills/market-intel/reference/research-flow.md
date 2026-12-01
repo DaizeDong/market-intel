@@ -140,7 +140,7 @@ matrix, risks & counter-evidence, then the **Coverage-gaps** ledger, which makes
 
 ## 9. Close the loop (optional, cheap)
 
-Record one line per source actually touched in the live-run ledger with `tools/incident_helper.py` (reuses guardrail verdicts;
+Record one line per source actually touched in the live-run ledger with `skills/market-intel/scripts/incident_helper.py` (reuses guardrail verdicts;
 near-zero extra cost). This is the highest-value error signal for the next refresh sweep, a source
 flagged `dead` in real use auto-nominates for the deletion path.
 

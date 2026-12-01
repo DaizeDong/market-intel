@@ -19,7 +19,7 @@ Cache: github checks share the PRIVATE companion's cache/gh-api-cache.json (veri
 re-verdicts on read because verify_matrix WARNs >12mo stale, L0 BLOCKs it).
 HTTP/npm/pypi use its cache/l0-cache.json (7-day TTL, keyed by URL/pkg).
 
-CLI: python tools/l0_verify.py --url <url> [--type <type>]
+CLI: python skills/market-intel/scripts/l0_verify.py --url <url> [--type <type>]
      exit 0 if PASS, 1 if BLOCK, 2 if UNCERTAIN.
 Run with --live-selftest to check historical expectations against live sites.
 """
@@ -33,7 +33,7 @@ from github_activity import months_old
 from private_cache import GH_CACHE_PATH, L0_CACHE_PATH, load_cache, prepare_write, save_entries
 from private_inventory import InventoryError
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 CACHE_TTL_DAYS = 7
 STALE_MONTHS = 12
 HTTP_TIMEOUT = 10

@@ -19,7 +19,7 @@ standing, say so explicitly and use the fallbacks below rather than asserting a 
 
 ## Install
 N/A, nothing to install; the endpoint is dead. (Kept here so the router doesn't re-attempt it.)
-See `reference/volatile/pricing-install.md#frontier-research` (marked DEAD) and `reference/install-guide.md`.
+See `reference/pricing-install.md#frontier-research` (marked DEAD) and `reference/install-guide.md`.
 
 ## Auth / keys
 N/A (no key was ever required; the API is gone). Not a key-bearing tool.

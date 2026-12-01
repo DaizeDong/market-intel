@@ -13,9 +13,9 @@ This is a DRAFT helper, not a gate. By design:
 the mechanism here is "force human review before any artifact lands." Apply ≠ commit.
 
 Usage:
-  python tools/incident_helper.py "<natural language incident description>"
-  python tools/incident_helper.py --apply "<...>"
-  python tools/incident_helper.py --slug funding-rates-mcp --outcome dead \\
+  python skills/market-intel/scripts/incident_helper.py "<natural language incident description>"
+  python skills/market-intel/scripts/incident_helper.py --apply "<...>"
+  python skills/market-intel/scripts/incident_helper.py --slug funding-rates-mcp --outcome dead \\
       --detail "gh api 404 since 2025-04" --domain crypto-defi [--d-code D-404]
 
 Exit codes:
@@ -49,7 +49,7 @@ import private_inventory  # noqa: E402
 from ledger_schema import OUTCOMES
 from document_io import read_document, replace_document
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SKILL = "market-intel"
 LIVE_RUNS_LANES = "metrics/live-runs.jsonl.d"
 

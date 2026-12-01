@@ -43,5 +43,5 @@ Semantic Scholar's free key only lifts rate limits. For deep multi-paper synthes
 lit-review here. Discover `research-lit` and read its installed instructions before delegating;
 if absent, follow the setup/verified-alternative guidance in [its card](../tools/research-lit-skill.md).
 
-**Install guidance:** `reference/volatile/pricing-install.md` → frontier-research (most are
+**Install guidance:** `reference/pricing-install.md` → frontier-research (most are
 free/no-key).

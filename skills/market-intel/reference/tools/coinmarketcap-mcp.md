@@ -10,7 +10,7 @@
 Quotes, technical-analysis indicators, derivatives data, and **market narratives/categories** over the CoinMarketCap Pro dataset. **Decision rule:** pick CMC when you specifically need its narrative/category framing, derivatives quotes, or TA indicators, i.e. when CoinGecko's plain price/market data isn't enough. For routine read-only price/volume and on-chain DEX history, **CoinGecko MCP is the default** (keyless, higher free throughput). Treat CMC as the complementary "quotes + narratives" leg, not the first stop.
 
 ## Install
-Official MCP, **needs a free Basic key** (bearer/header). Exact, time-stamped command + key form: `reference/volatile/pricing-install.md → crypto-defi` and the shard line ("free Basic now 50/min + 15k credits/mo; x402 pay-per-call"). Prefer HTTP transport on Windows. L0 mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
+Official MCP, **needs a free Basic key** (bearer/header). Exact, time-stamped command + key form: `reference/pricing-install.md → crypto-defi` and the shard line ("free Basic now 50/min + 15k credits/mo; x402 pay-per-call"). Prefer HTTP transport on Windows. L0 mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 Free Basic key from the CoinMarketCap Pro dashboard (pro.coinmarketcap.com → API key). **Secret hygiene (key-bearing):** USER supplies the key; never echo it; edit `~/.claude.json` directly from clipboard rather than `claude mcp add` (which echoes the header/URL with the key), and never `browser_snapshot` the key page. One line + full rules: `reference/install-guide.md`.

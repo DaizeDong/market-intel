@@ -38,4 +38,4 @@ When the calculus is "I will burn engineer-weeks fighting CAPTCHAs and proxy ban
 clean dataset," and ④ feels like more work than payoff, reach for brokerage. Bright Data DaaS is the
 broad-stroke pick; datarade marketplace for niche/geo-specific data.
 
-**Install guidance:** `reference/volatile/pricing-install.md` → web-scraping.
+**Install guidance:** `reference/pricing-install.md` → web-scraping.

@@ -16,7 +16,7 @@ Use citation *velocity* (recent citations) over raw count for new work, and over
 ## Install
 REST works with no key: `https://api.semanticscholar.org/graph/v1/...`. For the MCP, search the registries
 (smithery.ai / glama.ai) for "semantic-scholar mcp", or discover the `semantic-scholar` skill in the active host.
-Exact line: `reference/volatile/pricing-install.md#frontier-research`. L0 mechanics: `reference/install-guide.md`.
+Exact line: `reference/pricing-install.md#frontier-research`. L0 mechanics: `reference/install-guide.md`.
 Read installed skill instructions and verify the selected operation before using it. Any model or external-agent work uses installed `llmcall` with current defaults, including `mode="agent"` for agent work.
 
 ## Auth / keys

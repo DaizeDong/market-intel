@@ -13,7 +13,7 @@ alphaXiv layers a **discussion/comment thread and an LLM-optimized summary** on 
 No MCP to add. Two routes:
 1. **Optional skill:** check the active host's skill catalog for `alphaxiv` and read its installed instructions before invoking it with an arXiv/alphaXiv URL or ID. Market-intel does not bundle or install it. If absent, report the setup gap and use the verified browser route below or a verified arXiv read operation; do not assume a sibling skill is installed.
 2. **Browser:** drive https://www.alphaxiv.org with the **playwright MCP** (available only after current-session operation verification), navigate to the paper, read the summary + comments from the DOM.
-See `reference/install-guide.md` → "④ browser / act-like-human" and `reference/volatile/pricing-install.md` → frontier-research.
+See `reference/install-guide.md` → "④ browser / act-like-human" and `reference/pricing-install.md` → frontier-research.
 
 ## Auth / keys
 None for reading, public site. (Posting a comment would need an account; for read/summarize you need no key. No secret-hygiene concern.)

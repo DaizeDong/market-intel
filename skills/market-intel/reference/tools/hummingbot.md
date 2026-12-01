@@ -39,7 +39,7 @@ the installed version cannot redirect any writer.
 
 Choose core/API installation instructions from the current upstream version. Start configured
 services only after private persistence is established and the selected host is verified.
-See `reference/volatile/pricing-install.md` → crypto-defi for dated setup prerequisites.
+See `reference/pricing-install.md` → crypto-defi for dated setup prerequisites.
 
 ## Auth / keys
 Exchange API keys belong in **Hummingbot's own encrypted keystore** in the private runtime. The

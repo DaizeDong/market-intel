@@ -10,7 +10,7 @@
 Multi-asset market data: realtime + historical quotes across stocks, ETFs, forex, and crypto, plus technical indicators, via REST/WebSocket and an official MCP. **Decision rule:** pick Twelve Data over Finnhub when you want **broad multi-asset realtime** (forex/crypto alongside US equities) on a free key, its free tier includes realtime US equities/ETFs and realtime forex/crypto. Finnhub wins on rate (60/min vs 8/min) and alt-data; Twelve Data wins on asset breadth and built-in indicators. For deep history / heavy volume, step up to Polygon.
 
 ## Install
-Official Twelve Data MCP (key-bearing). Exact, time-stamped command: `reference/volatile/pricing-install.md → finance-markets` (shard line: "Twelve Data free 800/day"). L0 mechanics (prefer HTTP transport on Windows): `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
+Official Twelve Data MCP (key-bearing). Exact, time-stamped command: `reference/pricing-install.md → finance-markets` (shard line: "Twelve Data free 800/day"). L0 mechanics (prefer HTTP transport on Windows): `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 Free API key from twelvedata.com (Basic plan, no card). **Secret hygiene (key-bearing):** USER supplies the key via the env/`-e` form; never echo it; edit `~/.claude.json` directly rather than `claude mcp add` (which echoes args), and never `browser_snapshot` the key page. One line + full rules: `reference/install-guide.md`.

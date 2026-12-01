@@ -14,7 +14,7 @@ No MCP, no local install. Use one of two integration shapes:
 1. **Read-only research** (the market-intel use case), call the REST API directly. Index of endpoints + the `llms.txt` agent-friendly catalog at https://docs.barker.money. Plain `curl`, no key claimed for read paths (verify on docs before bulk use).
 2. **Embed / vault execution** (out of scope for research; user-facing only), iframe widget or partner-deployed `BarkerEngine` ERC-4626 contract on Base / Arbitrum / Ethereum / BNB. Not relevant for fact-finding runs.
 
-No transport / OS quirks (pure HTTPS REST). See L1 line in `reference/volatile/pricing-install.md` → crypto-defi; L0 mechanics in `reference/install-guide.md` only if/when an official MCP ships.
+No transport / OS quirks (pure HTTPS REST). See L1 line in `reference/pricing-install.md` → crypto-defi; L0 mechanics in `reference/install-guide.md` only if/when an official MCP ships.
 
 ## Auth / keys
 No key documented for the public read surface as of the verification date. **Verify in https://docs.barker.money/llms.txt before bulk pulling**, closed-source SaaS quietly add rate limits or auth gates. If a key gets introduced later, treat it as Bearer-token shaped and follow the standard `install-guide.md` secret hygiene (no `claude mcp add` echo, clipboard-only capture).

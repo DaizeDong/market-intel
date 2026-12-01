@@ -10,7 +10,7 @@
 A **custom anti-fingerprint Firefox build** that spoofs at the C++/browser level (navigator, screen, fonts, WebGL, locale, timezone), the **strongest fingerprint spoofing** in the domain. Driven via a Playwright-compatible Python API. **Pick it when nodriver/patchright still get fingerprint-blocked** and the wall is detection-by-fingerprint rather than IP. Sibling: jo-inc/camofox-browser adds a REST API + plugin over the same base. Try the cheaper Chrome-based escalations (nodriver/patchright) first; camoufox is the heavy hammer.
 
 ## Install
-`pip install camoufox[geoip]` then `camoufox fetch` (downloads the patched Firefox). Python ≥3.10. Not an MCP, call from a short Python harness using its Playwright-style API. L1 line: `reference/volatile/pricing-install.md#browser-automation`. On Windows prefer a clean venv; the `fetch` step pulls a large binary (see `install-guide.md` Windows notes).
+`pip install camoufox[geoip]` then `camoufox fetch` (downloads the patched Firefox). Python ≥3.10. Not an MCP, call from a short Python harness using its Playwright-style API. L1 line: `reference/pricing-install.md#browser-automation`. On Windows prefer a clean venv; the `fetch` step pulls a large binary (see `install-guide.md` Windows notes).
 
 ## Auth / keys
 No service key. Target-site auth = cookies/logged-in storage state you supply. No LLM key needed. Not key-bearing. (It can inject a coordinated geolocation+locale+timezone+proxy bundle so your fingerprint and IP geography agree, set these together, not piecemeal.)

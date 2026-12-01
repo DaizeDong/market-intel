@@ -17,7 +17,7 @@ you need person-level enrichment/ICP that Maps can't give.
 ## Install
 Go CLI, `git clone` + `go run`/build, or the prebuilt binary / Docker per the repo. Self-host, no
 MCP, drive it from a script. No login required (public data), proxies only matter at scale. Volatile
-line: `reference/volatile/pricing-install.md` → leadgen-crm (and browser-automation B2B-leads row).
+line: `reference/pricing-install.md` → leadgen-crm (and browser-automation B2B-leads row).
 Prereqs: `reference/install-guide.md`. Route-④ → free software; proxies are the hidden cost.
 
 ## Auth / keys

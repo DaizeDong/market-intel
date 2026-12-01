@@ -11,7 +11,7 @@ SearXNG is a self-hosted privacy meta-search engine that aggregates dozens of up
 
 ## Install
 Self-host via Docker (no MCP package). First resolve and verify a PRIVATE companion runtime directory through the configured DATA resolver. Bind that absolute private directory to `/etc/searxng`, and keep logs and search outputs in PRIVATE versioned DATA. Do not use a caller-relative checkout directory or start the service until the destination and upstream persistence settings are confirmed. Follow the installed version's Docker instructions and bind its local listener only where needed.
-Then enable JSON output: in `settings.yml` add `json` under `search.formats:` (it's off by default), and restart. Query: `http://localhost:8080/search?q=<kw>&format=json`. No MCP transport, call the URL from playwright MCP / Bash / an HTTP-wrapper MCP. See `reference/install-guide.md` for the route-④ self-host prerequisites (Docker) and Windows notes. Exact command may drift, confirm in `reference/volatile/pricing-install.md` → seo-keywords.
+Then enable JSON output: in `settings.yml` add `json` under `search.formats:` (it's off by default), and restart. Query: `http://localhost:8080/search?q=<kw>&format=json`. No MCP transport, call the URL from playwright MCP / Bash / an HTTP-wrapper MCP. See `reference/install-guide.md` for the route-④ self-host prerequisites (Docker) and Windows notes. Exact command may drift, confirm in `reference/pricing-install.md` → seo-keywords.
 
 ## Auth / keys
 No account or API key is required for basic self-hosted search. Queries, logs, results and any configured proxy credentials can still be private; keep them in the PRIVATE runtime and credential stores.

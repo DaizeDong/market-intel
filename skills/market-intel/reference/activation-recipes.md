@@ -17,5 +17,5 @@ Installed packages and saved configuration alone do not establish readiness.
 
 A real setup checklist can be stored as `reports/setup-state.md` below the verified
 PRIVATE DATA directory. Resolve and validate the destination with the existing
-`tools/private_inventory.py` writer before creating it. Never recreate the retired
+`skills/market-intel/scripts/private_inventory.py` writer before creating it. Never recreate the retired
 public `remaining-tools.md` runtime report or use a repository-local fallback.

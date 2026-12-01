@@ -5,7 +5,7 @@ setup (an MCP server, an API key, or a cloned OSS repo). This file holds the *me
 to everything*; the exact per-tool command + price lives one level down.
 
 > ⚠️ Commands and prices rot. This file holds stable **mechanics**; the volatile exact commands live
-> in `reference/volatile/pricing-install.md` (time-stamped, verify against the official site before
+> in `reference/pricing-install.md` (time-stamped, verify against the official site before
 > running). A newly added MCP only takes effect **after a session restart / `/mcp` reconnect**.
 
 ## The three levels, where to look
@@ -13,7 +13,7 @@ to everything*; the exact per-tool command + price lives one level down.
 | level | file | holds |
 |---|---|---|
 | **L0 overview** (this file) | `reference/install-guide.md` | prerequisites, MCP transport types, the `add` mechanics, secret hygiene, Windows notes, how to verify |
-| **L1 per-domain** | `reference/volatile/pricing-install.md` (+ each `domains/<domain>.md` "Install guidance" line) | the exact install command + price for every source, grouped by domain |
+| **L1 per-domain** | `reference/pricing-install.md` (+ each `domains/<domain>.md` "Install guidance" line) | the exact install command + price for every source, grouped by domain |
 | **L2 per-tool** | `reference/tools/<slug>.md` → `## Install` | exact steps + auth + gotchas for one specific tool. Find the slug in `reference/tools/index.md` |
 | **L3a ops state, overview** | `reference/companion-config-repo.md` | the recommended pattern + tutorial for managing **your** install state in a per-user private companion repo separate from this public matrix |
 | **L3b ops state, formal spec** | `reference/companion-config-spec.md` (version 1) | machine-readable contract: discovery convention, `registry.json` schema, template formats, conformance checklist. What skills + tooling actually consume. |

@@ -18,7 +18,7 @@ to stand up. PDL is the "I have 50k rows to enrich and a script" choice, not the
 endpoints from a small script (Python SDK `pip install peopledatalabs`, or raw HTTPS). There is no
 `claude mcp add` step; this is the route-① "self-wrap" pattern. L0 mechanics (key hygiene, where the
 key lives) still apply, see `reference/install-guide.md`; domain context in
-`reference/volatile/pricing-install.md#leadgen-crm`.
+`reference/pricing-install.md#leadgen-crm`.
 
 ## Auth / keys
 Free API key from the PDL dashboard (free trial credits to evaluate). Since you wrap it yourself, keep

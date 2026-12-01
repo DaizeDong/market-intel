@@ -15,7 +15,7 @@ no-dev-account X writes use the ④ route (twikit MCP); for X reads at scale use
 ## Install
 `npx -y @enescinar/twitter-mcp` (stdio). Prefer HTTP transports on Windows, this is stdio-only, so
 test in a plain shell first (Windows stdio `npx` is flaky). Volatile exact line:
-`reference/volatile/pricing-install.md` → social-publishing. MCP only works after session restart.
+`reference/pricing-install.md` → social-publishing. MCP only works after session restart.
 
 ## Auth / keys
 Needs an **X developer app** (apply at developer.x.com) → 4 secrets: `API_KEY`, `API_SECRET`,

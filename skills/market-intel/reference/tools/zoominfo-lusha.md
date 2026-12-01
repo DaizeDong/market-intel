@@ -18,7 +18,7 @@ research). For most market-intel runs, Apollo + Hunter beats paying ZoomInfo.
 Lusha exposes an MCP via API key (paid plan generally required for API). Add as a key-bearing source,
 **user** supplies the key, or edit `~/.claude.json` from clipboard; never `claude mcp add` with the key
 inline. Prefer HTTP transport on Windows. Exact current command:
-`reference/volatile/pricing-install.md#leadgen-crm`; L0 mechanics: `reference/install-guide.md`.
+`reference/pricing-install.md#leadgen-crm`; L0 mechanics: `reference/install-guide.md`.
 Takes effect after `/mcp` reconnect.
 
 ## Auth / keys

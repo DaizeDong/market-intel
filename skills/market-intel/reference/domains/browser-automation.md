@@ -48,4 +48,4 @@ For AI-goal-driven extraction,
 add **browser-use** or **crawl4ai**; if fingerprint-blocked escalate to **camoufox/nodriver**;
 for vision-robust workflows use **skyvern**. Platform-specific repos live in each domain shard.
 
-**Install guidance:** `reference/volatile/pricing-install.md` → browser-automation.
+**Install guidance:** `reference/pricing-install.md` → browser-automation.

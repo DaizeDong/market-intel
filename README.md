@@ -81,7 +81,7 @@ interface; follow [model adapter setup](CONFIG.md#model-adapter) before using th
 
 Resolve the full consumer checkout before running maintenance commands. Replace
 `<absolute-market-intel-checkout>` with that absolute directory and confirm its
-`tools/console.py` and `.claude-plugin/plugin.json` exist. Plugin installation does
+`skills/market-intel/scripts/console.py` and `.claude-plugin/plugin.json` exist. Plugin installation does
 not make these scripts relative to the current project.
 
 `market-intel` is **config-bearing**, it reads per-user state (keys, installed-tool registry) from a
@@ -217,7 +217,7 @@ For X, twikit remains a conditional fallback after a fresh operation check; see 
 
 **Barrier routes:** ① official API (compliant, often paid) · ② resale API (provider absorbs the barrier, cheap, gray-area) · ③ self-host scrape (reverse-engineered API, free, accounts+proxies, ban risk) · ④ **browser automation / act-like-human**, real logged-in browser (playwright MCP + free OSS repos). Browser access can expose rendered or logged-in fields that an API omits, without an API fee. The skill prefers route ④ over paid APIs when it fits, reaching for ①/② only for history it can't backfill (e.g. Keepa), scale reliability, or compliance.
 
-Three install levels: [`install-guide.md`](skills/market-intel/reference/install-guide.md) (L0 mechanics) → [`pricing-install.md`](skills/market-intel/reference/volatile/pricing-install.md) (L1 per-domain commands + prices, `last_verified`-stamped) → [`tools/<slug>.md`](skills/market-intel/reference/tools/index.md) (L2 per-tool). Verify volatile prices against the official site before quoting.
+Three install levels: [`install-guide.md`](skills/market-intel/reference/install-guide.md) (L0 mechanics) → [`pricing-install.md`](skills/market-intel/reference/pricing-install.md) (L1 per-domain commands + prices, `last_verified`-stamped) → [`tools/<slug>.md`](skills/market-intel/reference/tools/index.md) (L2 per-tool). Verify volatile prices against the official site before quoting.
 
 ### Sister skill, consumer-side specialization
 

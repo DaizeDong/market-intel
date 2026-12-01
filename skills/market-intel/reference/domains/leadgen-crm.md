@@ -41,4 +41,4 @@ personal-data workflow needs GDPR/CCPA delete-request handling.
 Smartlead's live API. The **product** is not dead, if you need the send/sequence layer, drive the
 Smartlead REST API directly or test the community fork `jonathan-politzki/smartlead-mcp-server` first.
 
-**Install guidance:** `reference/volatile/pricing-install.md` → leadgen-crm.
+**Install guidance:** `reference/pricing-install.md` → leadgen-crm.

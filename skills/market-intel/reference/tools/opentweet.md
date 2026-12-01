@@ -16,7 +16,7 @@ free self-host X writes use the ④ route (twikit).
 ## Install
 No install, it's hosted. Add its MCP URL from the OpenTweet dashboard to `~/.claude.json` (HTTP
 transport, Windows-friendly). Or use its REST API / CLI from your own code. Exact line lives in
-`reference/volatile/pricing-install.md` → social-publishing (OpenTweet $11.99/mo). MCP takes effect
+`reference/pricing-install.md` → social-publishing (OpenTweet $11.99/mo). MCP takes effect
 only after session restart / `/mcp` reconnect.
 
 ## Auth / keys

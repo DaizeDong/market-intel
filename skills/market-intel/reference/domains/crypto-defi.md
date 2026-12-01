@@ -36,4 +36,4 @@ DefiLlama yields (DeFi-only ground truth), cross-check the two.**
 **Reality check:** public arbitrage bots/scripts basically don't profit; real edge = latency, order
 flow, gas/capital mgmt. Anything with private keys → small test wallet, never enable withdrawals.
 
-**Install guidance:** `reference/volatile/pricing-install.md` → crypto-defi.
+**Install guidance:** `reference/pricing-install.md` → crypto-defi.

@@ -10,7 +10,7 @@
 An LLM drives the browser toward a **natural-language goal** ("log in, go to orders, extract the last 20 line items as JSON") instead of you scripting every click. Most-starred framework in the domain. **Pick it over playwright MCP** when the task is a multi-step goal where hand-scripting clicks would explode context, especially "log in and extract X." Pick playwright MCP instead for a tight, deterministic 1 to 2 step action; pick crawl4ai for bulk crawling many URLs.
 
 ## Install
-`pip install browser-use` (Python ≥3.11; installs Playwright browsers on first run, `playwright install chromium` if it doesn't auto-fetch). Not an MCP, call from a short Python harness. See L1 line in `reference/volatile/pricing-install.md#browser-automation`. On Windows prefer running it in WSL or a clean venv; native Windows Playwright path quirks bite (see `install-guide.md` Windows notes).
+`pip install browser-use` (Python ≥3.11; installs Playwright browsers on first run, `playwright install chromium` if it doesn't auto-fetch). Not an MCP, call from a short Python harness. See L1 line in `reference/pricing-install.md#browser-automation`. On Windows prefer running it in WSL or a clean venv; native Windows Playwright path quirks bite (see `install-guide.md` Windows notes).
 
 ## Model integration status
 This source is cataloged as requiring setup. The upstream direct-provider example

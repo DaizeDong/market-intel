@@ -46,4 +46,4 @@ IG→instagrapi), only after current operation checks. Prefer the supported Blue
 where they fit, while checking account/instance rules, scopes, moderation and rate limits. Read-only
 verification does not authorize publication; obtain explicit authorization for posting.
 
-**Install guidance:** `reference/volatile/pricing-install.md` → social-publishing.
+**Install guidance:** `reference/pricing-install.md` → social-publishing.

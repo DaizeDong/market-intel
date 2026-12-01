@@ -30,7 +30,7 @@ on the twikit row) or **playwright MCP** to act like a logged-in human (often ri
 ② only if you want the provider to absorb account/proxy upkeep. Official ① only when you must
 post/write at scale. See `browser-automation.md` for the general browser route.
 
-**Install guidance:** see `reference/volatile/pricing-install.md` → x-twitter. Remember a freshly
+**Install guidance:** see `reference/pricing-install.md` → x-twitter. Remember a freshly
 added MCP needs session reconnect before use.
 
 **Avoid (dead):** (all verified 2026-06)

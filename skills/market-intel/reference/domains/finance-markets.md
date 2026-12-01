@@ -28,4 +28,4 @@ revenue, loss-making); migrate to Intrinio (their referral), SEC EDGAR, Finnhub,
 Vantage free = 25/day (worst free tier in class). "Free realtime" is usually 15-min delayed.
 Auto-trading MUST have guardrails + small test sizing.
 
-**Install guidance:** `reference/volatile/pricing-install.md` → finance-markets.
+**Install guidance:** `reference/pricing-install.md` → finance-markets.

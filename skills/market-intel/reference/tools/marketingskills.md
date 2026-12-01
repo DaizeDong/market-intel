@@ -10,7 +10,7 @@
 ~40 install-and-go marketing skills: customer-research, competitor-profiling, programmatic-seo, directory-submissions, copywriting, ads, email. **Decision rule:** this is the *default first reach* for any marketing / competitor / content ask where the user wants something ready-made rather than hand-wired MCPs (shard "Default pick"). Pick it for the marketing *workflow shell*; pick `claude-seo` instead when the job is purely SEO depth, and `ishwarjha/claude-marketing-research-skill` for a packaged 6-stage research pipeline.
 
 ## Install
-`npx skills add coreyhaines31/marketingskills` (skill install, **not** an MCP, no `claude mcp add`, no transport, no key). Exact command lives in shard `reference/domains/ready-skills.md` and `reference/volatile/pricing-install.md → ready-skills`. Skills take effect on session restart, same as MCPs. L0 mechanics: `reference/install-guide.md`.
+`npx skills add coreyhaines31/marketingskills` (skill install, **not** an MCP, no `claude mcp add`, no transport, no key). Exact command lives in shard `reference/domains/ready-skills.md` and `reference/pricing-install.md → ready-skills`. Skills take effect on session restart, same as MCPs. L0 mechanics: `reference/install-guide.md`.
 
 ## Auth / keys
 None for the skills themselves, they are prompt/workflow scaffolding. **The real ceiling is the data MCPs you wire behind them** (shard "Judgment": the skill is a shell; the work moved to MCP wiring + auth). A competitor-profiling skill is only as good as the SERP/web MCP (Tavily, Bright Data) you connect. No secret-hygiene note needed here (the bundle holds no keys).

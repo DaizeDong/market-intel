@@ -18,7 +18,7 @@ Smartlead → CRM.
 Official hosted HTTP MCP (Windows-friendly, no local process):
 `https://mcp.hunter.io/mcp` with header `X-API-KEY: <key>`. Add as a key-bearing source, have the
 **user** supply the key, or edit `~/.claude.json` directly from clipboard; do NOT `claude mcp add` with
-the key inline (echoes it). Exact current command: `reference/volatile/pricing-install.md#leadgen-crm`;
+the key inline (echoes it). Exact current command: `reference/pricing-install.md#leadgen-crm`;
 L0 transport/secret mechanics: `reference/install-guide.md`. Takes effect after `/mcp` reconnect.
 
 ## Auth / keys

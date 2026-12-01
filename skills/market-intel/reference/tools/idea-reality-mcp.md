@@ -15,7 +15,7 @@ Route ①, no key, `uvx`:
 uvx idea-reality-mcp
 claude mcp add -s user idea-reality -- uvx idea-reality-mcp
 ```
-First-run guided setup (terms acceptance + platform config + health check): `idea-reality setup`; verify with `idea-reality doctor --full`. Prereqs: Python ≥ 3.10 + uv. Hosted alternatives if local uvx is flaky: Smithery (`npx -y @smithery/cli install idea-reality-mcp --client claude`) or the no-install REST endpoint (below). **Windows note:** uvx stdio can be path-flaky, Smithery/remote is the HTTP-style escape hatch. L1 line: `reference/volatile/pricing-install.md` → trends-discovery. MCP takes effect only after session restart / `/mcp` reconnect.
+First-run guided setup (terms acceptance + platform config + health check): `idea-reality setup`; verify with `idea-reality doctor --full`. Prereqs: Python ≥ 3.10 + uv. Hosted alternatives if local uvx is flaky: Smithery (`npx -y @smithery/cli install idea-reality-mcp --client claude`) or the no-install REST endpoint (below). **Windows note:** uvx stdio can be path-flaky, Smithery/remote is the HTTP-style escape hatch. L1 line: `reference/pricing-install.md` → trends-discovery. MCP takes effect only after session restart / `/mcp` reconnect.
 
 ## Auth / keys
 **None required**, free, no API key. (No secret-hygiene concern.) `idea-reality doctor --full` can optionally exercise GitHub API + an Anthropic key for deeper runs, but the core `idea_check` works keyless.

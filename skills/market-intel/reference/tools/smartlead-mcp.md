@@ -18,7 +18,7 @@ Stdio MCP via npm `smartlead-mcp-server` (latest 1.2.1, 2025-04), supply your Sm
 env. ⚠ **The repo was archived 2025-07** and the older "smartlead-mcp-by-leadmagic" install hint was
 unreliable, **verify the package name + that it tracks the current Smartlead API before depending on
 it** (shard note). Prefer stdio only if no HTTP option; on Windows stdio is flaky. Volatile line:
-`reference/volatile/pricing-install.md` → leadgen-crm. L0 mechanics: `reference/install-guide.md`.
+`reference/pricing-install.md` → leadgen-crm. L0 mechanics: `reference/install-guide.md`.
 Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys

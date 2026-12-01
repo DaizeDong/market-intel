@@ -10,7 +10,7 @@
 Self-hosted social scheduler (Laravel) for **11 platforms**, driven via **REST + n8n** (no MCP). The differentiator is licensing: **Lite is free OSS and Pro is a one-time $269**, with no recurring SaaS fee. **Decision rule:** pick Mixpost when you want **OSS self-host with a permissive MIT license and a buy-once Pro** (vs Postiz's AGPL-3.0), and you're fine wiring it through REST/n8n rather than an MCP. For an agent-native built-in MCP + 30+ platforms prefer **Postiz**; for zero-ops free prefer **Buffer**.
 
 ## Install
-Self-host (Docker / Laravel). There is **no built-in MCP**, integrate via the **REST API** (or n8n nodes). Exact, time-stamped line: `reference/volatile/pricing-install.md → social-publishing` (Mixpost entry: "Lite free / Pro $269 one-time"). Since it's not an MCP, no `claude mcp add` / restart concern, the agent calls the REST endpoints from a script. L0 mechanics: `reference/install-guide.md`.
+Self-host (Docker / Laravel). There is **no built-in MCP**, integrate via the **REST API** (or n8n nodes). Exact, time-stamped line: `reference/pricing-install.md → social-publishing` (Mixpost entry: "Lite free / Pro $269 one-time"). Since it's not an MCP, no `claude mcp add` / restart concern, the agent calls the REST endpoints from a script. L0 mechanics: `reference/install-guide.md`.
 
 ## Auth / keys
 Generate an **API access token** inside your self-hosted Mixpost admin; platform OAuth tokens live **in your Mixpost instance**, not in the agent. Secret-hygiene (one line): treat the host URL + API token as secrets, supply via env/clipboard, never echo into the transcript; full procedure in `reference/install-guide.md`.

@@ -28,14 +28,14 @@
       "registry.tools[].installed"
     ],
     "initializer": {
-      "path": "scripts/init_config.py",
+      "path": "skills/market-intel/scripts/init_config.py",
       "args": [
         "--out",
         "{output}"
       ]
     },
     "doctor": {
-      "path": "scripts/verify_config.py",
+      "path": "skills/market-intel/scripts/verify_config.py",
       "args": []
     }
   }

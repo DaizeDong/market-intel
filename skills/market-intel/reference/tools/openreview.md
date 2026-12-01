@@ -15,7 +15,7 @@ Niche but high-value, it's the only source of peer-review scores in this domain.
 
 ## Install
 No MCP. Python client: `pip install openreview-py`, then use `openreview.api.OpenReviewClient`. Or hit REST
-directly: `https://api2.openreview.net/notes?...`. Exact line: `reference/volatile/pricing-install.md#frontier-research`.
+directly: `https://api2.openreview.net/notes?...`. Exact line: `reference/pricing-install.md#frontier-research`.
 L0 mechanics (it's a lib, not an MCP, no transport/restart concerns): `reference/install-guide.md`.
 
 ## Auth / keys

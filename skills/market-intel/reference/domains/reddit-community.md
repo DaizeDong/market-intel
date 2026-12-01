@@ -43,4 +43,4 @@ free, keyless successor is **`dancolta/subscope`** (route ④, in this shard; ac
 self-bills as an open-source GummySearch/Syften/F5Bot alternative), RSS-only, so a monitoring tool,
 not a historical backfill.
 
-**Install guidance:** `reference/volatile/pricing-install.md` → reddit-community.
+**Install guidance:** `reference/pricing-install.md` → reddit-community.

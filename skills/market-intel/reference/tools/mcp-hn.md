@@ -10,7 +10,7 @@
 Exposes Hacker News stories (top/new/ask/show), full-text search, and comment trees over the HN Algolia API, no key, no rate-limit friction. **Decision rule:** this is the shard's free zero-auth default for HN; pick it any time the question touches developer/founder/startup discourse, Show HN launches, or "what does HN think of X". It's the **HN half** of the reddit-community pair, use **reddit-mcp-buddy** for the Reddit half. Its cross-domain value (trends-discovery) is real: Ask HN / Show HN are strong early-product-signal sources.
 
 ## Install
-`uvx mcp-hn` (stdio) or `npx -y @smithery/cli install mcp-hn --client claude`. No key → `claude mcp add` is safe here (no secret to leak). Exact L1 command: `reference/volatile/pricing-install.md → reddit-community`. On Windows, stdio `uvx` is flaky (path/shell), if it won't connect, test `uvx mcp-hn` in a plain shell first; see Windows + stdio notes in `reference/install-guide.md`. A newly added MCP needs a session restart / `/mcp` reconnect.
+`uvx mcp-hn` (stdio) or `npx -y @smithery/cli install mcp-hn --client claude`. No key → `claude mcp add` is safe here (no secret to leak). Exact L1 command: `reference/pricing-install.md → reddit-community`. On Windows, stdio `uvx` is flaky (path/shell), if it won't connect, test `uvx mcp-hn` in a plain shell first; see Windows + stdio notes in `reference/install-guide.md`. A newly added MCP needs a session restart / `/mcp` reconnect.
 
 ## Auth / keys
 None. No API key, no account, the secret-hygiene script does **not** apply. The only constraint is Algolia politeness (don't hammer it in a tight loop).

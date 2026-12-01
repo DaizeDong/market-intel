@@ -10,7 +10,7 @@
 Hits Google's search-box autocomplete endpoint to return the live "people also search" suggestions for a seed query, a **free long-tail keyword-idea expander**. Pick it for the cheapest possible "give me 10 real queries people type around X" pass: alphabet-soup expansion (append a to z / question words to the seed and re-query) yields a usable long-tail list at zero cost and zero setup. Decision rule vs siblings: it gives **ideas/long-tail strings only, NO search volume, CPC, or difficulty**. The moment you need real volume/CPC, go to Google Ads Keyword Planner ① (free) or DataForSEO ②; for your own site's actual queries use GSC MCP ①. It complements SearXNG ④ (which gives SERP results, not query suggestions).
 
 ## Install
-No install, it is a plain HTTP GET. Use `curl`, Python `requests`, or wrap it in a tiny MCP if you want it as a callable tool. No MCP package, no Docker, no account. See `reference/install-guide.md` for route-④ framing; the exact endpoint + params live in `reference/volatile/pricing-install.md` → seo-keywords.
+No install, it is a plain HTTP GET. Use `curl`, Python `requests`, or wrap it in a tiny MCP if you want it as a callable tool. No MCP package, no Docker, no account. See `reference/install-guide.md` for route-④ framing; the exact endpoint + params live in `reference/pricing-install.md` → seo-keywords.
 
 ```
 GET https://suggestqueries.google.com/complete/search?client=firefox&q=<seed>

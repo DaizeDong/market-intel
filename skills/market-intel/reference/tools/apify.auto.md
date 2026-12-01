@@ -20,7 +20,7 @@ Hosted HTTP MCP at `https://mcp.apify.com`, Windows-friendly.
 
 **Critical**: pin the **specific actor(s)** you need rather than exposing the whole catalog, or the MCP floods the tool list (shard rule).
 
-Exact command + actor-pinning note: `reference/volatile/pricing-install.md → web-scraping` (and `#x-twitter` for tweet actors).
+Exact command + actor-pinning note: `reference/pricing-install.md → web-scraping` (and `#x-twitter` for tweet actors).
 
 L0 mechanics (prefer HTTP transport on Windows, secret hygiene): `reference/install-guide.md`.
 

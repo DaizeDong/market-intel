@@ -10,7 +10,7 @@
 The mature Python client for the official Reddit API supports submissions, search, subreddits, nested comment trees, pagination and multi-sub aggregation. Consider **reddit-mcp-buddy** for quick read-only queries after current-session verification; use **praw** when the selected MCP operation cannot provide the needed comment depth or pagination. API access, quotas and authorization still need verification. An installed library alone does not prove the required read operation works.
 
 ## Install
-`pip install praw`. No MCP to add, write a short Python script. The L1 line: `reference/volatile/pricing-install.md → reddit-community` (notes PRAW as the still-free official-API route under `④ Browser/OSS`). Windows: pure-Python, so no stdio/path flakiness, runs fine in any Python ≥3.10 env. (If you'd rather have it in the MCP list, use `reddit-mcp-buddy` first; the superseded `reddit-mcp` also wraps PRAW, see `reddit-mcp-buddy.md` / `reddit-mcp.md`.)
+`pip install praw`. No MCP to add, write a short Python script. The L1 line: `reference/pricing-install.md → reddit-community` (notes PRAW as the still-free official-API route under `④ Browser/OSS`). Windows: pure-Python, so no stdio/path flakiness, runs fine in any Python ≥3.10 env. (If you'd rather have it in the MCP list, use `reddit-mcp-buddy` first; the superseded `reddit-mcp` also wraps PRAW, see `reddit-mcp-buddy.md` / `reddit-mcp.md`.)
 
 ## Auth / keys
 Follow Reddit's current application and authorization process. Load credentials and the real contact User-Agent through approved PRIVATE configuration without printing them. Keep collected comments, caches and exports in PRIVATE versioned DATA. Public code and generated tests use only synthetic values; see `reference/install-guide.md`.

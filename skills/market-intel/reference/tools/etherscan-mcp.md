@@ -10,7 +10,7 @@
 On-chain reads across 60+ EVM chains: address balances, transactions, contract source/ABI, gas oracle, token transfers, logs. **Decision rule:** this is the **first pick for on-chain analysis**, addresses, tx tracing, pulling a contract's verified source/ABI, gas. Pair it with CoinGecko's GeckoTerminal for DEX OHLCV. **Crucially:** for any chain that fell out of the free tier in the 2026-05 cut, **back it up with Blockscout MCP** (free, 3000+ chains) rather than paying for the chain.
 
 ## Install
-HTTP/remote MCP `https://mcp.etherscan.io/mcp`, **free key supplied as bearer**. Exact, time-stamped command: `reference/volatile/pricing-install.md → crypto-defi`. Prefer HTTP transport on Windows. L0 mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
+HTTP/remote MCP `https://mcp.etherscan.io/mcp`, **free key supplied as bearer**. Exact, time-stamped command: `reference/pricing-install.md → crypto-defi`. Prefer HTTP transport on Windows. L0 mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 Free API key from etherscan.io (account → API keys). The unified key works across the 60+ supported chains. **Secret hygiene (key-bearing):** USER supplies the key as the bearer; never echo it; edit `~/.claude.json` directly from clipboard rather than `claude mcp add` (which echoes the header with the key), and never `browser_snapshot` the key page. One line + full rules: `reference/install-guide.md`.

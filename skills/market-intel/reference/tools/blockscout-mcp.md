@@ -10,7 +10,7 @@
 Official Blockscout MCP for read-only on-chain data across **3000+ chains**: addresses, transactions, blocks, contracts/ABI, and contract view (read) calls. **Decision rule:** pick Blockscout when Etherscan doesn't cover (or has dropped) the chain you need, or when you want a fully free, no-key on-chain source. It is the **explicit free backstop for the Etherscan 2026-05 free-tier cut**, same on-chain reads, far wider chain coverage, zero cost. For Ethereum-mainnet-centric work with the richest tooling, Etherscan is still the first pick; Blockscout fills the long tail.
 
 ## Install
-Official MCP, **no key for dev**. Install/endpoint per `docs.blockscout.com/devs/mcp-server`; time-stamped pointer in `reference/volatile/pricing-install.md → crypto-defi`. Prefer the hosted HTTP endpoint on Windows. L0 mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
+Official MCP, **no key for dev**. Install/endpoint per `docs.blockscout.com/devs/mcp-server`; time-stamped pointer in `reference/pricing-install.md → crypto-defi`. Prefer the hosted HTTP endpoint on Windows. L0 mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 None required for dev/research. A **free Pro key** (from Blockscout) only raises throughput for production load, not needed for typical research. If you do add one, secret-hygiene applies (one line + rules: `reference/install-guide.md`).

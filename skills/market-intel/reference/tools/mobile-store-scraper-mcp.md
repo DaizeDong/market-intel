@@ -15,7 +15,7 @@ Self-host stdio (no published npm package, clone + `npm install`):
 git clone https://github.com/MiguelAlvRed/mobile-store-scraper-mcp && cd mobile-store-scraper-mcp && npm install
 claude mcp add -s user mobile-store-scraper -- node /absolute/path/to/mobile-store-scraper-mcp/src/server.js
 ```
-Needs Node ≥ 18. **Windows note:** stdio MCPs are flaky here, use an absolute path to `src/server.js`, test in a plain shell first; no HTTP transport exists for this one. See `reference/install-guide.md` (Windows + stdio). Exact L1 line: `reference/volatile/pricing-install.md` → trends-discovery ("mobile-store-scraper-mcp (self-host)").
+Needs Node ≥ 18. **Windows note:** stdio MCPs are flaky here, use an absolute path to `src/server.js`, test in a plain shell first; no HTTP transport exists for this one. See `reference/install-guide.md` (Windows + stdio). Exact L1 line: `reference/pricing-install.md` → trends-discovery ("mobile-store-scraper-mcp (self-host)").
 
 ## Auth / keys
 None, no API key, no account. It scrapes public store HTML/JSON endpoints directly. (No secret-hygiene concern.)

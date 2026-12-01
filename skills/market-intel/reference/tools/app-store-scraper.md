@@ -10,7 +10,7 @@
 Node library that scrapes the Apple App Store (via iTunes lookup + store endpoints): app details, ratings, reviews, price, developer apps, similar apps, search, suggestions, and top-chart lists. **Decision rule:** pick this for iOS-app intel, competitor review mining, rating/rank tracking, category leaders. It's the iOS counterpart to **google-play-scraper** (same author); use both for cross-platform app research, or **mobile-store-scraper-mcp** if you want a single ready MCP. For *download/revenue estimates* (not public fields) you need a paid panel like **Sensor Tower**.
 
 ## Install
-`npm i app-store-scraper` (Node ≥18). It's a **library, not an MCP**, call it from a small script, or via a self-hosted MCP wrapper (mobile-store-scraper-mcp). No key → no secret hygiene. See the volatile L1 line `reference/volatile/pricing-install.md → trends-discovery` (`npm i google-play-scraper app-store-scraper`, free). On Windows, plain `npm i` + a node script is fine. L0 mechanics: `reference/install-guide.md`.
+`npm i app-store-scraper` (Node ≥18). It's a **library, not an MCP**, call it from a small script, or via a self-hosted MCP wrapper (mobile-store-scraper-mcp). No key → no secret hygiene. See the volatile L1 line `reference/pricing-install.md → trends-discovery` (`npm i google-play-scraper app-store-scraper`, free). On Windows, plain `npm i` + a node script is fine. L0 mechanics: `reference/install-guide.md`.
 
 ## Auth / keys
 None. No API key, no account, no quota. Hidden cost only at scale: heavy review pulls may need rotating proxies (Apple throttles aggressive review pagination by IP). No secret to leak → secret-hygiene script does not apply.

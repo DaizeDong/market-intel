@@ -10,7 +10,7 @@
 Official Contentful MCP: create/edit/publish entries with **multi-locale** support. **Decision rule:** pick over Sanity when the project already runs on Contentful, or when **localization across many locales** is the central requirement, that's Contentful's strength. Both are headless; default to Sanity for greenfield (schema-aware, cheaper private datasets) and Contentful when the team/stack is already there.
 
 ## Install
-See `reference/volatile/pricing-install.md` → content-cms. Add the official Contentful MCP; auth via a **CMA token** (Content Management API). Prefer HTTP transport on Windows. Restart / `/mcp` reconnect after adding.
+See `reference/pricing-install.md` → content-cms. Add the official Contentful MCP; auth via a **CMA token** (Content Management API). Prefer HTTP transport on Windows. Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 Get a **CMA (Content Management API) token** from the Contentful web app → Settings → API keys → Content management tokens. The CMA token is a long-lived secret, secret-hygiene applies: copy via clipboard, edit `~/.claude.json` directly, never `browser_snapshot` the token page, never echo it via `claude mcp add`. See `reference/install-guide.md`.

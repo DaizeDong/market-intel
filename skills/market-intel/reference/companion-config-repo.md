@@ -34,10 +34,10 @@ the PRIVATE destination.
 ## Initialize a configuration
 
 Locate the full market-intel checkout before invoking its maintenance scripts.
-`scripts/init_config.py --out <absolute-companion-path> --mode B` creates an empty
+`skills/market-intel/scripts/init_config.py --out <absolute-companion-path> --mode B` creates an empty
 configuration skeleton. It currently supports Mode B only; Mode A fails before
 creating output. The empty registry remains NOT READY until the selected installed tools and their
-required templates are configured. Initialization and `scripts/verify_config.py`
+required templates are configured. Initialization and `skills/market-intel/scripts/verify_config.py`
 check configuration shape, not provider authentication or operation readiness.
 
 The skeleton includes:

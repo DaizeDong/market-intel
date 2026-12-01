@@ -10,7 +10,7 @@
 One MCP that fans a single query out across multiple scholarly sources, **arXiv + PubMed + bioRxiv + medRxiv** (plus Sci-Hub / Google Scholar / Semantic Scholar paths in the repo), and returns normalized paper metadata with PDF download. **Decision rule:** pick it over the plain `arxiv` MCP whenever the topic touches **biomed / life-sciences venues arXiv does not index** (clinical, genomics, neuro), or when you want one call to cover several preprint servers at once. For pure CS/ML recency, the lighter `arxiv` MCP + HF Daily Papers is still the default; this is the multi-venue upgrade, not a replacement.
 
 ## Install
-stdio MCP via `uvx` (or `git clone` + `pip install -e .`). It's a library-backed MCP, no hosted HTTP option, expect Windows stdio flakiness (use absolute paths, test in a plain shell first; see `reference/install-guide.md` → Windows notes). Exact, time-stamped command lives in `reference/volatile/pricing-install.md` → frontier-research (`uvx`/clone). Restart / `/mcp` reconnect after adding.
+stdio MCP via `uvx` (or `git clone` + `pip install -e .`). It's a library-backed MCP, no hosted HTTP option, expect Windows stdio flakiness (use absolute paths, test in a plain shell first; see `reference/install-guide.md` → Windows notes). Exact, time-stamped command lives in `reference/pricing-install.md` → frontier-research (`uvx`/clone). Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 No API key for the default free venues (arXiv, PubMed, bioRxiv, medRxiv), they are open public APIs. No secret is configured, so the secret-hygiene rules don't apply. (Some optional sources in the repo, e.g. Semantic Scholar, accept a free key to lift rate limits, set it as an env var the user supplies if you enable them.)

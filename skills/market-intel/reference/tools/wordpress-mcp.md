@@ -10,7 +10,7 @@
 Official WordPress MCP exposing the Abilities API: post CRUD + publish, media, categories/taxonomy. **Decision rule:** pick this when the backend is an existing WordPress site you control (most of the long-tail web) and you want compliant write access without scraping. If you own the publishing target outright and want zero platform/runtime, prefer **static blog** (Hugo/Astro + claude-blog skill). For headless/structured-content projects use **Sanity hosted MCP** instead.
 
 ## Install
-See `reference/volatile/pricing-install.md` → content-cms for the current line. Install the official MCP plugin on the WP site; it speaks MCP over the site's REST surface. Auth = WordPress **Application Password** (Users → Profile → Application Passwords). On Windows prefer HTTP transport. Restart / `/mcp` reconnect after adding.
+See `reference/pricing-install.md` → content-cms for the current line. Install the official MCP plugin on the WP site; it speaks MCP over the site's REST surface. Auth = WordPress **Application Password** (Users → Profile → Application Passwords). On Windows prefer HTTP transport. Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 Generate an Application Password in wp-admin (not your login password); scope it to a dedicated bot user with only the roles it needs. Secret-hygiene: do not paste the app-password into the transcript or `browser_snapshot` the page that shows it, copy via clipboard, edit `~/.claude.json` directly. See `reference/install-guide.md` (Secret-handling hygiene).

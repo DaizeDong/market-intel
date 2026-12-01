@@ -17,7 +17,7 @@ project, as the [botasaurus notes](botasaurus.md) explain. Exact dependencies, P
 requirements and entrypoint names remain unverified here until checked against the
 selected version.
 
-Before launching, use the full Market checkout's `tools/private_inventory.py` to verify
+Before launching, use the full Market checkout's `skills/market-intel/scripts/private_inventory.py` to verify
 an existing PRIVATE versioned runtime. Check the selected scraper's supported paths
 for result files, browser downloads, profiles, cookies and caches. Launch only through
 an adapter that directs those writes to that absolute private runtime. If the entrypoint

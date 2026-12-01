@@ -34,7 +34,7 @@ Companion selection uses the source contracts; runtime writes check paths only. 
 
 - [x] **Scheduled auto-refresh**, Windows Task `RefreshMarketIntel`, monthly, branch + gate + PR. Retired on 2026-10-01; see the maintenance cadence below.
 - [x] **Constitution** (`CONSTITUTION.md`, C1 to C10) injected as hard constraints each run.
-- [x] **Deterministic gate** (`tools/verify_matrix.py`), API-verified repo existence + star
+- [x] **Deterministic gate** (`skills/market-intel/scripts/verify_matrix.py`), API-verified repo existence + star
       tolerance + structure + freshness + methodology + anti-mass-deletion + constitution lock.
 - [x] **Branch + PR isolation**, bad updates never reach main; Discord notify on pass/fail.
 - [x] **Horizon scan (v0.5.0)**, refresh discovers NEW territories / tool-categories / research

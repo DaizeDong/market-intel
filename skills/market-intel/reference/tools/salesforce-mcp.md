@@ -16,7 +16,7 @@ If your CRM is HubSpot or Attio, use that one's MCP instead. It does not find or
 ## Install
 Official OAuth connector, connect in Claude → Customize → Connectors → Salesforce (or the official
 hosted MCP URL). OAuth, so no key to paste. Prefer the hosted/HTTP path on Windows. Volatile line:
-`reference/volatile/pricing-install.md` → leadgen-crm. L0 mechanics: `reference/install-guide.md`.
+`reference/pricing-install.md` → leadgen-crm. L0 mechanics: `reference/install-guide.md`.
 MCP takes effect only after session restart / `/mcp` reconnect.
 
 ## Auth / keys

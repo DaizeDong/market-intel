@@ -16,7 +16,7 @@ combo: **Apollo → Hunter/ZeroBounce → Smartlead → CRM**.
 
 ## Install
 Official MCP, add per provider with your ZeroBounce API key. Prefer HTTP transport on Windows.
-Volatile line: `reference/volatile/pricing-install.md` → leadgen-crm. L0 mechanics:
+Volatile line: `reference/pricing-install.md` → leadgen-crm. L0 mechanics:
 `reference/install-guide.md`. MCP takes effect only after session restart / `/mcp` reconnect.
 
 ## Auth / keys

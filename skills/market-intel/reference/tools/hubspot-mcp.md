@@ -16,7 +16,7 @@ final step: Apollo → Hunter/ZeroBounce → Smartlead → **CRM MCP (HubSpot he
 ## Install
 Official MCP via OAuth, connect HubSpot as a connector (no API key pasted). This is the route-① CRM
 pattern (same shape for Salesforce/Attio). Exact current step:
-`reference/volatile/pricing-install.md#leadgen-crm`; L0 OAuth/transport mechanics:
+`reference/pricing-install.md#leadgen-crm`; L0 OAuth/transport mechanics:
 `reference/install-guide.md`. Takes effect after `/mcp` reconnect / session restart.
 
 ## Auth / keys

@@ -17,7 +17,7 @@ import stat
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 RELATIVE_PATH = Path("inventory/availability-cache.json")
 
 

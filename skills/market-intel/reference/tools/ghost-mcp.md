@@ -10,7 +10,7 @@
 Ghost CMS MCP with ~45 tools covering posts/pages plus Ghost-native commerce: **members, newsletters, tiers**. **Decision rule:** pick this only when the target site runs Ghost. Its differentiator over WordPress MCP is membership/newsletter/tier management, choose it when the research/publish task touches paid subscriptions or email, not just blog posts.
 
 ## Install
-See `reference/volatile/pricing-install.md` → content-cms. Needs `GHOST_URL` + `GHOST_ADMIN_API_KEY`. Runs as a stdio MCP; on Windows test in a plain shell first (prefer HTTP if the build offers it). Restart / `/mcp` reconnect after adding.
+See `reference/pricing-install.md` → content-cms. Needs `GHOST_URL` + `GHOST_ADMIN_API_KEY`. Runs as a stdio MCP; on Windows test in a plain shell first (prefer HTTP if the build offers it). Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 Create a **Custom Integration** in Ghost Admin (Settings → Integrations) to get the **Admin API key** (the `id:secret` form) and the API URL. The Admin key signs short-lived JWTs, it must reach the server but never the transcript. Secret-hygiene: copy via clipboard, edit `~/.claude.json` directly, never `browser_snapshot` the integration page. See `reference/install-guide.md`.

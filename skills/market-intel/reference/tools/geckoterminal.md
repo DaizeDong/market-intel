@@ -10,7 +10,7 @@
 DEX-pair analytics: OHLCV candle history (down to 1s), pool liquidity, trades, across 100+ networks (eth, solana, base, …). Pick it when you need **historical** DEX price/liquidity for a token or pool, it beats DexScreener, which has no history. For CEX-listed token spot price use CoinGecko; for wallet/tx-level on-chain use Etherscan/Blockscout. GeckoTerminal is the DEX-pair history layer.
 
 ## Install
-If the selected CoinGecko MCP operation passes current-session verification, it can provide GeckoTerminal data (`npx mcp-remote https://mcp.api.coingecko.com/mcp`, public, no key). For raw REST just call `https://api.geckoterminal.com/api/v2/...` (no auth). Prefer the hosted MCP route on Windows. Exact command in `reference/volatile/pricing-install.md` → crypto-defi.
+If the selected CoinGecko MCP operation passes current-session verification, it can provide GeckoTerminal data (`npx mcp-remote https://mcp.api.coingecko.com/mcp`, public, no key). For raw REST just call `https://api.geckoterminal.com/api/v2/...` (no auth). Prefer the hosted MCP route on Windows. Exact command in `reference/pricing-install.md` → crypto-defi.
 
 ## Auth / keys
 None for the free public tier (no key, no secret-hygiene concern). A paid CoinGecko API key only raises the rate limit (10 → 250 calls/min) and is supplied as a CoinGecko Pro key, not a separate GeckoTerminal credential.

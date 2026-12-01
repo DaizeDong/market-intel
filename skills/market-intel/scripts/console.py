@@ -35,7 +35,7 @@ for _stream in (sys.stdout, sys.stderr):
 # ---------------------------------------------------------------------------
 # Paths (mirror verify_matrix.py layout so the two stay in lockstep)
 # ---------------------------------------------------------------------------
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SKILL = os.path.join(ROOT, "skills", "market-intel")
 REF = os.path.join(SKILL, "reference")
 TOOLS_DIR = os.path.join(REF, "tools")
@@ -565,7 +565,7 @@ def cmd_tool(args, snap, source):
         print(f"    {readiness['reason']}")
         print("    Use the active host to verify the selected source operation, then supply")
         print("    fresh session evidence. See reference/host-capabilities.md for the schema.")
-        print(f"    Install guidance: python tools/console.py connect {s['slug']}")
+        print(f"    Install guidance: python skills/market-intel/scripts/console.py connect {s['slug']}")
         print()
     return 0
 
@@ -634,7 +634,7 @@ def cmd_connect(args, snap, source):
     print()
     doc = doc_path_for(s["slug"])
     print(f"  Exact endpoint/cost/auth for this tool: "
-          f"{os.path.relpath(doc, ROOT) if doc else 'reference/volatile/pricing-install.md'}")
+          f"{os.path.relpath(doc, ROOT) if doc else 'reference/pricing-install.md'}")
     print("  Where install-state + keys are tracked durably: the companion config repo")
     print("  (reference/companion-config-spec.md). Only explicit --refresh writes private inventory.")
     return 0

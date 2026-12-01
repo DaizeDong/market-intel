@@ -13,7 +13,7 @@
 ```
 pip install -U ddgs
 ```
-Pure library, no MCP transport, no server. Import and call directly, or wrap in a tiny MCP if you want it as a tool. See `reference/install-guide.md` (Python ≥3.10 / uv prereqs). Confirm the package name in `reference/volatile/pricing-install.md` → seo-keywords (it migrated from `duckduckgo-search` → `ddgs`).
+Pure library, no MCP transport, no server. Import and call directly, or wrap in a tiny MCP if you want it as a tool. See `reference/install-guide.md` (Python ≥3.10 / uv prereqs). Confirm the package name in `reference/pricing-install.md` → seo-keywords (it migrated from `duckduckgo-search` → `ddgs`).
 
 ## Auth / keys
 None, no account, no API key, no secret-hygiene concern.

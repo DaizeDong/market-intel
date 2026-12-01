@@ -30,4 +30,4 @@ playwright MCP. See `browser-automation.md`.
 **Notes:** pytrends = relative values, no absolute volume, 429-prone (archived). Composio Jungle
 Scout MCP being deprecated. data.ai has no dedicated MCP.
 
-**Install guidance:** `reference/volatile/pricing-install.md` → trends-discovery.
+**Install guidance:** `reference/pricing-install.md` → trends-discovery.

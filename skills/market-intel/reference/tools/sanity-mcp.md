@@ -10,7 +10,7 @@
 Sanity's official hosted MCP: **40+ schema-aware tools**; it reads your project's schema and keeps its rules auto-updated, so writes respect your content types. **Decision rule:** pick this when the project is a true **headless / structured-content** CMS (multi-channel, typed content, GROQ queries), it is the cleanest headless experience in the domain. If the backend is a plain WordPress blog, use WordPress MCP; if you just want a fully owned blog with no platform, use static (Hugo/Astro).
 
 ## Install
-See `reference/volatile/pricing-install.md` → content-cms. Two paths: the `sanity` CLI auto-configures the MCP, **or** add the remote HTTP MCP `https://mcp.sanity.io` and complete the **OAuth** flow. HTTP transport is Windows-friendly (no local Node process). Restart / `/mcp` reconnect after adding; OAuth servers show `! Needs authentication` until you finish the browser consent.
+See `reference/pricing-install.md` → content-cms. Two paths: the `sanity` CLI auto-configures the MCP, **or** add the remote HTTP MCP `https://mcp.sanity.io` and complete the **OAuth** flow. HTTP transport is Windows-friendly (no local Node process). Restart / `/mcp` reconnect after adding; OAuth servers show `! Needs authentication` until you finish the browser consent.
 
 ## Auth / keys
 Complete OAuth through the host's supported browser flow and verify the selected project and operation. OAuth tokens and account identifiers are private even when no key is pasted. Keep session state in approved PRIVATE configuration and avoid commands or screenshots that expose credentials. See `reference/install-guide.md` for the connect/verify mechanics.

@@ -10,7 +10,7 @@
 Multi-chain **wallet / portfolio data, normalized across 100+ chains**, balances, token holdings, NFT holdings, transfers, and DeFi positions in one schema. **Decision rule:** pick Moralis (or its sibling Covalent/GoldRush) when you need **normalized portfolio/wallet data across many chains at once** and don't want to stitch per-chain Etherscan/Blockscout responses yourself. For single-chain raw tx/ABI, Etherscan/Blockscout are simpler and free; Moralis earns its place on cross-chain portfolio aggregation. Between Moralis and Covalent, Moralis has the more generous **free tier** (≈1.2M CU/mo vs Covalent's 14-day trial).
 
 ## Install
-Official Moralis MCP / Web3 Data API, **needs a free key**. Time-stamped pointer in `reference/volatile/pricing-install.md → crypto-defi` (shard: "Moralis / Covalent ... 100+ chains normalized"). Prefer HTTP transport on Windows. L0 mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
+Official Moralis MCP / Web3 Data API, **needs a free key**. Time-stamped pointer in `reference/pricing-install.md → crypto-defi` (shard: "Moralis / Covalent ... 100+ chains normalized"). Prefer HTTP transport on Windows. L0 mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 Free API key from the Moralis dashboard (admin.moralis.com → Web3 APIs → API key). **Secret hygiene (key-bearing):** USER supplies the key; never echo it; edit `~/.claude.json` directly from clipboard rather than `claude mcp add` (which echoes the header/URL with the key), and never `browser_snapshot` the key page. One line + full rules: `reference/install-guide.md`.

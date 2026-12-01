@@ -10,7 +10,7 @@
 Differentiated alt-data the free finance stack cannot give you: **options flow, dark-pool prints, Greek exposure (GEX) by strike/expiry, and congressional trades** (100+ endpoints, also insider/earnings/news). Pick it ONLY when the research question is specifically about unusual options activity, dealer positioning, or politician trades, i.e. an arb/edge signal. For plain quotes, fundamentals, filings, or macro, the free siblings (SEC EDGAR, FRED, Finnhub) win on cost (C2). Do not reach for it as a general price feed.
 
 ## Install
-Official MCP, token-gated. Use the HTTP transport (Windows-friendly). Get the API token first (see Auth), then add via direct `~/.claude.json` edit (secret-bearing, do NOT `claude mcp add`, which echoes the key). Confirm the current endpoint + exact `add` line in `reference/volatile/pricing-install.md` → finance-markets before installing; restart / `/mcp` reconnect after adding. L0 transport + verify mechanics: `reference/install-guide.md`.
+Official MCP, token-gated. Use the HTTP transport (Windows-friendly). Get the API token first (see Auth), then add via direct `~/.claude.json` edit (secret-bearing, do NOT `claude mcp add`, which echoes the key). Confirm the current endpoint + exact `add` line in `reference/pricing-install.md` → finance-markets before installing; restart / `/mcp` reconnect after adding. L0 transport + verify mechanics: `reference/install-guide.md`.
 
 ## Auth / keys
 API token is purchased separately from the web subscription at unusualwhales.com/pricing?product=api. Secret hygiene (one line): never `browser_snapshot` the token page (renders the key in plaintext DOM), have the user copy it and pipe via clipboard, verify by length only; see `reference/install-guide.md` "Secret-handling hygiene".

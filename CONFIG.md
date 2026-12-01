@@ -67,7 +67,7 @@ interface:
 
 ```bash
 python -m pip install /absolute/path/to/configured-llmcall-package
-python tools/model_adapter.py --check
+python skills/market-intel/scripts/model_adapter.py --check
 ```
 
 The path is a placeholder for that existing package, not a package name to fetch
@@ -160,13 +160,13 @@ versioned PRIVATE companion and its data/ directory before invoking runtime writ
 # 1. Stamp a conformant, empty config skeleton (deterministic — E4):
 #    It stamps the companion that discovery above selects; when there is none, pass
 #    --out <dir> naming your PRIVATE companion clone.
-python scripts/init_config.py --out <companion dir>
+python skills/market-intel/scripts/init_config.py --out <companion dir>
 
 # 2. Point the skill at it (skip when the companion sits beside this repository):
 export MARKET_INTEL_CONFIG=<companion dir>
 
 # 3. Add your tools + secrets, then confirm it is ready:
-python scripts/verify_config.py          # doctor: PASS/FAIL per check, names what is missing
+python skills/market-intel/scripts/verify_config.py          # doctor: PASS/FAIL per check, names what is missing
 ```
 
 ## Switching between two configs (hot-swap), E5
@@ -179,7 +179,7 @@ export MARKET_INTEL_CONFIG=~/configs/work       # config A
 export MARKET_INTEL_CONFIG=~/configs/personal   # config B — same skill, different state
 ```
 
-Verify the swap: `python scripts/init_config.py --out ~/configs/work` and `--out ~/configs/personal`,
+Verify the swap: `python skills/market-intel/scripts/init_config.py --out ~/configs/work` and `--out ~/configs/personal`,
 run `verify_config.py` against each, then flip `$MARKET_INTEL_CONFIG` between them, both must
 verify READY.
 

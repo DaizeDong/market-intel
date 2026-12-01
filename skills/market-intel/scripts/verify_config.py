@@ -38,7 +38,7 @@ def detect_skill():
 
 
 def discover(skill, override):
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from config_paths import companion_root
     selected = companion_root(override)
     return (str(selected), "shared companion selection") if selected is not None else (None, None)
@@ -126,7 +126,7 @@ def main():
     print("Discovery env var: %s (and %s_DIR)" % (env_var(skill), env_var(skill)))
     if not cfg:
         print("  [%s] config located -> none found." % FAIL)
-        print("       Set %s=<dir> or run: python scripts/init_config.py" % env_var(skill))
+        print("       Set %s=<dir> or run: python skills/market-intel/scripts/init_config.py" % env_var(skill))
         return 1
     print("  resolved via %s -> %s" % (how, cfg))
     print("RESOLVED: " + cfg)

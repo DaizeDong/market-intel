@@ -117,7 +117,7 @@ accounts for heavy/write work and respect the disconfirmation + source-tier guar
 If the topic clearly depends on a source that is missing or not connected:
 
 > "This topic depends on <source> (e.g. real X tweet data). Recommend installing it:
-> Use the selected host's supported setup path (cost notes in `reference/volatile/pricing-install.md`); secret values stay in local configuration.
+> Use the selected host's supported setup path (cost notes in `reference/pricing-install.md`); secret values stay in local configuration.
 > Activation may require a restart or reconnect in the selected host. Until this session exposes
 > the needed operation and a fresh response passes verification, I'll use an evidenced fallback
 > and flag the setup gap. If activation and verification succeed, the source can be used in this session."
@@ -256,11 +256,11 @@ setup vs hard-gap), full source list.
 ## Close the feedback loop (Step 5, write what you observed)
 
 At the end of a research run, record one observation per source used with
-`python tools/incident_helper.py --slug <slug> --outcome <outcome> --detail "<what happened>" --domain <domain> --d-code none --apply`
+`python skills/market-intel/scripts/incident_helper.py --slug <slug> --outcome <outcome> --detail "<what happened>" --domain <domain> --d-code none --apply`
 and answer `y` at step 1; never append to the ledger by hand. The helper writes this
 machine's lane, `metrics/live-runs.jsonl.d/<machine id>.jsonl` below the PRIVATE DATA directory (for
 example `node-a.jsonl`), and fails when `CLAUDE_MACHINE_ID` is unset. The resolver is
-`fleet_guards.runtime`; the incident helper uses `tools/private_inventory.py`
+`fleet_guards.runtime`; the incident helper uses `skills/market-intel/scripts/private_inventory.py`
 to resolve the final canonical destination inside the companion worktree before writing.
 If storage is missing or unresolved, stop persistence, explain the required setup,
 and retain the observations in the reply until storage is ready. Never write this
@@ -290,7 +290,7 @@ Do not hand-write real-run records into public examples.
   - **L0** = `reference/install-guide.md`, universal mechanics (prerequisites, MCP transport
     choice on Windows, secret hygiene, BOM rules, Python install target). Read when bootstrapping
     a fresh machine or onboarding any new tool category.
-  - **L1** = `reference/volatile/pricing-install.md`, per-domain, time-stamped exact commands +
+  - **L1** = `reference/pricing-install.md`, per-domain, time-stamped exact commands +
     current prices. Read when actually guiding an install for a specific domain. **Prices rot;
     re-verify the live site before quoting.**
   - **L2** = `reference/tools/<slug>.md` (judgment) and optionally `reference/tools/<slug>.auto.md`

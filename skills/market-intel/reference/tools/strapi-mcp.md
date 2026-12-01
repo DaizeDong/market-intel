@@ -10,7 +10,7 @@
 Strapi 5 ships a **native MCP baked into the admin**, **token-scoped per content type**. **Decision rule:** pick when you already self-host a Strapi 5 instance and want compliant, scoped write access without standing up an extra MCP server. It's the self-host headless choice (vs. hosted Sanity/Contentful); choose it for data-sovereignty / on-prem requirements, not for a hosted-convenience win.
 
 ## Install
-See `reference/volatile/pricing-install.md` → content-cms. The MCP is **baked-in** to Strapi 5, enable it in your self-hosted instance and point the client at it; no separate `npx`/`uvx` package. Auth via an **admin/API token**. Since it's self-host, the endpoint is your own server URL (HTTP). Restart / `/mcp` reconnect after adding.
+See `reference/pricing-install.md` → content-cms. The MCP is **baked-in** to Strapi 5, enable it in your self-hosted instance and point the client at it; no separate `npx`/`uvx` package. Auth via an **admin/API token**. Since it's self-host, the endpoint is your own server URL (HTTP). Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 Create an **API token** in Strapi Admin (Settings → API Tokens), scoped to the content types it should touch. Token is a long-lived secret, secret-hygiene: copy via clipboard, edit `~/.claude.json` directly, never echo via `claude mcp add`. See `reference/install-guide.md`.

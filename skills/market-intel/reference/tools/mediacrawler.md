@@ -16,7 +16,7 @@ Playwright-based crawler purpose-built for **7 Chinese platforms**: 小红书 (X
 
 ## Install in a PRIVATE runtime checkout
 Before any real run, resolve the full consumer checkout and use
-`tools/private_inventory.py`'s `resolve_destination(path=...)` for individual
+`skills/market-intel/scripts/private_inventory.py`'s `resolve_destination(path=...)` for individual
 config/output files and `resolve_directory(path=...)` for existing runtime or
 browser-profile directories. Pass the final absolute path. Each check resolves the
 containing Git worktree, including a repository rooted at the directory itself,

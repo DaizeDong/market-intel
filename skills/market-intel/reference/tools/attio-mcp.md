@@ -16,7 +16,7 @@ here. Attio's flexible schema makes it pleasant for custom objects, but it's sti
 ## Install
 Official OAuth connector / hosted MCP, connect in Claude → Customize → Connectors → Attio (or the
 official MCP URL). OAuth, no key to paste. Prefer the hosted/HTTP path on Windows. Volatile line:
-`reference/volatile/pricing-install.md` → leadgen-crm. L0 mechanics: `reference/install-guide.md`.
+`reference/pricing-install.md` → leadgen-crm. L0 mechanics: `reference/install-guide.md`.
 MCP takes effect only after session restart / `/mcp` reconnect.
 
 ## Auth / keys

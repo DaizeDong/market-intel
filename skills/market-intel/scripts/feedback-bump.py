@@ -28,13 +28,13 @@ When to run:
 
 Usage:
     # report-only (default), 30-day window
-    python tools/feedback-bump.py
+    python skills/market-intel/scripts/feedback-bump.py
 
     # 90-day catch-up window, dump JSON
-    python tools/feedback-bump.py --since 2026-03-16 --out <absolute-private-companion-report-path>
+    python skills/market-intel/scripts/feedback-bump.py --since 2026-03-16 --out <absolute-private-companion-report-path>
 
     # actually mutate tool docs (cleanup pass auto-bump)
-    python tools/feedback-bump.py --mode bump --since 2026-03-16
+    python skills/market-intel/scripts/feedback-bump.py --mode bump --since 2026-03-16
 
 Exit codes:
     0 — clean sweep (no hot domains, no P2 trigger)
@@ -63,7 +63,7 @@ from live_run_contract import VALID_OUTCOMES, REVIEW_OUTCOMES, documentation_ver
 from document_io import DocumentError, read_document, replace_document
 import private_inventory
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[3]
 TOOLS_DIR = REPO_ROOT / "skills" / "market-intel" / "reference" / "tools"
 
 SKILL = "market-intel"

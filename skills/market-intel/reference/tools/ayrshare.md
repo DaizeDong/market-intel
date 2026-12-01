@@ -10,7 +10,7 @@
 Managed multi-platform social API (13+ platforms) built for **multi-user / multi-client** SaaS, each end-user gets a "Profile Key" and connects their own accounts under your master key. **Decision rule:** pick Ayrshare only when you are an **agency/SaaS managing many separate users' accounts** and want one vendor to absorb the OAuth/upkeep per client. For single-user or cost-sensitive jobs it is overkill, at $149/mo+ it is far pricier than **Buffer** (free tier) or **Blotato** ($29/mo); reach for it for the multi-user Profile-Key model, not for raw posting.
 
 ## Install
-Get an API key from the Ayrshare dashboard, then add the official MCP (HTTP, **prefer on Windows**). Exact, time-stamped command: `reference/volatile/pricing-install.md → social-publishing`. A newly added MCP only works **after a session restart / `/mcp` reconnect**. L0 mechanics: `reference/install-guide.md`.
+Get an API key from the Ayrshare dashboard, then add the official MCP (HTTP, **prefer on Windows**). Exact, time-stamped command: `reference/pricing-install.md → social-publishing`. A newly added MCP only works **after a session restart / `/mcp` reconnect**. L0 mechanics: `reference/install-guide.md`.
 
 ## Auth / keys
 Master **API key** from the dashboard; multi-user posting additionally uses per-user **Profile Keys** (Business plan). Secret-hygiene (one line): never `browser_snapshot` the key page, user copies → clipboard → direct `~/.claude.json` edit, not `claude mcp add` (which echoes the key); full procedure in `reference/install-guide.md`.

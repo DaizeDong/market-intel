@@ -10,7 +10,7 @@
 You **describe what to extract in plain words** ("get every product name + price + rating") and it builds an internal scraping *graph* (fetch → parse → LLM-extract) that returns structured JSON. **Pick it over crawl4ai** when the page layout is irregular or unknown and you'd rather write a prompt than CSS selectors; pick it over browser-use when you only need read/extract, not multi-step clicking. Default to playwright MCP / crawl4ai first, reach for ScrapeGraphAI when selector-writing is the bottleneck.
 
 ## Install
-`pip install scrapegraphai` then `playwright install` (it uses Playwright to render). Python ≥3.10. Not an MCP, call from a short Python harness. L1 line: `reference/volatile/pricing-install.md#browser-automation`. On Windows prefer WSL or a clean venv to dodge native Playwright path quirks (see `install-guide.md` Windows notes).
+`pip install scrapegraphai` then `playwright install` (it uses Playwright to render). Python ≥3.10. Not an MCP, call from a short Python harness. L1 line: `reference/pricing-install.md#browser-automation`. On Windows prefer WSL or a clean venv to dodge native Playwright path quirks (see `install-guide.md` Windows notes).
 
 ## Model integration status
 This source is cataloged as requiring setup. The upstream direct-provider example

@@ -10,7 +10,7 @@
 Full-stack SEO/competitor toolkit over MCP, keyword volume & difficulty, organic/paid competitor research, domain overview, position tracking, and site audit. **Decision rule:** pick Semrush when you want **one mature, broad platform** covering keywords + competitors + audit and the client already pays for it. If you're choosing fresh on value, **SE Ranking** (shard: "best pro-tier value", 160+ tools + ready Claude Skills, 14-day 100k-credit trial) usually wins; for **backlink depth** go **Ahrefs**; for **cheap bulk SERP/keywords** go **DataForSEO**; for **your own site** go free **GSC**.
 
 ## Install
-Hosted MCP tied to your Semrush account/API. Exact add command + the price tiers: `reference/volatile/pricing-install.md → seo-keywords`. Prefer the HTTP form on Windows (L0). L0 transport/secret/Windows mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
+Hosted MCP tied to your Semrush account/API. Exact add command + the price tiers: `reference/pricing-install.md → seo-keywords`. Prefer the HTTP form on Windows (L0). L0 transport/secret/Windows mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 Requires an active **Semrush Pro plan or higher** plus API access (API/units are gated to paid tiers, **no free tier**). Get the key from your Semrush account settings. **Secret hygiene (one line):** don't `browser_snapshot` the key page or paste the key into the transcript; copy → write into `~/.claude.json` from clipboard, not `claude mcp add` (echoes the header). See `reference/install-guide.md`.

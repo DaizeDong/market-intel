@@ -73,7 +73,7 @@ Apply the same synchronization to a rename.
 
 **Verify:** confirm the retained shard/index/card tombstones and registry consistency, including
 the optional successor's registration. Run
-`python tools/verify_matrix.py --no-cache --base <baseline-ref>` from the full consumer
+`python skills/market-intel/scripts/verify_matrix.py --no-cache --base <baseline-ref>` from the full consumer
 checkout, using the verified prior commit as the baseline, and confirm STRUCT / REPO / FRESH /
 TOOLS / REGISTRY pass. Advance `## Last verified` only after the required scope was rechecked.
 

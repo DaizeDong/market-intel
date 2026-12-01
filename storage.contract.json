@@ -229,8 +229,8 @@
       "path_pattern": "data/metrics/live-runs.jsonl.d/*.jsonl",
       "purpose": "Source observations and corrections",
       "schema": "skills/market-intel/reference/live-run-contract.json and live-run-schema.json",
-      "producer": "tools/incident_helper.py",
-      "consumer_or_final_deliverable": "tools/feedback-bump.py",
+      "producer": "skills/market-intel/scripts/incident_helper.py",
+      "consumer_or_final_deliverable": "skills/market-intel/scripts/feedback-bump.py",
       "rebuild_or_restore": "Restore retained event records; do not relabel legacy outcomes",
       "retention_rule": {
         "class": "core",
@@ -281,7 +281,7 @@
       "path_pattern": "data/inventory/**",
       "purpose": "Latest machine and session evidence",
       "schema": "CONFIG.md and reference/host-capabilities.md",
-      "producer": "tools/console.py and the current-session adapter",
+      "producer": "skills/market-intel/scripts/console.py and the current-session adapter",
       "consumer_or_final_deliverable": "Selected-operation readiness",
       "rebuild_or_restore": "Recollect scoped inventory and current-session observations",
       "retention_rule": {
@@ -495,7 +495,7 @@
       "path_pattern": "data/cache/gh-api-cache.json",
       "purpose": "Cached GitHub metadata observations",
       "schema": "JSON object",
-      "producer": "tools/private_cache.py through enabled verification cache writers",
+      "producer": "skills/market-intel/scripts/private_cache.py through enabled verification cache writers",
       "consumer_or_final_deliverable": "Offline reuse of source-verification metadata",
       "rebuild_or_restore": "Restore retained observations or drafts from the PRIVATE companion Git history; a new run does not reproduce an earlier observation.",
       "retention_rule": {
@@ -508,7 +508,7 @@
       "path_pattern": "data/cache/l0-cache.json",
       "purpose": "Cached deterministic source-check observations",
       "schema": "JSON object",
-      "producer": "tools/private_cache.py through enabled verification cache writers",
+      "producer": "skills/market-intel/scripts/private_cache.py through enabled verification cache writers",
       "consumer_or_final_deliverable": "L0 source validation and cache reuse",
       "rebuild_or_restore": "Restore retained observations or drafts from the PRIVATE companion Git history; a new run does not reproduce an earlier observation.",
       "retention_rule": {
@@ -534,7 +534,7 @@
       "path_pattern": "data/reports/feedback.json",
       "purpose": "Private feedback analysis and proposed source changes",
       "schema": "JSON object",
-      "producer": "tools/feedback-bump.py with an explicit output request",
+      "producer": "skills/market-intel/scripts/feedback-bump.py with an explicit output request",
       "consumer_or_final_deliverable": "Human review of feedback changes",
       "rebuild_or_restore": "Restore retained observations or drafts from the PRIVATE companion Git history; a new run does not reproduce an earlier observation.",
       "retention_rule": {

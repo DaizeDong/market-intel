@@ -2,7 +2,7 @@
 
 > Maintenance commands below require the full consumer checkout. Replace
 > `<absolute-market-intel-checkout>` with its located absolute path, and confirm
-> that `tools/console.py` and `.claude-plugin/plugin.json` exist there. An installed
+> that `skills/market-intel/scripts/console.py` and `.claude-plugin/plugin.json` exist there. An installed
 > skill-only directory or the current user project is not a checkout substitute.
 > These commands guide setup; research uses current host tools directly.
 
@@ -37,7 +37,7 @@ search was run and found nothing, not proof of no risk.
 - **Uncovered tools (explicit gaps, not silent skips):** <tool, reason: cold-mcp / missing-key / unreachable / paid-tier-only>
 - **Not covered / insufficient data:** <dimensions that returned empty/failed>
 - **Configure for deeper data (JIT, theme-tied):** "To deepen <this theme aspect>, configure
-  <source> (<free-key | free-tier | install-no-key | paid $X>), `python "<absolute-market-intel-checkout>/tools/console.py" connect <slug>`
+  <source> (<free-key | free-tier | install-no-key | paid $X>), `python "<absolute-market-intel-checkout>/skills/market-intel/scripts/console.py" connect <slug>`
   (canonical, resolves by slug), or see `reference/activation-recipes.md` for the key source;
   then activate in the selected host and verify a fresh operation response. Configuration alone does not grant readiness."
 

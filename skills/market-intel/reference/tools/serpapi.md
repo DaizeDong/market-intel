@@ -10,7 +10,7 @@
 Returns structured JSON from many search engines, Google/Bing organic + features, plus **Google Trends**, with the anti-bot/parsing handled for you. **Decision rule:** pick SerpApi for **clean, low-volume, multi-engine SERP or Google Trends JSON** where reliability-per-call matters more than unit cost, e.g. a few ranked-result or Trends pulls in an agent flow. At any **volume** it gets expensive fast (the shard's recurring warning); for bulk SERP use **DataForSEO** (~1/10 the unit cost), and for **zero-cost** SERP self-host **SearXNG** (④). Its **trends-discovery** cross-use (Google Trends JSON) is its other strong card.
 
 ## Install
-Hosted API with an MCP wrapper (key-based). Exact add command + the free-250 note: `reference/volatile/pricing-install.md → seo-keywords`. Prefer the HTTP form on Windows (L0). L0 transport/secret/Windows mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
+Hosted API with an MCP wrapper (key-based). Exact add command + the free-250 note: `reference/pricing-install.md → seo-keywords`. Prefer the HTTP form on Windows (L0). L0 transport/secret/Windows mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 Sign up at serpapi.com → private API key. **Free tier = 250 searches/mo** (confirmed at pricing page 2026-06; up from the old ~100). Paid plans add throughput-per-hour caps on top of monthly search counts. **Secret hygiene (one line):** keep the key out of the transcript, write it into `~/.claude.json` from clipboard rather than `claude mcp add`, and don't `browser_snapshot` the key page. See `reference/install-guide.md`.

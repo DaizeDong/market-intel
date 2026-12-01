@@ -16,7 +16,7 @@ approval wall, so the compliant path is usually unavailable.
 
 ## Install
 Ready MCP, add per the repo (Docker or local). Supply a LinkedIn session cookie (`li_at`). Prefer
-HTTP transport on Windows. Volatile line: `reference/volatile/pricing-install.md` → social-publishing.
+HTTP transport on Windows. Volatile line: `reference/pricing-install.md` → social-publishing.
 MCP takes effect only after session restart / `/mcp` reconnect.
 
 ## Auth / keys

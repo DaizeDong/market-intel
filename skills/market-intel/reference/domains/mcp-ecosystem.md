@@ -81,4 +81,4 @@ Mechanical implication: this shard is **read by** Discovery D1.A + D1.B + D1.C s
 - LLM/agent frameworks that *consume* MCPs (Claude Code, Cursor, Cline), those are install surfaces, tracked above only as discovery channels, not as research-data sources.
 - Anthropic Skills (orthogonal capability layer), separate shard `domains/ready-skills.md`.
 
-**Install guidance:** no installable artifact for this shard, it is a pure discovery surface registry. Per-MCP install guidance lives in `reference/volatile/pricing-install.md` under the relevant domain.
+**Install guidance:** no installable artifact for this shard, it is a pure discovery surface registry. Per-MCP install guidance lives in `reference/pricing-install.md` under the relevant domain.

@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-CONTRACT_PATH = Path(__file__).resolve().parents[1] / 'skills/market-intel/reference/live-run-contract.json'
+CONTRACT_PATH = Path(__file__).resolve().parents[1] / 'reference/live-run-contract.json'
 CONTRACT = json.loads(CONTRACT_PATH.read_text(encoding='utf-8'))
 SCHEMA_VERSION = CONTRACT['schema_version']
 VALID_OUTCOMES = frozenset(CONTRACT['outcomes'])

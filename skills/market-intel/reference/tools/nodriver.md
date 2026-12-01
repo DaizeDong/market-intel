@@ -10,7 +10,7 @@
 The **successor to undetected-chromedriver** from the same author, drives a real Chrome directly over CDP with **no Selenium/webdriver**, so it evades many bot-detection fingerprints out of the box. **Pick it when plain playwright MCP / crawl4ai gets blocked** (Cloudflare/DataDome 403, CAPTCHA loop) and you want a free, code-level escalation before paying Bright Data ②. Sibling escalation: camoufox (Firefox, stronger fingerprint spoofing), try nodriver first if you're already Chrome-based.
 
 ## Install
-`pip install nodriver` (Python ≥3.10; uses your installed Chrome/Chromium). Not an MCP, call from a short async Python harness. L1 line: `reference/volatile/pricing-install.md#browser-automation`. On Windows it launches the local Chrome binary directly (fewer Playwright path quirks than the Playwright-based tools), but still prefer a clean venv (see `install-guide.md` Windows notes).
+`pip install nodriver` (Python ≥3.10; uses your installed Chrome/Chromium). Not an MCP, call from a short async Python harness. L1 line: `reference/pricing-install.md#browser-automation`. On Windows it launches the local Chrome binary directly (fewer Playwright path quirks than the Playwright-based tools), but still prefer a clean venv (see `install-guide.md` Windows notes).
 
 ## Auth / keys
 No service key. Target-site auth = a logged-in profile / cookies you supply (it can reuse a real Chrome user-data-dir, which helps it look human). No LLM key needed, it's a low-level driver, not an LLM agent. Not key-bearing.

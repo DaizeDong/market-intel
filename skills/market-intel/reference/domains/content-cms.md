@@ -30,7 +30,7 @@ CMS backend → WordPress MCP / Sanity hosted MCP. Cross-platform syndication �
 **SEO命门:** any cross-platform syndication MUST set canonical URL to your own original, or get
 dedup-penalized. Rate limits: Webflow publish 1/min, Notion ~3 req/s.
 
-**Install guidance:** `reference/volatile/pricing-install.md` → content-cms.
+**Install guidance:** `reference/pricing-install.md` → content-cms.
 
 **Saturation flag (set 2026-06-17 sweep):** 10+ sources cover headless/visual/syndication routes;
 5 fresh candidates from the 2026-06-17 sweep all demoted to watch as not needle-moving. Next sweep:

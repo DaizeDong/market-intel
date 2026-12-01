@@ -10,7 +10,7 @@
 The one irreplaceable Amazon source: full historical **price curve + BSR/sales-rank history + Buy Box / stock history** for any ASIN, going back years. Pick Keepa whenever the question needs *history* (price seasonality, BSR trend, was-it-ever-this-cheap), no free/scrape route can backfill that. For live spot prices only, the free ④ route (Discount-Bandit, playwright) is cheaper; reach for Keepa specifically because the OSS route can only accrue history from *its own deploy day*, never the past.
 
 ## Install
-KEEPA_API_KEY from keepa.com → run a ready MCP. The exact (volatile) command line lives in `reference/volatile/pricing-install.md` → `ecommerce-arbitrage`. Both MCPs are stdio (local `uvx`/node), on Windows prefer testing in a plain shell first per `reference/install-guide.md` (Windows notes); there is no hosted HTTP MCP. `.mcpb` one-click via BWB03 is the lowest-friction path.
+KEEPA_API_KEY from keepa.com → run a ready MCP. The exact (volatile) command line lives in `reference/pricing-install.md` → `ecommerce-arbitrage`. Both MCPs are stdio (local `uvx`/node), on Windows prefer testing in a plain shell first per `reference/install-guide.md` (Windows notes); there is no hosted HTTP MCP. `.mcpb` one-click via BWB03 is the lowest-friction path.
 
 ## Auth / keys
 Key from keepa.com dashboard after subscribing (no free tier for the API, the website's product graphs are free, the *API* is not). Key-bearing → one-line hygiene: never `browser_snapshot` the key page (renders plaintext in DOM); have the user copy → clipboard, edit `~/.claude.json` directly, verify by length only. Full rules in `reference/install-guide.md` (Secret-handling hygiene).

@@ -21,7 +21,7 @@ and read its installed instructions. Market-intel does not bundle or install sib
 If absent, use a verified raw Exa MCP operation, prepare setup from current provider
 instructions, or use a verified search alternative and report the gap. After reconnecting,
 verify the selected operation, authorization and useful content in the active session.
-Generic mechanics: `reference/install-guide.md`; historical plans: `reference/volatile/pricing-install.md`.
+Generic mechanics: `reference/install-guide.md`; historical plans: `reference/pricing-install.md`.
 
 ## Auth / keys
 Start keyless for a small check. Higher-volume access may require an account and current provider

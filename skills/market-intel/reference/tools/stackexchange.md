@@ -33,7 +33,7 @@ jumps to 10k req/day. No SDK needed; `curl` + `jq` or `requests` works.
 # After register: the page shows your API Key (~28 chars, prefix "rl_").
 ```
 
-L0 mechanics: `reference/install-guide.md`. L1 commands: `reference/volatile/pricing-install.md → reddit-community`. No `claude mcp add` needed.
+L0 mechanics: `reference/install-guide.md`. L1 commands: `reference/pricing-install.md → reddit-community`. No `claude mcp add` needed.
 
 ## Auth / keys
 

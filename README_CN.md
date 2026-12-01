@@ -67,7 +67,7 @@ git clone https://github.com/DaizeDong/market-intel.git ~/.claude/plugins/market
 ## 配置
 
 运行维护命令前，先找到完整的工具检出目录。把 `<absolute-market-intel-checkout>`
-替换为它的绝对路径，并确认其中存在 `tools/console.py` 和 `.claude-plugin/plugin.json`。
+替换为它的绝对路径，并确认其中存在 `skills/market-intel/scripts/console.py` 和 `.claude-plugin/plugin.json`。
 安装插件不会让这些脚本出现在当前项目目录中。
 
 `market-intel` 是**带 config 的 skill**, 它从一个**独立、私有**的伴随 config 仓读取每用户状态(密钥、已装工具
@@ -195,7 +195,7 @@ twikit 仅在重新核验操作后作为有条件的备选；时效限制见
 
 **壁垒路线：** ① 官方 API（合规、多为付费）· ② 转售 API（服务商承担壁垒、便宜、灰区）· ③ 自托管抓取（逆向 API、免费、自备账号+代理、有封号风险）· ④ **浏览器自动化 / 模拟人**,真实登录态浏览器（playwright MCP + 免费开源仓库）。浏览器可以读取 API 未提供的渲染后或登录后字段，无需 API 费用。skill 在适用时**优先走路线 ④**，只在需要它无法回溯的历史数据（如 Keepa 历史价）、规模化可靠性、或合规（无封号风险）时才用 ①/②。
 
-三层安装指南：[`install-guide.md`](skills/market-intel/reference/install-guide.md)（L0 安装机制）→ [`pricing-install.md`](skills/market-intel/reference/volatile/pricing-install.md)（L1 逐方向命令 + 价格，带 `last_verified` 时间戳）→ [`tools/<slug>.md`](skills/market-intel/reference/tools/index.md)（L2 逐工具）。时效价格引用前请到官网二次核实。
+三层安装指南：[`install-guide.md`](skills/market-intel/reference/install-guide.md)（L0 安装机制）→ [`pricing-install.md`](skills/market-intel/reference/pricing-install.md)（L1 逐方向命令 + 价格，带 `last_verified` 时间戳）→ [`tools/<slug>.md`](skills/market-intel/reference/tools/index.md)（L2 逐工具）。时效价格引用前请到官网二次核实。
 
 ### 姊妹 skill, 消费侧特化
 

@@ -18,7 +18,7 @@ verify → Smartlead outreach → your CRM MCP.**
 Connect via Claude → Customize → Connectors → "Apollo.io" (OAuth flow, no API key pasted). This is a
 native connector, not `claude mcp add`. ⚠ **Turn OFF Claude model training in Apollo's settings BEFORE
 connecting**, your prospect data is PII. Takes effect after `/mcp` reconnect / session restart.
-Exact step lives in `reference/volatile/pricing-install.md#leadgen-crm`; L0 mechanics in `reference/install-guide.md`.
+Exact step lives in `reference/pricing-install.md#leadgen-crm`; L0 mechanics in `reference/install-guide.md`.
 
 ## Auth / keys
 OAuth, no long-lived secret enters the transcript, so the usual key-hygiene script is not needed here.

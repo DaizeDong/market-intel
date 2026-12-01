@@ -16,7 +16,7 @@ until checked against that version; the dated repository is stale and may need d
 repairs on a current Python. Do not start its daemon, feature computation or server from
 the public source directory as a setup shortcut.
 
-Before any runtime launch, use the full Market checkout's `tools/private_inventory.py`
+Before any runtime launch, use the full Market checkout's `skills/market-intel/scripts/private_inventory.py`
 to verify an existing PRIVATE versioned runtime. Identify every database, fetched-paper
 cache, feature artifact, log, configuration file and personal tag/seed-paper store.
 Launch only through an adapter that redirects all these writes to supported absolute

@@ -38,7 +38,7 @@ your own site's real traffic (free, irreplaceable).
 **Shaky (avoid for prod):** pytrends (archived, 429s), "free Ahrefs" scraper MCPs needing CAPTCHA
 solvers. No official MCP: Moz, Majestic, Sitebulb.
 
-**Install guidance:** `reference/volatile/pricing-install.md` → seo-keywords.
+**Install guidance:** `reference/pricing-install.md` → seo-keywords.
 
 **Top-pick grandfather watch (set 2026-06-17 sweep):** DataForSEO has been the unchallenged top
 pick for ≥3 consecutive sweeps. PHILOSOPHY P1 generative test: *why* is DataForSEO the default? Is

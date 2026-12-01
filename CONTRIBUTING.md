@@ -34,7 +34,7 @@ tool card and registry record.
 Run the deterministic gate:
 
 ```bash
-python tools/verify_matrix.py
+python skills/market-intel/scripts/verify_matrix.py
 ```
 
 This runs the layered checks: STRUCT / TOOLS / REPO / STAR / **GHACTIVE** / FRESH / DOCCOVER /
@@ -53,7 +53,7 @@ parent and it is the configured sanitized baseline. Missing history without this
 remains `NOT_EXAMINED`.
 
 **GHACTIVE** is the deterministic activity gate. Full spec lives in
-`tools/verify_matrix.py` module docstring (canonical). Short version: every github.com URL
+`skills/market-intel/scripts/verify_matrix.py` module docstring (canonical). Short version: every github.com URL
 in any shard gets a real `gh api` check; 404 / archived / >12mo stale all gate the PR. If
 an activity check reports staleness, review the evidence against `CONSTITUTION.md` C4.
 `D-STALE` requires more than 18 months without a push and a verified replacement added.

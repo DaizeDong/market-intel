@@ -10,7 +10,7 @@
 Smart-money wallet labels + token "god mode": entity-labeled flows, holder breakdowns, Smart Money / Profiler / Token Screener / Portfolio / Hyperliquid endpoints. Pick it ONLY when the question hinges on *who* is moving, labeled smart-money accumulation/distribution that raw on-chain (Etherscan/Blockscout) can't tell you. For plain price, balances, tx, or TVL/yields, the free siblings (CoinGecko, Etherscan, DefiLlama) win, do not pay Nansen for those.
 
 ## Install
-Official Nansen MCP + REST API gated behind a paid subscription. Connection guide + supported tools at https://docs.nansen.ai (MCP section). Prefer the HTTP/remote MCP on Windows over stdio (install-guide.md → MCP transport). Exact command rots, verify the L1 line in `reference/volatile/pricing-install.md` → crypto-defi and the docs before adding.
+Official Nansen MCP + REST API gated behind a paid subscription. Connection guide + supported tools at https://docs.nansen.ai (MCP section). Prefer the HTTP/remote MCP on Windows over stdio (install-guide.md → MCP transport). Exact command rots, verify the L1 line in `reference/pricing-install.md` → crypto-defi and the docs before adding.
 
 ## Auth / keys
 API key issued from the Nansen dashboard once on a qualifying plan. Key-bearing: do NOT `claude mcp add` (it echoes the key to the transcript); have the user copy the key and edit `~/.claude.json` directly. Never `browser_snapshot` the key page. Full procedure in `reference/install-guide.md` → Secret-handling hygiene.

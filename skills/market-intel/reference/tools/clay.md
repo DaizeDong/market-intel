@@ -18,7 +18,7 @@ many-provider plumbing.
 Clay exposes an MCP via API key. Add as a key-bearing source: have the **user** run the
 `-e CLAY_API_KEY=...` / header form themselves, or edit `~/.claude.json` directly from clipboard, do
 NOT use `claude mcp add` with the key inline (it echoes the secret). Prefer HTTP transport on Windows.
-Exact current command: `reference/volatile/pricing-install.md#leadgen-crm`; L0 mechanics + transport
+Exact current command: `reference/pricing-install.md#leadgen-crm`; L0 mechanics + transport
 choice: `reference/install-guide.md`. Takes effect after `/mcp` reconnect.
 
 ## Auth / keys

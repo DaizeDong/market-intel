@@ -15,7 +15,7 @@ xiaohongshu-mcp / MediaCrawler ④.
 
 ## Install
 `pip install instagrapi` (Python ≥ 3.10). No ready MCP, call it from a small script or wrap as a
-tool. Volatile line: `reference/volatile/pricing-install.md` → social-publishing / browser-automation.
+tool. Volatile line: `reference/pricing-install.md` → social-publishing / browser-automation.
 
 ## Auth / keys
 Logs in with **real IG username + password** (and handles 2FA / challenge). Persist the session with

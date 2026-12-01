@@ -14,7 +14,7 @@ No install, it is plain REST, no key, no MCP server. Call from a shell or any HT
 ```
 curl https://api.llama.fi/protocols
 ```
-Endpoints are split across hosts by category: `api.llama.fi` (TVL/fees/volume), `yields.llama.fi` (yields), `stablecoins.llama.fi` (stablecoins), `coins.llama.fi` (price-by-contract). Pro endpoints live under `https://pro-api.llama.fi/{API_KEY}/...`. No Windows-specific quirks (no local process). See L1 line in `reference/volatile/pricing-install.md` → crypto-defi; L0 mechanics in `reference/install-guide.md`.
+Endpoints are split across hosts by category: `api.llama.fi` (TVL/fees/volume), `yields.llama.fi` (yields), `stablecoins.llama.fi` (stablecoins), `coins.llama.fi` (price-by-contract). Pro endpoints live under `https://pro-api.llama.fi/{API_KEY}/...`. No Windows-specific quirks (no local process). See L1 line in `reference/pricing-install.md` → crypto-defi; L0 mechanics in `reference/install-guide.md`.
 
 ## Auth / keys
 None for the open API, do not send an Authorization header. A key is only needed for the $300/mo Pro tier (richer history, emissions, active-users, locked breakdowns); the key goes **in the URL path** (`pro-api.llama.fi/{KEY}/...`), so if you ever use Pro, treat that URL as a secret, never paste it into the transcript or commit it; have the user hold it.

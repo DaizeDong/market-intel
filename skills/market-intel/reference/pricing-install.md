@@ -1,4 +1,4 @@
-# Volatile: pricing & install commands
+# Pricing and Install Commands
 
 > ⚠️ ALL prices and exact commands below are time-stamped and rot fast. **Verify against the
 > official site before quoting or installing.** `last_verified: 2026-05` unless noted.
@@ -39,7 +39,7 @@
   Hobby $16/mo yearly). Repo github.com/firecrawl/firecrawl (176k★).
 - Tavily: hosted HTTP MCP at `https://mcp.tavily.com/mcp`; configure authentication through
   the selected host's supported private settings and approved no-echo transfer. Follow the
-  [installation guide](../install-guide.md) for value-free verification (historical free tier:
+  [installation guide](install-guide.md) for value-free verification (historical free tier:
   1000 credits/mo; verify current terms and endpoint authentication before setup).
 - Parallel: keyless hosted MCP at https://search.parallel.ai/mcp; free light use, higher limits require authentication. See `reference/tools/parallel.md` (checked 2026-09-23).
 - Exa: remote MCP, free 1000/mo with key or 150/day no-key (historical plan notes; confirm current terms). Discover `exa-search` in the active host and verify the selected operation before relying on it.
@@ -50,7 +50,7 @@
   browser_snapshot the page; write the URL via direct .claude.json edit (NOT `claude mcp add`, which
   echoes the URL+token). Verify only through a supported diagnostic for the selected server,
   returning allowlisted name, connection status and authentication state, as specified in the
-  [installation guide](../install-guide.md). Raw listings and token-specific masking are not
+  [installation guide](install-guide.md). Raw listings and token-specific masking are not
   safe diagnostics. If the installed host has no such diagnostic, keep connection/authentication
   unverified until a supported check is available; configuration alone is not readiness.
   Stdio alt: `npx @brightdata/mcp` with env `API_TOKEN`.
@@ -91,7 +91,7 @@
 - Blockscout MCP (free, 3000+ chains, no key for dev; read-only on-chain): repo blockscout/mcp-server
   (45★, official), install/endpoint per docs.blockscout.com/devs/mcp-server. Pro key (free) for prod throughput.
 - Hummingbot core: the MCP client is retired after an upstream archive was confirmed on
-  2026-10-06. Follow the [core setup prerequisites](../tools/hummingbot.md). Before
+  2026-10-06. Follow the [core setup prerequisites](tools/hummingbot.md). Before
   launch, verify absolute PRIVATE versioned bind locations and every supported persistent
   writer. A Docker named volume alone does not establish versioning or backup. Keep setup
   pending until the selected version's runtime adapter and private paths are verified.

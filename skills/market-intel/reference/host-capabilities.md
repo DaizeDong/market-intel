@@ -2,7 +2,7 @@
 
 > Maintenance commands below require the full consumer checkout. Replace
 > `<absolute-market-intel-checkout>` with its located absolute path, and confirm
-> that `tools/console.py` and `.claude-plugin/plugin.json` exist there. An installed
+> that `skills/market-intel/scripts/console.py` and `.claude-plugin/plugin.json` exist there. An installed
 > skill-only directory or the current user project is not a checkout substitute.
 > These commands guide setup; research uses current host tools directly.
 
@@ -99,9 +99,9 @@ These commands read the catalog and explicitly supplied evidence without machine
 inventory discovery, credential discovery, network calls or writes:
 
 ```bash
-python "<absolute-market-intel-checkout>/tools/console.py" status
-python "<absolute-market-intel-checkout>/tools/console.py" tool github-mcp --capability search
-python "<absolute-market-intel-checkout>/tools/console.py" connect github-mcp
+python "<absolute-market-intel-checkout>/skills/market-intel/scripts/console.py" status
+python "<absolute-market-intel-checkout>/skills/market-intel/scripts/console.py" tool github-mcp --capability search
+python "<absolute-market-intel-checkout>/skills/market-intel/scripts/console.py" connect github-mcp
 ```
 
 `--capability` selects an operation for the catalog `source_id`; its default is

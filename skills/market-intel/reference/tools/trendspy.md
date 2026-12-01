@@ -15,7 +15,7 @@ pip install trendspy        # sdil87/trendspy
 # or the actively-maintained fork:
 pip install trendspyg       # flack0x/trendspyg
 ```
-Pure library, no MCP transport. Import and call, or wrap in a thin MCP. See `reference/install-guide.md` (Python prereqs). Confirm the package/repo in `reference/volatile/pricing-install.md` → seo-keywords, the OSS Trends landscape is volatile (pytrends is dead; pick the fork with a recent push).
+Pure library, no MCP transport. Import and call, or wrap in a thin MCP. See `reference/install-guide.md` (Python prereqs). Confirm the package/repo in `reference/pricing-install.md` → seo-keywords, the OSS Trends landscape is volatile (pytrends is dead; pick the fork with a recent push).
 
 ## Auth / keys
 None, no account, no API key. (No secret-hygiene concern.)

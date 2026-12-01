@@ -16,7 +16,7 @@ For biomed/multi-venue coverage arXiv misses, prefer `paper-search-mcp` (arXiv +
 ## Install
 MCP: `uvx arxiv-mcp-server` (stdio). On Windows, stdio `uvx` is flaky, if it fails, fall back to the
 raw REST endpoint `http://export.arxiv.org/api/query?search_query=...` (an Atom XML feed, no key).
-Exact command lives in `reference/volatile/pricing-install.md#frontier-research`. L0 MCP/Windows
+Exact command lives in `reference/pricing-install.md#frontier-research`. L0 MCP/Windows
 mechanics: `reference/install-guide.md`.
 
 ## Auth / keys

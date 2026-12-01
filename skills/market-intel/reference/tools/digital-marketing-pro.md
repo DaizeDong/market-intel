@@ -15,7 +15,7 @@ Plugin install (**not** an MCP, no transport/key to run the core):
 /plugin marketplace add indranilbanerjee/neels-plugins
 /plugin install digital-marketing-pro@neels-plugins
 ```
-(The master row says "GitHub clone"; the repo's own README documents this marketplace route as primary, prefer it.) Optional `scripts/` need Python 3.8+, but stdlib-only core works without Python. Activates on session restart. Shard line: `reference/domains/ready-skills.md`; pricing/install: `reference/volatile/pricing-install.md → ready-skills`. L0 mechanics: `reference/install-guide.md`.
+(The master row says "GitHub clone"; the repo's own README documents this marketplace route as primary, prefer it.) Optional `scripts/` need Python 3.8+, but stdlib-only core works without Python. Activates on session restart. Shard line: `reference/domains/ready-skills.md`; pricing/install: `reference/pricing-install.md → ready-skills`. L0 mechanics: `reference/install-guide.md`.
 
 ## Auth / keys
 **None to run the core, it works offline** (MIT, no API key for the audit/monitor skills). No secret-hygiene concern for the plugin itself. Keys are *optional* and only needed if you wire connectors (Slack, HubSpot, Ahrefs, etc.) to execute real automation, those carry their own auth; have the user supply them, don't echo them. Per shard "Judgment", grounding the AEO/GEO audit in *real* citation data is the ceiling: offline mode reasons from best-practice heuristics.

@@ -10,7 +10,7 @@
 Exposes Ahrefs' dataset (≈95 tools) over MCP, backlink profiles, referring domains, organic keywords, Site Explorer, keyword difficulty, content gap. **Decision rule:** reach for Ahrefs **only when backlink depth/quality is the deliverable**, Ahrefs' link index is the strongest in the category and the reason to pay. For keyword volume + competitor + audit at lower cost, **Semrush** or **SE Ranking** are better value; for cheap bulk SERP/keywords, **DataForSEO**; for your own site's real traffic, free **GSC**. Do not pick Ahrefs as a general default, it's the premium backlink specialist.
 
 ## Install
-Hosted HTTP MCP, **Windows-friendly** (no local Node/uv process). Endpoint `https://api.ahrefs.com/mcp/mcp` with your API key as a header. Exact `claude mcp add --transport http` form: `reference/volatile/pricing-install.md → seo-keywords`. L0 transport/secret/Windows mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
+Hosted HTTP MCP, **Windows-friendly** (no local Node/uv process). Endpoint `https://api.ahrefs.com/mcp/mcp` with your API key as a header. Exact `claude mcp add --transport http` form: `reference/pricing-install.md → seo-keywords`. L0 transport/secret/Windows mechanics: `reference/install-guide.md`. Restart / `/mcp` reconnect after adding.
 
 ## Auth / keys
 Requires an active **Ahrefs subscription (Lite or higher)** and an API key/token from your Ahrefs account (API access is gated to paid plans, there is **no free tier**). **Secret hygiene (one line):** never `browser_snapshot` the key page (renders plaintext); have the user copy the key and write it into `~/.claude.json` headers from clipboard, not via `claude mcp add` (which echoes the header). See `reference/install-guide.md`.

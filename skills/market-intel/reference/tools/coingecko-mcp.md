@@ -10,7 +10,7 @@
 Read-only price + market data for 15k+ coins, plus **GeckoTerminal on-chain DEX** data (OHLCV history down to 1s, pool liquidity). **Decision rule:** this is the **default read-only price source** for crypto-defi, reach for it first for any price/market-cap/volume question, and for DEX pool history (it beats DexScreener, which has no history). Pair it with `ccxt` for cross-exchange spreads and `funding-rates-mcp` for perp funding signal. For quotes + TA + derivatives narratives use CoinMarketCap; for on-chain wallet/tx use Etherscan/Blockscout.
 
 ## Install
-HTTP/remote MCP, **public no key**, `npx mcp-remote https://mcp.api.coingecko.com/mcp`. Exact, time-stamped command: `reference/volatile/pricing-install.md → crypto-defi` ("CoinGecko: ... public, no key"). Prefer HTTP transport on Windows. L0 mechanics: `reference/install-guide.md`. A newly added MCP only works after session restart / `/mcp` reconnect.
+HTTP/remote MCP, **public no key**, `npx mcp-remote https://mcp.api.coingecko.com/mcp`. Exact, time-stamped command: `reference/pricing-install.md → crypto-defi` ("CoinGecko: ... public, no key"). Prefer HTTP transport on Windows. L0 mechanics: `reference/install-guide.md`. A newly added MCP only works after session restart / `/mcp` reconnect.
 
 ## Auth / keys
 None for the Demo tier, it is keyless. Only add a key if you upgrade to a paid plan for higher throughput (then secret-hygiene applies; see `reference/install-guide.md`). For most research the free no-key endpoint is sufficient (CONSTITUTION C2, free first).

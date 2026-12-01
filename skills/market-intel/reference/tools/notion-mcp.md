@@ -10,7 +10,7 @@
 Notion's official hosted MCP, reads/writes **Notion-flavored markdown** and is notably **token-efficient** (compact output, good for keeping context small). **Decision rule:** pick when the "CMS" is really a Notion database used as an editorial/content backend, model publish state with a **status property** (e.g. Draft → Published). It's not a true headless CMS; for production content infra prefer Sanity/Contentful/WordPress. Great for internal content ops, research notes, and editorial pipelines.
 
 ## Install
-See `reference/volatile/pricing-install.md` → content-cms. Add the remote HTTP MCP `https://mcp.notion.com/mcp` and complete the **OAuth** flow. HTTP transport is Windows-friendly. Restart / `/mcp` reconnect after adding; OAuth servers show `! Needs authentication` until you finish browser consent.
+See `reference/pricing-install.md` → content-cms. Add the remote HTTP MCP `https://mcp.notion.com/mcp` and complete the **OAuth** flow. HTTP transport is Windows-friendly. Restart / `/mcp` reconnect after adding; OAuth servers show `! Needs authentication` until you finish browser consent.
 
 ## Auth / keys
 OAuth, no long-lived key to paste, little to leak. Authorize in the browser and grant the specific pages/databases the integration may see (Notion's connection picker is page-scoped). See `reference/install-guide.md` for connect/verify mechanics. (No bearer-key clipboard dance needed; it's OAuth.)
