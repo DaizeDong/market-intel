@@ -8,6 +8,7 @@
 [![工具文档](https://img.shields.io/badge/%E5%B7%A5%E5%85%B7%E6%96%87%E6%A1%A3-%E9%80%90%E5%B7%A5%E5%85%B7%E6%93%8D%E4%BD%9C-green?style=flat)](skills/market-intel/reference/tools/index.md)
 [![语言](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-EN%20%2F%20CN-blue?style=flat)](#语言)
 [![Roadmap](https://img.shields.io/badge/Roadmap-v0.30.0-purple?style=flat)](ROADMAP.md)
+[![Built with skill-smith](https://img.shields.io/badge/Built%20with-skill--smith-blueviolet?style=flat)](https://github.com/DaizeDong/skill-smith)
 
 [English](README.md) | [中文版](README_CN.md)
 
@@ -255,6 +256,10 @@ shard](skills/market-intel/reference/domains/consumer-price-compare.md) 路由�
 - 确定性检查覆盖已声明的不变量；真实调研、来源可用性和恢复成功需要相应操作的证据。
 
 ---
+
+## 致谢与引用
+
+本仓库用 [skill-smith](https://github.com/DaizeDong/skill-smith) v0.2.0 构建。脚手架和规范检查来自 skill-smith（MIT）；market-intel 使用自己的 [LICENSE](LICENSE)。引用 market-intel 请用 [CITATION.cff](CITATION.cff)（GitHub 上的 "Cite this repository"）。
 
 ## 语言
 
