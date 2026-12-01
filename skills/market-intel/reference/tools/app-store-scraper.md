@@ -39,7 +39,7 @@ main().catch((error) => {
 - **Throttling under volume**, single-app calls are reliable; bulk review pagination from one IP gets rate-limited (timeouts/empty pages, not a clean error). Add delays/proxies for scale.
 - **Unofficial scraper of Apple endpoints**, more stable than the Play scraper (iTunes lookup API changes rarely, hence the ~10-month-quiet repo is fine), but still verify a live call before trusting a batch.
 - **Public fields only**, no download/revenue numbers; for those use a paid estimator (Sensor Tower).
-- Free + route ③ → per CONSTITUTION C2 prefer it over paid iOS-intel when public fields suffice.
+- Free + route ③ → per Catalog Rule 2 prefer it over paid iOS-intel when public fields suffice.
 
 ## Failure signals & fallback
 Failure looks like: empty result from an `appId`/`id` mismatch, capped/truncated review pages, or timeouts under rate-limiting. **Fallbacks:** resolve the correct id scheme and add proxies/delays for scale; for a both-stores ready MCP use **mobile-store-scraper-mcp**; for Android use the sibling **google-play-scraper**; for download/revenue *estimates* escalate to **Sensor Tower MCP**.

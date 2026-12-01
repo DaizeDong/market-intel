@@ -3,9 +3,7 @@
 **Status**: STABLE. Spec version: `1.3`.
 
 > v1.3 (additive, backward-compatible): adds `brokerage` to the `transport` enum (§3.1).
-> **Promoted from ROADMAP-reserved to active** by the 2026-06-17 sweep's P2 trigger
-> firing: `feedback-bump.py` detected ≥3 distinct domains with `barrier_found` outcome
-> in a 90-day window. `brokerage` covers pay-per-query wrappers (Bright Data DaaS,
+> `brokerage` covers pay-per-query wrappers (Bright Data DaaS,
 > datarade marketplace, SerpApi resale, etc.) that absorb the data-acquisition barrier
 > the user no longer wants to fight. v1.2 / v1.1 / v1 consumers ignore unknown enum
 > values per §3 (forward-compat), no migration needed.
@@ -152,9 +150,7 @@ Skills SHOULD:
                                   //                            absorbs the upstream data-
                                   //                            acquisition barrier (Bright Data
                                   //                            DaaS, datarade marketplace,
-                                  //                            SerpApi resale). v1.3-active —
-                                  //                            promoted from ROADMAP-reserved
-                                  //                            by the 2026-06-17 P2 trigger.
+                                  //                            SerpApi resale). Since v1.3.
   "health_last": "string",        // OPTIONAL — "connected" | "needs_auth" | "failed" | "unknown" |
                                   //            "credential_ready" | "verified" | "installed" |
                                   //            "deprecated"
@@ -584,9 +580,8 @@ negative-value**: maintenance cost without judgment value.
    reviewer's STALE gate.
 
 **Reference prototypes (v0.17.0):** `apify.md` + `apify.auto.md` (HTTP MCP),
-`polygon.md` + `polygon.auto.md` (REST). When MCP registry maturity hits the trigger
-condition in `ROADMAP.md`, migrate remaining `tools/<slug>.md` files following this
-shape.
+`polygon.md` + `polygon.auto.md` (REST). Migrate other `tools/<slug>.md` files to this
+shape only when a generator exists for their `.auto.md`.
 
 **Migration is NOT a P0**, only split a tool's doc when the auto.md content is
 substantial (≥10 lines) AND there's a clear matrix-judgment / mechanical-fact divide.

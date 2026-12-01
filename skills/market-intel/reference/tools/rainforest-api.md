@@ -19,7 +19,7 @@ Key from the Traject Data / Rainforest dashboard (`trajectdata.com`) after start
 `GET https://api.rainforestapi.com/request?api_key=KEY&type=product&amazon_domain=amazon.com&asin=B0...` → product JSON incl `buybox_winner`, `offers`. Other `type` values: `search`, `offers`, `reviews`, `bestsellers`. One credit ≈ one request.
 
 ## General experience & gotchas (踩坑)
-- **NOT free**, the cheapest plan is $23/mo for only 500 credits; a real arbitrage sweep (thousands of ASINs) burns credits fast. Per CONSTITUTION C2, try the free ④ route (playwright / omkarcloud amazon-scraper) or Keepa-if-you-already-pay before adding this.
+- **NOT free**, the cheapest plan is $23/mo for only 500 credits; a real arbitrage sweep (thousands of ASINs) burns credits fast. Per Catalog Rule 2, try the free ④ route (playwright / omkarcloud amazon-scraper) or Keepa-if-you-already-pay before adding this.
 - **History is the known weak spot** (shard): if the question is "price over the last year / BSR trend," do not use Rainforest, use Keepa. Rainforest shines at *right-now* Buy Box/offers.
 - It's a ② resale wrapper, you inherit *their* refresh cadence and occasional stale Buy Box; cross-check a couple of ASINs against the live page if a deal looks too good.
 - `amazon_domain` is required and locale-specific; wrong domain returns a different marketplace's price silently.

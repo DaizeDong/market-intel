@@ -27,7 +27,7 @@ Via MCP (after self-hosting with your token): tools to list servers/channels you
 - **You can only read what your account can already see**, it doesn't bypass private servers you haven't joined; you still need a legitimate invite/membership.
 - **Low adoption (10★), ~12mo since last push**, Discord changes its internal client/API and self-bot libs break quietly; expect maintenance gaps and a possibly-stale dependency.
 - **ToS gray zone (shard):** Discord/Quora scraping is explicitly called out as a ToS gray zone, flag this clearly in any report that relies on it (SKILL.md: no silent degradation).
-- This is route ④ free, but the "free" hides real account/ban cost, it is **not** a CONSTITUTION-C2 "prefer free" win; prefer the compliant ① Reddit/HN/SE routes.
+- This is route ④ free, but the "free" hides real account/ban cost, it is **not** a Catalog Rule 2 "prefer free" win; prefer the compliant ① Reddit/HN/SE routes.
 
 ## Failure signals & fallback
 Failure looks like: token rejected / 401 (session expired or account actioned), account suddenly suspended mid-run, or the self-bot lib erroring after a Discord client change. **Fallbacks:** if you own the server, switch to an **official Discord bot** (compliant Bot API); otherwise route the community-intel question to compliant sources, **reddit-mcp-buddy** / **praw** (Reddit), **mcp-hn** (HN), **stack-overflow-mcp** (SE), and note the Discord gap in the report rather than scraping.

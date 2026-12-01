@@ -2,13 +2,13 @@
 
 **Runtime storage status: setup only.** No shipped adapter admits this tool's
 complete file output. Do not launch collection, login or persistence until every
-child-file write meets the [external-tool storage requirements](../../../../DATA.md#external-tool-storage).
+child-file write meets the [external-tool storage requirements](../companion-config-repo.md#external-tool-storage).
 `resolve_directory` alone does not authorize writes; examples below are setup guidance.
 
 - **Domain(s):** crypto-defi (also: none)
 - **Barrier route:** ① (execution layer) · **Source tier:** L1 · **Ready MCP:** no; the archived client is retired from the usable catalog
 - **Cost:** free, open-source (Apache-2.0). You pay only for a VPS + exchange trading fees.
-- **Repo / Provider:** github.com/hummingbot/hummingbot, `hummingbot/hummingbot (20.325k★, gh-api 2026-10-06)`, Apache-2.0, not archived, pushed 2026-10-06. The same metadata check found the old MCP client archived; its URL and evidence are preserved in [the retirement note](../../../../docs/retired-catalog.md). Installation, authentication and operations were not checked.
+- **Repo / Provider:** github.com/hummingbot/hummingbot, `hummingbot/hummingbot (20.325k★, gh-api 2026-10-06)`, Apache-2.0, not archived, pushed 2026-10-06. The same metadata check found the old MCP client archived; it is <https://github.com/hummingbot/mcp> (`archived: true`, 58 stars, last push 2026-03-23, gh-api 2026-10-06), with no declared replacement. Installation, authentication and operations were not checked.
 - **Top pick for its domain:** no
 
 ## What it does / when to pick it

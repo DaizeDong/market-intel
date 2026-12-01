@@ -23,7 +23,7 @@ Via MCP, tools cover: get stories by type (`top`/`new`/`ask`/`show`), search by 
 - **Comment depth is the gold, not the headline.** The signal lives in the comment tree (objections, "I switched to X because…"); always expand comments, don't stop at story titles.
 - **Search is Algolia keyword match, not semantic**, synonyms/competitor names won't auto-expand. Run 2 to 3 query variants before concluding a topic is quiet.
 - **Story `points`/`num_comments` are popularity, not demand**, a viral drama thread inflates both without indicating buying intent.
-- Free and no-key, so per CONSTITUTION C2 reach for it before any paid trends/sentiment source.
+- Free and no-key, so per Catalog Rule 2 reach for it before any paid trends/sentiment source.
 
 ## Failure signals & fallback
 Failure looks like: stdio connect fails on Windows (uvx path), or an empty search on a topic you know is discussed (keyword too narrow, broaden it). **Fallbacks:** for the same query as plain REST, hit the Algolia endpoint directly (no MCP); for broader cross-platform community signal switch to **reddit-mcp-buddy** (Reddit) or **stack-overflow-mcp** (SE); for product-launch trend discovery cross to **Product Hunt MCP** (trends-discovery).

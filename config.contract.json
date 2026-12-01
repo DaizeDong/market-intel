@@ -4,14 +4,13 @@
   "configuration": "settings",
   "rationale": "The skill consumes selected private configuration and needs domain-specific readiness validation.",
   "documentation": [
-    "CONFIG.md",
-    "DATA.md",
     "README.md",
-    "README_CN.md"
+    "skills/market-intel/reference/companion-config-repo.md",
+    "skills/market-intel/reference/companion-config-spec.md"
   ],
   "settings": {
-    "schema_document": "CONFIG.md",
-    "discovery_document": "CONFIG.md",
+    "schema_document": "skills/market-intel/reference/companion-config-spec.md",
+    "discovery_document": "skills/market-intel/reference/companion-config-repo.md",
     "environment": "MARKET_INTEL_CONFIG",
     "aliases": [
       "MARKET_INTEL_DATA_DIR"

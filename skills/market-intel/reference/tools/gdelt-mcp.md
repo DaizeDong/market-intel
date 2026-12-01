@@ -26,7 +26,7 @@ Via MCP: tools for querying the DOC 2.0 article search (by keyword/tone/timespan
 - **English-skewed despite 100+ langs**, non-English coverage is thinner and translation-derived, so tone on niche non-English topics is noisier.
 - **15-min latency, not real-time**, fine for trend/sentiment, not for sub-minute event trading.
 - **Silent empties**: an over-narrow `query` or too-short `timespan` returns an empty result with HTTP 200, which reads like "no signal" rather than "bad query." Widen the timespan and loosen the query before concluding a topic is dead.
-- It is **L1 free**, per CONSTITUTION C2 reach for it before any paid news/sentiment source.
+- It is **L1 free**, per Catalog Rule 2 reach for it before any paid news/sentiment source.
 
 ## Failure signals & fallback
 Failure looks like: empty `ArtList` on a topic you know is live (query too narrow), or tone that's dominated by one syndicated story. **Fallbacks:** for finance/alt-data sentiment with Reddit/Twitter dimensions use **Finnhub MCP** (free 60/min); for raw web-news scraping when GDELT's index lags use **Tavily/Exa** (web-scraping shard) or **Bright Data**; for product-launch signal switch to **Product Hunt MCP**.

@@ -23,7 +23,7 @@ Install Hugo (`winget install Hugo.Hugo.Extended` on Windows, or `brew install h
 
 ## General experience & gotchas (踩坑)
 - **This is the canonical source of truth (SEO命门):** because you own it, set every syndicated copy's `rel=canonical` to *this* post's URL. The static blog should be published *first*, then syndicated, never the other way around, or you eat a dedup penalty.
-- **Zero ongoing cost / zero ban risk**, no platform account to get throttled or banned, no token to rotate. This is exactly why the shard makes it the default (CONSTITUTION C2: prefer free/own-controllable).
+- **Zero ongoing cost / zero ban risk**, no platform account to get throttled or banned, no token to rotate. This is exactly why the shard makes it the default (Catalog Rule 2: prefer free/own-controllable).
 - **Build-time, not write-time:** content only goes live after a successful build + deploy. A broken front-matter field or a bad shortcode fails the *build* (the post silently never appears) rather than erroring on save, check the deploy log, not just the commit.
 - **Hugo "Extended" matters:** the non-extended build can't process SCSS/asset pipelines; symptom is a cryptic build failure on themes that use them. Install the Extended edition.
 - **Draft trap:** `draft: true` (or a future `date`) makes Hugo skip the page in a production build, the post is committed but invisible. Verify with the live URL, not the repo.

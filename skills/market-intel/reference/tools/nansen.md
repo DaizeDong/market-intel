@@ -19,7 +19,7 @@ API key issued from the Nansen dashboard once on a qualifying plan. Key-bearing:
 REST: categories Smart Money, Profiler, Token Screener, Portfolio, Hyperliquid, Agent, Prediction Markets (see docs.nansen.ai). Typical flow: token god-mode → smart-money net flow + top labeled holders over a window. After reconnect, discover callable tools through the active host/session and verify the selected read-only operation and returned fields. Configuration inspection is not tool discovery and may expose credentials.
 
 ## General experience & gotchas (踩坑)
-- The ONLY differentiated value is the **labels**. If your finding doesn't depend on labeled entities, you are overpaying, drop to free CoinGecko/Etherscan/DefiLlama (CONSTITUTION C2 free-first).
+- The ONLY differentiated value is the **labels**. If your finding doesn't depend on labeled entities, you are overpaying, drop to free CoinGecko/Etherscan/DefiLlama (Catalog Rule 2 free-first).
 - Pricing has been volatile: the shard records a collapse from ~$999/mo down to ~$49/mo annual. Do NOT quote a hard number to the user, confirm live on the pricing page; tiers/limits change.
 - Labels are heuristic, not ground truth: "smart money" is Nansen's classification, can lag or mislabel fresh wallets. Treat as a *signal*, corroborate the actual flow on-chain.
 - Paid quota/credits can be burned fast by broad token screens, scope queries to specific tokens/wallets.

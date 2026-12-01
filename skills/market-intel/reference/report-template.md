@@ -1,11 +1,6 @@
-# Report template
+# Report Template
 
-> Maintenance commands below require the full consumer checkout. Replace
-> `<absolute-market-intel-checkout>` with its located absolute path, and confirm
-> that `skills/market-intel/scripts/console.py` and `.claude-plugin/plugin.json` exist there. An installed
-> skill-only directory or the current user project is not a checkout substitute.
-> These commands guide setup; research uses current host tools directly.
-
+> `<absolute-market-intel-checkout>` is the absolute path of a full checkout of this repository.
 
 > Data snapshot: <YYYY-MM-DD> · Scale: <scan|standard|deep|exhaustive> · Domains: <...>
 > Sources available this run: <verified source_id + capability_id, host/session and observation time> · Fallbacks used: <...>

@@ -38,7 +38,7 @@ main().catch((error) => {
 - **`country`/`lang` matter a lot**, install counts, ratings, and review sets differ per locale. Always set `country` explicitly; the default may not be your target market.
 - **Rate-limit / IP block at volume**, small runs from one IP are fine; bulk runs (hundreds of apps, thousands of reviews) need proxy rotation or you'll get blocked (manifests as timeouts / empty responses, not a clean error).
 - **Install counts are bucketed** ("1,000,000+"), never exact, fine for order-of-magnitude, useless for precise MAU. For real download/revenue estimates you need a paid panel (Sensor Tower).
-- Free + route ③ → per CONSTITUTION C2 prefer it over paid app-intel when public fields suffice.
+- Free + route ③ → per Catalog Rule 2 prefer it over paid app-intel when public fields suffice.
 
 ## Failure signals & fallback
 Failure looks like: empty/partial app objects after a Play markup change, timeouts/empty responses under rate-limiting, or truncated review history. **Fallbacks:** wrap with rotating proxies for scale; for a both-stores ready MCP use **mobile-store-scraper-mcp**; for iOS use the sibling **app-store-scraper**; for download/revenue *estimates* (not public fields) escalate to **Sensor Tower MCP**.

@@ -13,7 +13,7 @@ Read-only price + market data for 15k+ coins, plus **GeckoTerminal on-chain DEX*
 HTTP/remote MCP, **public no key**, `npx mcp-remote https://mcp.api.coingecko.com/mcp`. Exact, time-stamped command: `reference/pricing-install.md → crypto-defi` ("CoinGecko: ... public, no key"). Prefer HTTP transport on Windows. L0 mechanics: `reference/install-guide.md`. A newly added MCP only works after session restart / `/mcp` reconnect.
 
 ## Auth / keys
-None for the Demo tier, it is keyless. Only add a key if you upgrade to a paid plan for higher throughput (then secret-hygiene applies; see `reference/install-guide.md`). For most research the free no-key endpoint is sufficient (CONSTITUTION C2, free first).
+None for the Demo tier, it is keyless. Only add a key if you upgrade to a paid plan for higher throughput (then secret-hygiene applies; see `reference/install-guide.md`). For most research the free no-key endpoint is sufficient (Catalog Rule 2, free first).
 
 ## Usage, call examples
 MCP exposes tools for coin price/markets, coin lists, OHLC, and GeckoTerminal on-chain pools/networks. Minimal: resolve a coin id, pull its current price + 24h volume, then (on-chain) fetch a GeckoTerminal pool's OHLCV history for the same asset on a target DEX/network.

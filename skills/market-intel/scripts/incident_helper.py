@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Semi-automatic draft helper for the 6-step `runbooks/fix-broken-tool.md` incident flow.
+"""Semi-automatic draft helper for the 6-step `reference/fix-broken-tool.md` incident flow.
 
 User describes an incident in 1-2 sentences. Helper:
   - Parses it via installed llmcall into a structured {slug, outcome, detail, domain, d_code}.
@@ -223,7 +223,7 @@ def suggest_shard_edit(slug: str, d_code: str, domain: str, detail: str) -> Opti
         "You are suggesting a tombstone edit for a market-intel domain shard. "
         "Given the shard markdown below (piped via stdin), find the table row that "
         f"corresponds to the slug `{slug}`. "
-        f"Suggest the EXACT line edit per runbooks/fix-broken-tool.md Step 3 — "
+        f"Suggest the EXACT line edit per reference/fix-broken-tool.md Step 3 — "
         "tombstone the row with strikethrough and a `⚠ Avoid (dead, "
         f"{d_code})` note. Do NOT delete the row. If a successor is already in the "
         "shard, keep it as-is.\n\n"
@@ -470,7 +470,7 @@ def run(struct: dict, apply: bool) -> int:
 
 def main() -> int:
     p = argparse.ArgumentParser(
-        description="Semi-automatic draft helper for runbooks/fix-broken-tool.md.",
+        description="Semi-automatic draft helper for reference/fix-broken-tool.md.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )

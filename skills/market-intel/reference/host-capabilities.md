@@ -1,11 +1,7 @@
-# Current host and selected operation evidence
+# Current Host and Selected Operation Evidence
 
-> Maintenance commands below require the full consumer checkout. Replace
-> `<absolute-market-intel-checkout>` with its located absolute path, and confirm
-> that `skills/market-intel/scripts/console.py` and `.claude-plugin/plugin.json` exist there. An installed
-> skill-only directory or the current user project is not a checkout substitute.
+> `<absolute-market-intel-checkout>` is the absolute path of a full checkout of this repository.
 > These commands guide setup; research uses current host tools directly.
-
 
 Catalog entries describe possible sources. Machine inventory describes installed
 paths, libraries and companion records. Neither establishes that a source works
@@ -120,13 +116,13 @@ a nested repository is the worktree that owns its paths.
 These are path checks only: no Git or `gh` process runs and repository visibility
 is not checked at runtime. The commit and push hooks enforce that the
 companion stays PRIVATE. See the
-[config contract](../../../CONFIG.md#where-real-run-output-goes-the-private-companion-repo-versioned)
+[companion guide](companion-config-repo.md#runtime-data)
 for initialization requirements.
 
 The destination is `inventory/availability-cache.json` below the resolved DATA
 directory. Set `MARKET_INTEL_CONFIG` to the selected private companion. Its `data/` child
 must already exist; `MARKET_INTEL_DATA_DIR`, when set, must name that same child.
-Follow [CONFIG.md](../../../CONFIG.md#discovery-convention-e2) for selection and
+Follow [the companion guide](companion-config-repo.md#locate-and-validate-the-companion) for selection and
 initialization. A failed explicit override never falls back.
 An atomic write preserves a previous snapshot if replacement fails; the CLI returns
 nonzero on a storage failure and names the companion on success. The

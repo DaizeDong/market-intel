@@ -24,7 +24,7 @@ After connecting, ST exposes tools for app metadata, category rankings, and down
 
 ## General experience & gotchas (踩坑)
 - **It is an ESTIMATE engine, not ground truth.** Downloads/revenue are modeled; cross-check magnitude against store rankings before quoting a hard number.
-- **Cost is the gate.** No public free tier, every use burns a pricey subscription. The shard explicitly tags it "needs pricey ST sub"; reach for it ONLY when free routes can't answer (CONSTITUTION C2: prefer free ④/③).
+- **Cost is the gate.** No public free tier, every use burns a pricey subscription. The shard explicitly tags it "needs pricey ST sub"; reach for it ONLY when free routes can't answer (Catalog Rule 2: prefer free ④/③).
 - **For raw store metadata it is overkill**, rankings/reviews/ratings are free via `mobile-store-scraper-mcp` or the npm scrapers. Paying ST for those is a cost trap.
 - **Pricing rot:** because pricing is sales-gated, never assert a dollar figure from memory, point the user at the pricing page.
 

@@ -20,7 +20,7 @@ Tools cover wallet token/NFT balances, token/NFT transfers, native + ERC-20 port
 
 ## General experience & gotchas (踩坑)
 - **Billed in Compute Units, not requests**, different endpoints cost different CU amounts, so the "40k/day" free budget drains unevenly; a few heavy multi-chain portfolio calls cost far more than a single balance check. Watch CU, not call count.
-- **Its advantage over Etherscan/Blockscout is normalization**, one schema across 100+ chains. If you only need one chain, the free Etherscan/Blockscout route is cheaper/simpler; don't spend CU where a free single-chain read suffices (CONSTITUTION C2).
+- **Its advantage over Etherscan/Blockscout is normalization**, one schema across 100+ chains. If you only need one chain, the free Etherscan/Blockscout route is cheaper/simpler; don't spend CU where a free single-chain read suffices (Catalog Rule 2).
 - 40 RPS is generous for research, but the **daily CU cap resets daily**, a long backfill can stall at the cap; spread it or upgrade.
 - Some advanced/enterprise endpoints (deep history, certain DeFi protocol coverage) are higher-tier, a free-tier call may return partial coverage rather than an error.
 - Read-only data API, no execution; private keys → small test wallet (shard reality check).

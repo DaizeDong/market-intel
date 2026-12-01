@@ -7,7 +7,7 @@
 - **Top pick for its domain:** no
 
 ## What it does / when to pick it
-One API across **Amazon + Google Shopping + eBay** (and more) for **multi-source price compare** in a single integration, the convenience play for cross-platform arbitrage. Pick it when you want one wrapper instead of stitching three official APIs (Keepa + eBay + a Google Shopping source) and are happy to pay for the time saved. Per CONSTITUTION C2, prefer the **free official legs first** (eBay API free + Shopify Storefront MCP free) and reach for PriceAPI when the multi-source breadth or Google Shopping coverage justifies the cost.
+One API across **Amazon + Google Shopping + eBay** (and more) for **multi-source price compare** in a single integration, the convenience play for cross-platform arbitrage. Pick it when you want one wrapper instead of stitching three official APIs (Keepa + eBay + a Google Shopping source) and are happy to pay for the time saved. Per Catalog Rule 2, prefer the **free official legs first** (eBay API free + Shopify Storefront MCP free) and reach for PriceAPI when the multi-source breadth or Google Shopping coverage justifies the cost.
 
 ## Install
 No MCP. REST: get the API token → call the job-based endpoint → wrap behind a thin tool. HTTP/REST only, async job model (submit job → poll for results), so the wrapper must handle polling. Not a `claude mcp add` source.

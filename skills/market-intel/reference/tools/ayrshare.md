@@ -26,7 +26,7 @@ Via MCP: list connected platforms for the profile, then call the post/schedule t
 
 ## General experience & gotchas (踩坑)
 - **X credentials are bundled from 2026-03** (shard: "X creds自带 from 2026-03"), you don't need your own X dev account/keys to post to X through Ayrshare, which is the one genuine convenience over wiring X yourself. Confirm this still holds on the current plan page.
-- Priced for businesses: the entry plan is **$149/mo+**; do not default to it when Buffer's free tier or Blotato's $29/mo would do (CONSTITUTION C2, prefer free/cheap when equivalent).
+- Priced for businesses: the entry plan is **$149/mo+**; do not default to it when Buffer's free tier or Blotato's $29/mo would do (Catalog Rule 2, prefer free/cheap when equivalent).
 - Multi-user posting needs the **Profile-Key** header; omitting it posts to the *master* account, which is a common silent mis-route, always set Profile-Key for client posts.
 - X link-posts still cost $0.20 each at the platform level (shard cost trap), Ayrshare bundling X creds does not remove that per-link cost.
 - Per-platform validation (length/media) is returned per platform, inspect the response array, a 200 does not mean every platform accepted it.

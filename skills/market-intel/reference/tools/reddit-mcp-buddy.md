@@ -23,7 +23,7 @@ Via MCP, tools cover: browse a subreddit's hot/new/top posts, search posts by ke
 - **Subreddit search is keyword, not semantic**, and Reddit's own search is weak, run query variants and browse top/hot directly rather than trusting one search. To find the *right* subreddits at all, hand off to **reddit-research-mcp** (semantic discovery).
 - **Reddit API is tightening** (shard "Watch": GummySearch shuts down 2026-11). Official-API access stays the safe route, prefer it over scrapers, but expect quota/policy drift; re-verify before relying at scale.
 - **Post details include comments**, but for deep nested comment-tree walking / multi-sub aggregation with full pagination control, drop to **praw** (same free API, full control).
-- Free official API, so per CONSTITUTION C2 use it before any paid Reddit-monitoring SaaS (Syften/Apify).
+- Free official API, so per Catalog Rule 2 use it before any paid Reddit-monitoring SaaS (Syften/Apify).
 
 ## Failure signals & fallback
 Failure looks like: anonymous HTTP 403 (use verified app-id/login access or **reddit-research-mcp**), rate-limit errors (respect the returned allowance), empty search on a live topic (browse top/hot or broaden the query), or stdio startup failure on Windows (inspect the npx path). **Fallbacks:** no-credential research and semantic subreddit discovery → **reddit-research-mcp**, after hosted OAuth and operation verification; keyless buyer-intent scoring → **subscope** (④ self-host); comment trees / custom read logic → **praw**, with verified API access; HN community signal → **mcp-hn**.

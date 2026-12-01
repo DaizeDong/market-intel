@@ -210,7 +210,7 @@ between operations or hosts.
 | **③ self-host scrape** | `git clone` + `pip`/`npm install` → supply your own accounts + proxies | free software; you carry ToS/ban risk |
 | **④ browser / act-like-human** | playwright MCP (available only after current-session operation verification) or a per-platform OSS repo → supply a logged-in session/cookies | free; proxies at scale; most platform scraping violates ToS |
 
-**Prefer ④/③ (free) over paid ①/② when equivalent** (CONSTITUTION C2). Reach for paid only for data
+**Prefer ④/③ (free) over paid ①/② when equivalent** (Catalog Rule 2). Reach for paid only for data
 the free route can't get (e.g. Keepa price history), scale reliability, or compliance.
 
 ## Per-domain install entry points

@@ -2,7 +2,7 @@
 
 **Runtime storage status: setup only.** No shipped adapter admits this tool's
 complete file output. Do not launch collection, login or persistence until every
-child-file write meets the [external-tool storage requirements](../../../../DATA.md#external-tool-storage).
+child-file write meets the [external-tool storage requirements](../companion-config-repo.md#external-tool-storage).
 `resolve_directory` alone does not authorize writes; examples below are setup guidance.
 
 - **Domain(s):** reddit-community (also: none)
@@ -30,9 +30,9 @@ After all writer destinations and supported redirection are verified, configure 
 ## General experience & gotchas (踩坑)
 - **Very thin adoption (29★, pushed 2026-07).** It's early and lightly used, treat it as experimental: pin the commit you tested, and re-verify behavior before depending on it for a client deliverable.
 - **RSS-only = limited window and no deep history.** Public RSS returns a shallow slice of recent posts per feed, not the full-API backfill GummySearch had, it's a *monitoring* tool (catch new buyer signals), not a historical-research tool.
-- **The 8 buying-signal patterns are heuristics, not ground truth**, they'll surface false positives ("looking for recommendations" that never converts). Read the actual thread before treating a high score as a lead (CONSTITUTION C1, verify, don't trust the score).
+- **The 8 buying-signal patterns are heuristics, not ground truth**, they'll surface false positives ("looking for recommendations" that never converts). Read the actual thread before treating a high score as a lead (Catalog Rule 1, verify, don't trust the score).
 - **No Reddit account = no rate-limit creds**, but RSS endpoints can still throttle if you poll many feeds aggressively, space out polling.
-- Free and keyless, so per CONSTITUTION C2 it can be considered before paid social-listening SaaS once its PRIVATE writer boundary and selected operation are verified; accept the shallow-RSS ceiling.
+- Free and keyless, so per Catalog Rule 2 it can be considered before paid social-listening SaaS once its PRIVATE writer boundary and selected operation are verified; accept the shallow-RSS ceiling.
 
 ## Failure signals & fallback
 Failure looks like: empty or stale buyer-signal lists (RSS feed too narrow or throttled, broaden the feed set / slow the poll), the plugin not loading on Windows (Python self-host path issue, test in a plain shell), or noisy false-positive "leads" (heuristic scoring, read threads to confirm). **Fallbacks:** for broad Reddit browse/search/post-details → **reddit-mcp-buddy** (official API); for semantic discovery of which subreddits to monitor → **reddit-research-mcp**; for paid cross-platform keyword monitoring → Syften (MCP) or free F5Bot; for comment-tree depth → **praw**.

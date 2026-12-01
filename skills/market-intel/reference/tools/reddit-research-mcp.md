@@ -22,7 +22,7 @@ Via MCP, tools cover: semantic search for relevant subreddits across the 20k+ in
 - **This is a discovery tool, not a firehose.** Its value is breaking past Reddit's 250-result cap and surfacing non-obvious subreddits, not high-volume scraping. Use it to scope, then use buddy/praw only with verified API access.
 - **Hosted dependency = a second point of failure.** If the FastMCP host (`reddit-research-mcp.fastmcp.app`) is down or rate-limits, your Reddit research stalls even though Reddit itself is up. Consider **reddit-mcp-buddy** (self-connected, official API) as a fallback only after current-session transport, authorization and selected-operation verification.
 - **The vector index can drift / lag**, a brand-new or tiny subreddit may not be in the 20k index yet; for those, search the sub directly with buddy after verifying its app-id/login operation.
-- **Citations are the differentiator**, prefer this over un-cited scrapers when you need to *quote Reddit as evidence* in a report; the source links let you verify claims (CONSTITUTION C1).
+- **Citations are the differentiator**, prefer this over un-cited scrapers when you need to *quote Reddit as evidence* in a report; the source links let you verify claims (Catalog Rule 1).
 - **Reddit API is tightening** (shard "Watch": GummySearch shuts down 2026-11), the hosted route insulates you from creds churn but not from Reddit policy changes; re-verify before relying at scale.
 
 ## Failure signals & fallback

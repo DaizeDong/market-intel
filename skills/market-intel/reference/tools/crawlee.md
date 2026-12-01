@@ -2,7 +2,7 @@
 
 **Runtime storage status: setup only.** No shipped adapter admits this tool's
 complete file output. Do not launch collection, login or persistence until every
-child-file write meets the [external-tool storage requirements](../../../../DATA.md#external-tool-storage).
+child-file write meets the [external-tool storage requirements](../companion-config-repo.md#external-tool-storage).
 `resolve_directory` alone does not authorize writes; examples below are setup guidance.
 
 - **Domain(s):** browser-automation (also: none)
@@ -20,7 +20,7 @@ A scraping **framework** (not an AI agent): unifies Playwright / Puppeteer / Che
 ## Private runtime and outputs
 Before any collection or login below, use `skills/market-intel/scripts/private_inventory.py` from the full consumer checkout. Select an existing absolute runtime directory with `runtime = resolve_directory("runtime/crawlee")`. This resolves the final directory's containing Git worktree, including a nested repository at that directory, and refuses directories outside it or inside this checkout. Stop if the check fails. Revalidate `resolve_directory(path=runtime.path)` immediately before launching the caller with that directory as its working directory.
 
-Follow the [external-tool output checklist](../../../../DATA.md#external-tool-storage)
+Follow the [external-tool output checklist](../companion-config-repo.md#external-tool-storage)
 for installed-version output settings, implicit storage, stdout and credentials.
 Keep this tool in setup status if any output cannot be located and admitted.
 

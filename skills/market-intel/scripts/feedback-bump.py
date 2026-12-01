@@ -596,7 +596,7 @@ def main(argv: list[str] | None = None) -> int:
         print("market-intel is uninitialized: no private data dir, so there is no live-run ledger")
         print("to consume. That is the correct state for a freshly cloned public skill -- it ships")
         print("as a tool, not as somebody's research history. Point it at your own store:")
-        print("    Initialize a versioned PRIVATE companion using CONFIG.md, then")
+        print("    Initialize a versioned PRIVATE companion (reference/companion-config-repo.md), then")
         print("    select it with MARKET_INTEL_CONFIG.")
         print("The shape is in skills/market-intel/reference/live-runs.jsonl.example.")
         print("\nStep -1 skipped: no feedback ledger is initialized.")

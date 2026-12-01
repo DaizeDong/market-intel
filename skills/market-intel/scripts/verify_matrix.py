@@ -228,7 +228,7 @@ repos = sorted(r for r in repo_set if not r.endswith(".md") and r.count("/") == 
 # hallucinations (e.g. a mistyped erithwik/mcp-hn) for human attention, but does NOT hard-block ,
 # regex can't tell a real bare repo from prose like "10-K/Q" or an npm scope "@ryukimin/ghost-mcp".
 # The BLOCK-level existence guarantee for ALL repos is the job of the machine-readable mirror block
-# (ROADMAP Stage A root fix); this WARN is the interim visibility net, not a substitute.
+# (a structured mirror would be the root fix); this WARN is the interim visibility net, not a substitute.
 SLUG_RE = re.compile(r"(?<![A-Za-z0-9_./@-])([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)(?![A-Za-z0-9_./-])")
 warn_slugs = set()
 for txt in shard_text.values():
@@ -641,7 +641,7 @@ for d, base_text in baseline_domains.items():
         baseline_commit=comparison.commit))
 
 # ---- AUDIT (P4: editor != verifier, new source rows need an independent cross-model attestation) ----
-# EVOLUTION.md openly admits a P4 violation: the same headless LLM both edits AND verifies a refresh.
+# The same LLM both edits AND verifies a refresh, so editor != verifier is not guaranteed.
 # This makes the mechanical/existence half gate-checked the same way DELETE gate-checks a death-code:
 # a genuinely-NEW source row (mirror of genuinely_removed) requires a CHANGELOG attestation line
 # `AUDIT: <model> verdict=<pass|hold>` written by a fresh zero-context reviewer of a DIFFERENT model.

@@ -29,7 +29,7 @@ Via MCP: tools for fetching a subreddit's hot/new/top submissions, searching pos
 - **Reddit API rate limits bite** (~60 req/min on the free OAuth tier). A burst of subreddit+search calls in a loop returns 429s mid-run; pace requests and cache results.
 - **Reddit API is tightening** (shard "Watch": GummySearch shuts down 2026-11). Official-API access remains the safe route, prefer it over scrapers, but expect quota/policy drift; re-verify before relying on it at scale.
 - **Subreddit search is keyword, not semantic**, and Reddit's own search is weak, run query variants and also browse top/hot directly rather than trusting one search.
-- Free official API, so per CONSTITUTION C2 use it before any paid Reddit-monitoring SaaS (Syften/Apify).
+- Free official API, so per Catalog Rule 2 use it before any paid Reddit-monitoring SaaS (Syften/Apify).
 
 ## Failure signals & fallback
 Failure looks like: 429 rate-limit errors under load, empty search on a live topic (Reddit search weakness, browse top/hot instead), or a need for nested comments the MCP can't return. **Fallbacks:** for comment trees and custom read logic drop to **praw** (same free API, full control); for cross-platform keyword monitoring use **Apify** Reddit/brand-monitor actors (② paid) or free F5Bot; for HN-flavored community signal use **mcp-hn**.

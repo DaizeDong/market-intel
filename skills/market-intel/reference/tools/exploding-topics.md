@@ -19,7 +19,7 @@ A paid subscription (7-day trial available). API access is gated to a higher tie
 Primary use is reading the curated trend pages (topic + growth chart + forecast + related meta) in the browser. Programmatic use requires the paid REST API on the qualifying tier, confirm the exact endpoint/auth in their API docs once subscribed (the public /api page was 404 at 2026-06, so do not hardcode an endpoint from memory).
 
 ## General experience & gotchas (踩坑)
-- **No MCP + paid-tier API = high friction.** For an agent run this is the least convenient trends source; only justify it when the *curation/forecast* is the specific deliverable. Per CONSTITUTION C2, prefer the free/cheaper siblings (GDELT free, Trends MCP free 100/mo) first.
+- **No MCP + paid-tier API = high friction.** For an agent run this is the least convenient trends source; only justify it when the *curation/forecast* is the specific deliverable. Per Catalog Rule 2, prefer the free/cheaper siblings (GDELT free, Trends MCP free 100/mo) first.
 - **Curated ≠ comprehensive**, it's a hand-picked highlight reel, so a topic absent from Exploding Topics is **not** evidence the trend doesn't exist. Don't treat absence as a negative signal.
 - **Forecast is the product's opinion, not data**, treat the projected curve as editorial, and validate any "exploding" claim against raw data (Trends MCP growth rate, Google Trends via SerpApi, app-store installs).
 - **API tier/price is the live unknown (2026-06):** their /api page 404'd during verification, so the exact tier that unlocks the API and its price must be re-confirmed at the pricing page before you commit budget.

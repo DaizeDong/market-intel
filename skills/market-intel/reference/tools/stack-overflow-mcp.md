@@ -19,12 +19,12 @@ Optional, runs keyless at 300/day. For more, register a free app at stackapps.co
 Via MCP: search questions by keyword/tag, fetch a question's accepted/top answers, and pull question metadata (score, tags, view count). Minimal: "search Stack Overflow for <library> <error>, top answers" → read the answers for the canonical fix and how common the problem is. Direct REST equivalent (no MCP): `https://api.stackexchange.com/2.3/search/advanced?q=<kw>&site=stackoverflow&order=desc&sort=relevance`. List exact tool names with your client after connecting.
 
 ## General experience & gotchas (踩坑)
-- **0★ repo, low adoption, treat as disposable.** It's a thin wrapper over the public SE API; if it breaks or won't connect, fall straight back to the REST endpoint above rather than debugging the wrapper. (CONSTITUTION C5, verify, don't trust the wrapper blindly.)
+- **0★ repo, low adoption, treat as disposable.** It's a thin wrapper over the public SE API; if it breaks or won't connect, fall straight back to the REST endpoint above rather than debugging the wrapper. (Catalog Rule 5, verify, don't trust the wrapper blindly.)
 - **300/day keyless quota burns fast** in a loop, a handful of search+answer calls per topic, then you're throttled. Add the free SE key (10k/day) before any batch run.
 - **SE is technical-only.** Useless for consumer/physical-product demand; it answers "how hard is X to use / what breaks", not "do people want to buy X".
 - **Question score ≠ demand**, a high-score question signals a common technical snag, which can be a *feature opportunity*, but don't read it as market size.
 - Tag-scoped search is much sharper than free-text, use `tagged=<tag>` to cut noise.
-- Free official API, so per CONSTITUTION C2 prefer it over any paid dev-sentiment source.
+- Free official API, so per Catalog Rule 2 prefer it over any paid dev-sentiment source.
 - **OAuth-app registration is fully headless-friendly** (confirmed 2026-06-16), sign in to `stackapps.com` with Stack Exchange's Google login → `Register an application` at `/applications/register` → fill app name + description + URL + accept terms → submit creates a Client ID (the OAuth app number, e.g. 39160). Then on the app page click **Generate new API Key** → name + expiry (`Never` is option index 4) → key is shown ONCE in a dialog, masked except last 4 chars in the visible cell but the full 28-char value is reachable via `navigator.clipboard.writeText` from a hidden readonly input. **Key raises rate limit 300→10,000/day per IP**, confirmed by `quota_remaining: 9999` on first call.
 - The "API Key" (rate-limit raiser) and "OAuth Client Secret" (user-context auth) are separate, the key alone gives anonymous-read 10k/day; the secret is only needed for user-write ops you probably don't want.
 

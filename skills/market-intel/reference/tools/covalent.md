@@ -19,7 +19,7 @@ Free API key from the GoldRush dashboard (goldrush.dev → sign up → API keys)
 Tools cover token balances for an address, transactions, transfers, and historical portfolio value over time across supported chains. Minimal: pull a wallet's token balances across all chains, then its historical portfolio-value series for a P&L view.
 
 ## General experience & gotchas (踩坑)
-- **Free access is a 14-day trial, not a standing free tier**, the clock, not the 25k credits, is usually what runs out first. For ongoing free crypto work, **Moralis's monthly free tier is the better default** (CONSTITUTION C2); reach for Covalent for its historical-portfolio depth or as a fallback.
+- **Free access is a 14-day trial, not a standing free tier**, the clock, not the 25k credits, is usually what runs out first. For ongoing free crypto work, **Moralis's monthly free tier is the better default** (Catalog Rule 2); reach for Covalent for its historical-portfolio depth or as a fallback.
 - **Credit-metered + 4 RPS**, the low 4 RPS throttle makes large backfills slow; page deliberately and don't fan out parallel calls.
 - Normalization across 100+ chains is the value-add (same as Moralis), if you only need one chain, free Etherscan/Blockscout is cheaper; don't burn trial credits on single-chain reads.
 - Historical-portfolio-value endpoints can be heavier (more credits), budget the trial accordingly.

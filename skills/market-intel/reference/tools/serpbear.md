@@ -2,7 +2,7 @@
 
 **Runtime storage status: setup only.** No shipped adapter admits this tool's
 complete file output. Do not launch collection, login or persistence until every
-child-file write meets the [external-tool storage requirements](../../../../DATA.md#external-tool-storage).
+child-file write meets the [external-tool storage requirements](../companion-config-repo.md#external-tool-storage).
 `resolve_directory` alone does not authorize writes; examples below are setup guidance.
 
 - **Domain(s):** seo-keywords (also: none)
@@ -33,7 +33,7 @@ the upstream image's current environment and persistence contract before launch.
 Then open the local UI, configure a scraper and inspect operation results.
 
 ## Auth / keys
-App login is `USER`/`PASSWORD`; the REST API uses the self-generated `APIKEY` header (you set it at deploy time). The **SERP scraping backend** is separate: SerpBear needs a source to read Google positions, either a paid scraper (ScrapingRobot/SerpApi/SpaceSerp key) or **point it at your self-hosted SearXNG** to stay fully free. Treat the app credentials, self-generated API key and backend keys as secrets. Use the selected companion credential mode: Mode A permits PRIVATE versioning; Mode B keeps credential values outside Git. Never copy them into the public source, screenshots or transcripts. See [secret-handling guidance](../install-guide.md) and the [credential-mode contract](../../../../CONFIG.md).
+App login is `USER`/`PASSWORD`; the REST API uses the self-generated `APIKEY` header (you set it at deploy time). The **SERP scraping backend** is separate: SerpBear needs a source to read Google positions, either a paid scraper (ScrapingRobot/SerpApi/SpaceSerp key) or **point it at your self-hosted SearXNG** to stay fully free. Treat the app credentials, self-generated API key and backend keys as secrets. Use the selected companion credential mode: Mode A permits PRIVATE versioning; Mode B keeps credential values outside Git. Never copy them into the public source, screenshots or transcripts. See [secret-handling guidance](../install-guide.md) and the [credential-mode contract](../companion-config-repo.md).
 
 ## Usage
 Read tracked keywords with the documented `/api/keywords` endpoint using a

@@ -2,7 +2,7 @@
 
 **Runtime storage status: setup only.** No shipped adapter admits this tool's
 complete file output. Do not launch collection, login or persistence until every
-child-file write meets the [external-tool storage requirements](../../../../DATA.md#external-tool-storage).
+child-file write meets the [external-tool storage requirements](../companion-config-repo.md#external-tool-storage).
 `resolve_directory` alone does not authorize writes; examples below are setup guidance.
 
 - **Domain(s):** x-twitter (also: none)
