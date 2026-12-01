@@ -1,59 +1,32 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.0] - 2026-12-01
+
+Changes since `d052d17`; earlier history is in git.
 
 ### Changed
-- The live-run ledger and the surface inbox are split into one lane per machine: `tools/incident_helper.py` appends to `metrics/live-runs.jsonl.d/<CLAUDE_MACHINE_ID>.jsonl` and `tools/poll_surfaces.py` to `surface-inbox.jsonl.d/<CLAUDE_MACHINE_ID>.jsonl` below DATA (for example `node-a.jsonl`), so two machines never append to the same file. An unset `CLAUDE_MACHINE_ID` fails the write; there is no default lane. `tools/feedback-bump.py` and the poller's dedup read every lane. `tools/machine_role.py` reads the id and role from the process environment and `HKCU\Environment`.
-- SKILL.md and research-flow.md now say to record observations with `tools/incident_helper.py --apply` instead of appending to the ledger by hand.
+
+- All skill scripts live in `skills/market-intel/scripts/` (console, incident helper, feedback reader, catalog check `verify_matrix.py`, L0 check, config initializer and doctor). `tools/` holds only the fixture generator.
+- SKILL.md is an invariants list, a step table with load conditions and the eight synthesis guardrails. Setup, credentials and companion detail load from `reference/companion-config-repo.md` and `reference/install-guide.md` only when needed.
+- The incident ledger and per-machine lanes: `incident_helper.py --apply` appends to `metrics/live-runs.jsonl.d/<CLAUDE_MACHINE_ID>.jsonl` below the PRIVATE companion's DATA directory and fails when the id or the companion is missing; `feedback-bump.py` reads every lane.
+- Companion selection comes from the installed `fleet_guards` resolver: an explicit path, then `MARKET_INTEL_DATA_DIR`, `MARKET_INTEL_CONFIG`, then a proven sibling. The `MARKET_INTEL_CONFIG_DIR` alias is gone.
+- Runtime writers check only that a destination sits inside the companion's Git worktree and outside this source tree, once per write; commit-time hooks enforce that the companion is private.
+- Refreshes run on request through `reference/refresh-protocol.md`, which now carries the catalog rules (API-verified facts, free routes first, death codes for removal, dated prices, incremental edits, forward-only dates) and ends in a `bump_version.py` release.
+- `pricing-install.md` moves from `reference/volatile/` to `reference/`; the synthetic ledger sample moves to `reference/live-runs.jsonl.example`; the incident runbook moves to `reference/fix-broken-tool.md`.
 
 ### Removed
-- The claude-world/trend-pulse catalog entry: its tool doc, registry row (178 entries, repo 106), index line, trends-discovery and pricing rows, the trendspy cross-reference and the console alias.
-- claude-world/trend-pulse: D-SUPERSEDED, the owner retired the self-hosted server on 2026-10-17 and Trends MCP covers the cross-platform acceleration lane.
-- `tools/config_paths.py` no longer re-implements the environment order: an explicit CLI path is used as given, otherwise the shared fleet_guards resolver answers (`MARKET_INTEL_DATA_DIR`, `MARKET_INTEL_CONFIG`, proven sibling). The `MARKET_INTEL_CONFIG_DIR` alias and the CONFIG/DATA conflict check are gone. The doctor's `storage_mode()` reads only the `Active storage mode` marker; the first-line legacy declaration and the Mode B default are removed.
-- The `guards/` and `style/` submodules and the pii-guard, dash-guard, doc-contract, load-budget and fleet-sync workflows. Privacy hooks run from the local fleet-guards checkout named by `git config fleet.guards`, the dash check from `fleet.style`; `tools/config_paths.py` loads the installed `fleet_guards` resolver and `tools/check_all.py` runs the kit checkers from those checkouts. The `gate.yml` verify_matrix workflow is unchanged.
-- The test suite: `tests/`, `tools/test_*.py`, `requirements-dev.txt` and the CI pytest step are gone, and `tools/make_fixtures.py` now generates only the synthetic examples and the live-run schema.
-- Runtime PRIVATE proof. `tools/private_inventory.py` no longer loads Guards `prove_private_companion` / `read_private_companion_git` or `storage_contract.authorize_artifact_write`, and no writer reads visibility receipts or runs Git for HEAD, remote routes or ignore status. Destinations resolve to the nearest containing Git worktree outside the consumer tree and Git metadata; an unresolved companion still fails and there is no in-repo fallback. Commit-time hooks and CI keep enforcing PRIVATE publication. Proof-only tests and their generators were removed.
-- The repeat checks the proof left behind in `tools/private_inventory.py`: `write_text` and `update_text` each check the destination once on entry (still refusing a destination that changed since the caller resolved it), with no second check under the lock or after the staged write and no post-write inode comparison of the staging file; the open staging handle must still be a single-link regular file. `Destination.identity` is gone; writers print `repository.name`. Tests that only exercised the removed rechecks were dropped from the generator.
 
-### Catalog corrections
+- The scheduled refresh and everything that only served it: the weekly surface poller and discovery script, the release, deploy, changelog-draft and sidecar scripts, the doc-drift and metric-drift checkers, `check_all.py`, the CI `gate.yml` workflow, tracked metric snapshots, CONSTITUTION, EVOLUTION and the release, doc-sync and agent-in-scripts runbooks.
+- PHILOSOPHY, CONFIG, DATA, CONTRIBUTING, ROADMAP, README_CN and `reference/research-flow.md`; their current content lives in SKILL.md, the companion guide and the refresh protocol.
+- The reserved placeholder domains in `sources-index.md`.
+- The test suite and the runtime PRIVATE proof.
+- The claude-world/trend-pulse catalog entry (D-SUPERSEDED by Trends MCP).
 
-- Refresh all three omkarcloud/google-maps-scraper star annotations to 3.6k and its
-  last-push date using the GitHub API snapshot of 3,601 stars on 2026-10-10;
-  installation and scraping remain unverified by this metadata check.
-- Refresh both open-seo star annotations to 22.7k using the GitHub API snapshot
-  of 22,708 stars on 2026-10-08.
-- Refresh the two StaffSpy star annotations to 341 using the GitHub API on 2026-10-06;
-  installation and scraping remain unverified by this metadata check.
-- Hummingbot (+ MCP): D-STALE. The client is archived upstream, confirmed by the GitHub API
-  on 2026-10-06. Withdraw its Ready MCP and installation recommendation; retain the active
-  Hummingbot core as setup pending. Preserve the retired client URL and evidence in
-  [the retirement note](docs/retired-catalog.md), with no replacement claimed.
+### Catalog
 
-### Configuration and operation evidence
-
-- Document the Mode B vault-projection variant (spec §5.3/§5.4) and record that the reference
-  companion moved from Mode A to it on 2026-10-12: `secrets/<slug>.env` are gitignored files
-  generated from an encrypted credential vault, key capture and `config-bridge.py --register`
-  write to the vault and regenerate the projection, and recovery restores the vault and its key
-  instead of plaintext files. CONFIG, DATA, both READMEs, SKILL.md, the companion tutorial and the
-  refresh cleanup pass no longer assume Mode A; Mode A plaintext stays in that private history.
-- Keep directory-only external runtime recipes setup-only until child-file admission is implemented; align feedback ledger reads with selected companion layout.
-- Unify companion selection across settings, initialization, diagnostics and runtime DATA; reject conflicting selectors.
-- Enforce declared artifact ownership and persistence through the pinned Guards write-admission API.
-- Align setup, required fields and recovery documentation with supported capabilities.
-- Report an empty tool registry as NOT READY and require installed capability templates; runtime writers require the data/ layout.
-
-- Align plugin metadata, README badges and ROADMAP with the existing 0.30.0 release record.
-  The later catalog repair had reverted the manifest to 0.29.2 without a corresponding release
-  record; this corrects metadata consistency and does not declare a new capability release.
-- Record the current catalog/readiness contract: session-attributed operation evidence, browsing
-  without probes or writes, explicit inventory refresh and verified PRIVATE output destinations.
-- Move implemented bounded GitHub retries out of the backlog, correct the current domain count
-  to 15 and surface the scheduled-refresh retirement in both entry documents.
-- Explain source-selection tradeoffs and evidence limits before installation in both languages;
-  distinguish the Mode B initializer default from a companion's declared Mode A or Mode B policy.
-
-- Retire the scheduled monthly refresh. The Windows task `RefreshMarketIntel`, its local runner and the weekly surface poll that fed it were removed on 2026-10-01, so refreshes now run manually through the refresh protocol. The `heartbeat` workflow, which opened an issue whenever a month passed without a scheduled refresh, is removed with them; it would now fire every month.
+- Hummingbot MCP client: D-STALE, archived upstream; the active Hummingbot core stays as setup pending.
+- Refreshed star metadata for omkarcloud/google-maps-scraper (3.6k), open-seo (22.7k) and StaffSpy (341), and the subscope count; installation and scraping remain unverified by these metadata checks.
+- Documents the Mode B vault-projection credential policy: `secrets/<slug>.env` files are generated from an encrypted vault and never edited, committed or restored by hand.
 
 ## [0.30.0] - 2026-09-23
 
