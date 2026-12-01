@@ -1,11 +1,10 @@
 # Incident runbook, fixing a broken matrix entry
 
 Use this when a tool in the source matrix is found broken in the wild, either (a) a user
-hits a dead/changed/paywalled entry mid-research, or (b) a refresh sweep (monthly / weekly /
-opportunistic) discovers an entry that no longer behaves as advertised. The six steps below
+hits a dead/changed/paywalled entry mid-research, or (b) a refresh sweep discovers an entry that no longer behaves as advertised. The six steps below
 are canonical; do them in order, do not skip. The point is to convert a one-off incident
 into a permanent matrix improvement plus a feedback-loop record, without silent deletion
-(C7 / R3) and without quietly drifting the matrix (P3).
+(Catalog Rules 4 and 7, R3) and without quietly drifting the matrix.
 
 ---
 
@@ -14,12 +13,12 @@ into a permanent matrix improvement plus a feedback-loop record, without silent 
 Use the incident helper to append one record through the PRIVATE
 destination and its locked update transaction. Never append by shell redirection.
 The canonical schema is
-[`live-run-schema.json`](../skills/market-intel/reference/live-run-schema.json),
-and [generated examples](../skills/market-intel/metrics/live-runs.jsonl.example)
+[`live-run-schema.json`](live-run-schema.json),
+and [generated examples](live-runs.jsonl.example)
 cover all supported outcomes. Both are produced by `tools/make_fixtures.py`.
 
 The supported outcomes and their meanings are defined in the
-[live-run contract](../skills/market-intel/reference/live-run-contract.json),
+[live-run contract](live-run-contract.json),
 including distinct transport, authentication, quota and content failures.
 Keep the actual observation; do not relabel a fallback or unverified result as a
 confirmed failure. The feedback reader preserves those two outcomes as open
@@ -29,7 +28,7 @@ not a completed incident record.
 
 ## 2. Identify the D-code
 
-Use the evidence thresholds in [`CONSTITUTION.md` C4](../CONSTITUTION.md#c4-deletion-is-a-high-privilege-act-the-burden-of-proof-is-on-removal),
+Use the evidence thresholds in [Catalog Rule 4](refresh-protocol.md#catalog-rules),
 then apply the refresh protocol's retained-tombstone procedure. The five canonical codes:
 
 | code | meaning | trigger |
@@ -44,12 +43,12 @@ then apply the refresh protocol's retained-tombstone procedure. The five canonic
 cite an HTTP 404 / `gh api` error; a `D-PRICE` should quote the new price page; etc.
 
 A temporary challenge, account failure, DNS failure or uncertain diagnosis remains an
-observation/setup gap until a C4 predicate is proved. No verified successor does not imply
+observation/setup gap until a Rule 4 predicate is proved. No verified successor does not imply
 `D-STALE` or `D-404`; keep the entry and report the unresolved evidence.
 
 ## 3. Edit the shard
 
-Only after Step 2 establishes a C4 death code, open
+Only after Step 2 establishes a Rule 4 death code, open
 `skills/market-intel/reference/domains/<domain>.md` and mark the existing row as a tombstone:
 
 ```
@@ -101,7 +100,7 @@ ahead of the shard. Touch it only when the shard's default actually moved.
 
 ## 5. (If companion-config installed) update config side
 
-Resolve the active companion through [the CONFIG discovery contract](../CONFIG.md#discovery-convention-e2),
+Resolve the active companion through [the companion discovery order](companion-config-repo.md#locate-and-validate-the-companion),
 including its supported aliases and same-companion DATA selection. Invalid, missing or conflicting
 explicit selectors are errors; do not fall back or skip them. Skip to Step 6 only when normal
 discovery establishes that no companion is configured.

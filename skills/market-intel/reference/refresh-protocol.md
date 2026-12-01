@@ -2,35 +2,26 @@
 
 This skill's value is a curated source matrix. Tools, prices, and barriers in the commercial-data
 space move fast (every survey round found acquisitions, price changes, and dead tools within
-months). Re-run this protocol periodically to keep `domains/`, `volatile/pricing-install.md`, and
-`sources-index.md` accurate.
+months). Run this protocol on request to keep `domains/`, `pricing-install.md`, and `sources-index.md`
+accurate.
 
 ## Cadence
 
-**v0.17.0 overhaul**, the old "quarterly default" was a v0 residue from when the matrix had
-~30 entries. With 155+ tool docs and a `live-runs.jsonl` feedback loop, the default is now
-**monthly**. Quarterly is reserved for the broad horizon scan.
+Refreshes run on request; nothing is scheduled. When asked, prefer a full sweep if the last one is
+over a month old, and include the Horizon scan (H1 to H4) if it has not run in a quarter. The
+fast-moving domains (`crypto-defi`, `browser-automation`, `frontier-research`, `mcp-ecosystem`) can
+get a light discovery-only pass in between that writes candidates to `discovery-state.md` and
+defers Verify and Diff to the next full sweep.
 
-- **Weekly** (light pass, Discovery angles ①②④ only, i.e. just discover-new, no full
-  re-verify, no shard rewrite): `crypto-defi`, `browser-automation`, `frontier-research`,
-  and the new meta-domain `mcp-ecosystem`. These move on a sub-week timescale (patchright →
-  camoufox → nodriver reactive-detection turnover happened inside 4 weeks; new MCP releases
-  daily). Weekly pass writes to `discovery-state.md` candidate inbox; full Verify & Diff
-  defers to the monthly sweep.
-- **Monthly** (full sweep): everything else. Was quarterly pre-v0.17.0.
-- **Quarterly**: only the **Horizon scan H1-H4** (cross-domain trend / new-territory /
-  new-research-angle discovery). Per-domain monthly already catches new tools in known
-  domains; horizon-scan is the place to catch new *categories* of work.
-- **Opportunistic**: a dead/changed tool encountered in a real run → fix that shard
-  immediately, log it with `tools/incident_helper.py`, do not wait for the cadence.
+A dead or changed tool met in a real run is fixed at once through
+[fix-broken-tool.md](fix-broken-tool.md), without waiting for a sweep.
 
-If `live-runs.jsonl` flags a domain as `hot` in Step -1 of a sweep, that domain's
-Discovery budget for the sweep is **doubled** (more angles, more candidates) regardless
-of its cadence tier.
+If the live-run ledger flags a domain as `hot` in Step -1, that domain's Discovery budget for the
+sweep is doubled regardless of cadence.
 
 ## Procedure (full sweep)
 
-每次自动运行分两阶段：**发现阶段（Discovery，找新东西）** + **核实/差分阶段（Verify & Diff，旧条目校验
+每次运行分两阶段：**发现阶段（Discovery，找新东西）** + **核实/差分阶段（Verify & Diff，旧条目校验
 + 落库）**。旧版协议只做后者，会停滞,必须先跑发现阶段主动挖掘更前沿的工具，再用准入门槛过滤。
 
 > 发现阶段的完整规则见下方 **「Discovery phase（前沿发现 + 质量筛选）」** 一节。它产出一个
@@ -44,7 +35,7 @@ of its cadence tier.
     | outcome | 含义 | 该轮的处置 |
     |---|---|---|
     | `dead` | 真实使用中工具死了 | 该工具所在 domain 升级为 **hot**(本轮 Discovery 预算 ×2);该工具该轮必复检,八成进入 C4 墓碑 |
-    | `barrier_found` | 命中新付费墙/captcha/反爬 | 该 domain 升级为 hot;启动 D-PRICE / D-TOS / D-CAPTCHA 评估;考察是否到达"第 3 次同档 D-PRICE → 触发 ROADMAP brokerage transport"(P2 触发条件) |
+    | `barrier_found` | 命中新付费墙/captcha/反爬 | 该 domain 升级为 hot;启动 D-PRICE / D-TOS / D-CAPTCHA 评估;对照 web-scraping 域的 brokerage 档评估替代 |
     | `coverage_gap` | 用户问题用现有矩阵答不上 | 该 domain 升级为 hot;Discovery 时显式带"为什么这个 gap 没被现存工具覆盖"角度 |
     | `price_mismatch` | shard 排名/价格与真实不符 | 该工具该轮必复检 + 改 shard,但**该 domain 不一定升 hot**(可能是缓慢漂移) |
     | `verified` | 已核实记录明确指定的能力或文档范围 | 只有 `verification_scope=tool_documentation` 且 `evidence_ref` 非空时，才可在 cleanup 阶段推进整份工具文档的日期；单次能力调用成功不获得整份文档的 STALE 豁免 |
@@ -57,13 +48,13 @@ of its cadence tier.
     输出: hot-domains 清单(本轮 Discovery 这些 domain 的角度数 + 候选数翻倍)、必复检 slug 列表、
     cleanup-auto-bump 清单。**此步是后续所有步骤的优先级输入**,不是装饰。
 
-0. **按季度运行 Horizon scan**：仅在 Jan/Apr/Jul/Oct 的月度全量扫中运行 H1-H4，按下方规则寻找已有域之外的新领域、工具品类和调研角度。FOLD 项并入下一步；NEW-DOMAIN/NEW-SKILL 进 PR。其他月份的全量扫只做 10 分钟的“当月脉搏”快照，再继续域内 Discovery。
+0. **Horizon scan**：上次 H1-H4 已超过一个季度时运行，按下方规则寻找已有域之外的新领域、工具品类和调研角度。FOLD 项并入下一步；NEW-DOMAIN/NEW-SKILL 先交机主批准。否则只做 10 分钟的“当月脉搏”快照，再继续域内 Discovery。
 1. **跑发现阶段**：按下方 Discovery phase 规则，对每个域并行盲扫多个发现源，产出候选池
    （每个候选附带：来源、score、对现有首选的「新增/替换/不收录」裁决 + 理由）。
 2. **Apply the same quality guardrails** as a normal run (verify each claimed tool exists and the
    price against its official site, do not trust a subagent's recalled pricing).
 3. **Incremental edit, don't rewrite**: for each domain, update only changed rows in
-   `domains/<domain>.md`; move/refresh price+install lines in `volatile/pricing-install.md`; bump
+   `domains/<domain>.md`; move/refresh price+install lines in `pricing-install.md`; bump
    that section's `last_verified: YYYY-MM`. Update `sources-index.md` only if a domain's top pick
    changed.
 3b. **Keep the L2 per-tool docs + install guide in sync** (added v0.10.0): for every tool **ADDed or
@@ -79,9 +70,7 @@ of its cadence tier.
    **REPO/STAR** verify repos cited inside tool docs (a hallucinated doc repo 404s → BLOCK) +
    **FRESH** rejects future doc dates + **STALE** WARNs docs unchecked >9mo + **DOCCOVER** WARNs a live
    shard repo with no doc (catches lost tracking).
-4. **Record the diff** in `CHANGELOG.md` at the repo root (date + per-domain added/removed/changed),
-   and bump the plugin `version` in `.claude-plugin/plugin.json`.
-5. **Commit + push** to whichever Git remote this matrix repo lives at.
+4. **Land it** through the landing checklist at the end of this file.
 
 ## Discovery phase（前沿发现 + 质量筛选）
 
@@ -255,7 +244,7 @@ candidate → L0 deterministic → (PASS / BLOCK / UNCERTAIN)
                         verdict: LAND / HOLD / BLOCK
 ```
 
-**L0 deterministic check** (实现: `tools/l0_verify.py`,见 PHILOSOPHY §P4):
+**L0 deterministic check** (实现: `scripts/l0_verify.py`):
 - URL 类型自动分流: github / web / npm / pypi / web-registry
 - github: gh api --hostname github.com repos/<o>/<r>, 404→BLOCK,archived→BLOCK,>12mo→BLOCK,else→PASS
 - web: HEAD 后检查 GET 状态和正文；GET 2xx 且正文未发现异常才可 PASS，404→BLOCK，5xx/timeout 或正文检查失败→UNCERTAIN。普通站点的 anti-bot 403 还需 DNS、证书和新鲜度证据；只有 DNS/证书健康仍为 UNCERTAIN。
@@ -295,7 +284,7 @@ candidate → L0 deterministic → (PASS / BLOCK / UNCERTAIN)
 
 Discovery phase 在**已知 13 个域内**找更好的工具。但工具世界会长出**全新的域和调研角度**,新平台崛起、
 新一类工具出现、新的调研方法论成形、API 政策剧变打开/关闭一整条路线。只完善已有 = 框架被冻结在过去。
-Horizon scan 是 PHILOSOPHY.md **P1（改框架，不只改症状）应用到本 skill 自己的范围上**：定期问"地图本身
+Horizon scan 把「改框架，不只改症状」**应用到本 skill 自己的范围上**：定期问"地图本身
 是不是该长大了？"，并在适当时**新增子域 / 子 skill**。
 
 **何时跑：** 域内矩阵每月全量扫。H1-H4 只在季度窗口（Jan/Apr/Jul/Oct）运行；其他月份保留 10 分钟的“当月脉搏”快照，不执行完整 Horizon scan。每周的 Discovery 轻量扫仍按上方 cadence 运行。
@@ -324,14 +313,14 @@ Horizon scan 是 PHILOSOPHY.md **P1（改框架，不只改症状）应用到本
 "与时俱进"绝不等于"什么新东西都加一个域"。膨胀本身就是一种退化。所以：
 - **新 ≠ 需要一个新域**：新角度先进 已验证私有伴生仓 DATA 目录下的 `discovery-state.md` 的 **new-angle watchlist**（带发现日期），
   **至少跨 2 次扫仍持续相关**才可提名升级为新域,一次性炒作会自然过期。
-- **必须过生成式检验**（PHILOSOPHY.md）："这是在改框架（真的有一块没被覆盖的territory），还是只在打补丁
+- **必须过生成式检验**："这是在改框架（真的有一块没被覆盖的territory），还是只在打补丁
   （其实塞进现有域更对）？" 倾向折叠；提名新域/新 skill 的举证责任在提名方。
 - **结构性变更永远走人审**：新增域/子 skill 是高权限结构变更，自动运行只产出**提案**（写入 watchlist +
-  CHANGELOG 草案 + PR 描述），由人类批准才落地；绝不自动新建并直接合并。
+  变更说明），由机主批准才落地；绝不自动新建并直接合并。
 
 ### H4. 产出
 Horizon scan 产出一个 **新角度提案清单**（每条：发现的角度 + 来源证据 URL + FOLD/NEW-DOMAIN/NEW-SKILL
-裁决 + 理由 + 是否已在 watchlist 复现）。FOLD 项交给正常的核实/差分阶段；NEW-DOMAIN/NEW-SKILL 项进 PR 等
+裁决 + 理由 + 是否已在 watchlist 复现）。FOLD 项交给正常的核实/差分阶段；NEW-DOMAIN/NEW-SKILL 项交机主
 人审。无新角度时显式写"本月无新territory，已扫 H1 四类",不留白、不假装。
 
 ## Budget
@@ -345,40 +334,38 @@ social-publishing / crypto-defi / browser-automation，见 Cadence）和**角度
 ROI 最高。其余域每轮至少跑角度②（GitHub）+ 角度③（社区）两个角度做最小覆盖。combiner 合并候选后再进
 核实，主 agent 不读 subagent 的原始页面 dump，只读候选单。
 
-## 防退化协议（强制, 保证只进化不退化）
+## Catalog Rules
 
-无人值守更新有退化风险（幻觉仓库、误删好源、填错价、丢方法论）。原则：**LLM 只提议，确定性闸门否决；
-坏更新进不了 main；护栏只增不减。** 每次自动运行必须遵守：
+The model proposes; `scripts/verify_matrix.py` disposes. Every refresh follows these rules, and the
+check enforces the mechanical ones.
 
-0. **先读 `CONSTITUTION.md`（仓库根），逐条作为硬约束遵守 C1 to C10。** 自动运行**不得修改**宪法/`tools/`。
-1. **只在 `refresh/<date>` 分支工作，绝不直推 main。**
-2. **事实一律 API 实测**：每个收录/改动的仓库用 `gh api --hostname github.com repos/<o>/<r>` 核实存在 + 真实 star（写 API 返回的
-   真值，标 `(NNk★)` 紧贴仓库名）；价格核官网。**禁止凭记忆**。核实不了 → 不收录（C1/C6）。
-3. **删除是高权限操作**：必须带死亡码 + 证据（C4：D-404/D-STALE/D-PRICE/D-TOS/D-SUPERSEDED）；死条目移入
-   "Avoid (dead)" 墓碑行而非静默删除；机器判活的源默认不可删。
-4. **增量编辑，不重写**（C7）；大改（>40% 或整表替换）转人审。
-5. **编辑后跑确定性闸门**：`python tools/verify_matrix.py`（检查 STRUCT/REPO 存在性/STAR 容差/FRESH 时间
-   单调/METH 方法论完整/COVER 防批量误删/CONST 宪法未改）。**任一 BLOCK → 回滚、不提交、Discord 告警、停。**
-   闸门有最终否决权；LLM reviewer 只能更保守，不能把 FAIL 改成 PASS。
-6. **全绿才落地**：写 CHANGELOG + 升 version + commit 到分支 + push + `gh pr create`（**开 PR，不自动 merge**）
-   + Discord 通知人审。合并后由 `tools/deploy_skill.sh` 同步到生效版 skill（先在 main 上重跑闸门才部署）。
+1. **GitHub facts are API-verified, never recalled.** Confirm every added or changed repo with
+   `gh api repos/<owner>/<repo>`: it exists, and its star count and last push are the values the API
+   returns, written as `(NNk★)` beside the name. Cannot verify, do not include.
+2. **Free and browser routes are first-class.** A Default pick never moves silently from a free or
+   route ④ source to a paid ① or ② one; a paid pick says why (history the browser cannot backfill,
+   scale, compliance).
+3. **Tiers and routes are mandatory.** Every source keeps its L1 to L5 tier and ① to ④ route. A vendor
+   self-claim (L3) is never the only support for a capability or price.
+4. **Removal needs a death code with evidence.** D-404 (API 404 or archived), D-STALE (over 18
+   months without a push and a verified replacement added), D-PRICE (official page proves a new
+   paywall, URL and date), D-TOS (official policy ended the route), D-SUPERSEDED (a verified better
+   source named). Dead entries become `⚠ Avoid (dead, D-xxx)` tombstone rows, never silent deletions.
+5. **Prices and policies cite the official page and a fetch date.** Unverifiable numbers are marked
+   "unverified" and never enter the matrix as fact.
+6. **When in doubt, leave it out.** Unknowns stay blank or marked stale; nothing is invented to fill
+   a gap.
+7. **Edit incrementally.** A refresh is a diff against the matrix. Changing more than 40% of a shard
+   or replacing a whole table needs the owner's review (`MARKET_INTEL_C7_REVIEW`).
+8. **Time only moves forward.** `last_verified` only advances and is never a future date.
+9. **Discovery runs every sweep.** Re-verification alone lets the matrix stagnate. Unproven new tools
+   go to the watchlist, not the matrix.
 
-   For a completed manual refresh, create the normal commit only after the required
-   verification above passes, with these completion trailers:
+A completed refresh is one commit with these trailers, kept through any squash:
 
-   ```bash
-   git commit -m "Refresh market-intel source matrix" \
-     --trailer "Market-Intel-Refresh: success" \
-     --trailer "Market-Intel-Refresh-Month: $(date -u '+%Y-%m')"
-   ```
-
-   Keep both trailers in the final message when squash-merging. They record the
-   completed refresh; a pending PR, an ordinary reference edit, or an unfinished or
-   failed refresh does not confirm completion on the default branch.
-   No scheduled heartbeat is configured.
-
-> 本地调度脚本 `refresh-market-intel.sh` 曾实现 1/5/6 的编排骨架与 scope guard（拒绝越界改动）；2026-10-01 起它随每月定时任务一起退役，刷新改为手动触发，按本协议在会话里执行。
-> v1 闸门覆盖协议强制的格式（github URL + star 标注）；裸 slug 无标注的漏检由 ROADMAP 的「机读镜像块」补全。
+```bash
+git commit -m "Refresh market-intel source matrix"   --trailer "Market-Intel-Refresh: success"   --trailer "Market-Intel-Refresh-Month: $(date -u '+%Y-%m')"
+```
 
 ## 文档层防腐协议（anti-rot）, 保证 L2 逐工具文档不因迭代而失效或丢追踪
 
@@ -396,7 +383,7 @@ BLOCK,这是 SaaS 工具的确定性追踪网）+ **TOOLS**（index↔doc，缺�
 旧步骤 3b 只更新「被改动」工具的文档，不变的会静默腐化。补足：每次 sweep 对**所扫域**的每份
 `tools/<slug>.md` 复检,`gh api` 复核仓库存活 + star、抓官网复核头条价格,**仅在真正复检后**才把
 `## Last verified: YYYY-MM` 推进到当月。闸门 **STALE**（>9 月未检 → WARN，按最旧优先点名复检清单）+
-**FRESH**（禁未来日期，防「名新实旧」）。**禁止不复检就改日期**（C8 时间只前进 + 诚实原则）。
+**FRESH**（禁未来日期，防「名新实旧」）。**禁止不复检就改日期**（Catalog Rule 8 + 诚实原则）。
 
 ### R3. 死亡 = 墓碑，不是删除（保住追踪链）
 工具死亡（死亡码 D-404/D-STALE/D-PRICE/D-TOS/D-SUPERSEDED）时：分片行进 `⚠ Avoid (dead, D-xxx)` 墓碑、
@@ -405,7 +392,7 @@ BLOCK,这是 SaaS 工具的确定性追踪网）+ **TOOLS**（index↔doc，缺�
 
 ### R4. 经验必须真实，禁止编造
 文档的「General experience & gotchas / 踩坑」只能来自：分片沉淀的真实运行教训、live-run 账本（私有 store）
-反馈、或本轮实跑/实抓所得,**绝不凭模型记忆编造**（C1/C6），所有 star/价格实测带 URL。每轮 sweep 派一个
+反馈、或本轮实跑/实抓所得,**绝不凭模型记忆编造**（Catalog Rules 1 和 6），所有 star/价格实测带 URL。每轮 sweep 派一个
 **零上文的独立审计 subagent**（仿 `citation-audit` 模式）抽检若干文档：核对仓库存在性、star 容差、价格、
 以及 shard↔doc↔index↔pricing 四者自洽，发现即修。live-run 账本是经验的活水,真实调研中触到
 新坑就回写一行，下轮据此把对应 `tools/<slug>.md` 的踩坑段加厚。
@@ -427,45 +414,24 @@ get buried.
    to edit, commit or restore `secrets/*.env`; they change the vault and regenerate the
    projection. The OneDrive backup scripts in `scripts/legacy/` (v0.9.0 convention) apply
    only to plain Mode B; if a runbook references them as live elsewhere, fix it.
-3. **CHANGELOG bloat**, once a major doctrinal pivot lands (e.g. a storage-mode switch,
-   spec v1 → v2), compress all pre-pivot entries to a single summary paragraph. Keep
-   only entries from the current doctrinal era as full text. **Half-year archive
-   convention (added 2026-06-17 ops audit):** at each Cleanup pass, if `CHANGELOG.md` is
-   older than 6 months in any entry, move entries older than 6mo into
-   `CHANGELOG.archive/YYYY-Hn.md` and keep a one-line link in the main file. Prevents
-   the main file from passing ~5000 lines where GitHub's renderer gets slow + Discovery
-   agents have to load too much history. Hard cap on main file: 24 months of entries.
-4. **PII drift in committed READMEs**, grep `tools/*/README.md` for email patterns,
+3. **PII drift in committed READMEs**, grep `tools/*/README.md` for email patterns,
    phone numbers, real usernames. Per spec §4.3 these belong in the companion's private
    credential storage (vault records under a vault projection, otherwise
    `secrets/_credentials.env` + `secrets/_account-info.env`), not in committed docs.
-5. **Duplicate or near-duplicate docs**, when a runbook covers one Windows gotcha or one
+4. **Duplicate or near-duplicate docs**, when a runbook covers one Windows gotcha or one
    provider quirk, ask "should this be a standalone file or a section in a larger
    runbook?" Single-purpose files <80 lines that share an audience with a sibling are
    merge candidates.
-6. **Per-tool docs with `## Last verified` >9mo old**, covered by the STALE gate, but
+5. **Per-tool docs with `## Last verified` >9mo old**, covered by the STALE gate, but
    the cleanup pass should triage: re-verify, deprecate, or tombstone (`⚠ Avoid (dead)`).
-7. **The live-run ledger** (`<data>/metrics/live-runs.jsonl.d/`, one lane per machine, in the PRIVATE store, NOT this
+6. **The live-run ledger** (`<data>/metrics/live-runs.jsonl.d/`, one lane per machine, in the PRIVATE store, NOT this
    repo), keep all entries in the active lanes; this is the feedback ledger and the refresh
    consumes it. Do not compress it or move older entries into annual files.
    `feedback-bump.py` reads only the active lanes in `live-runs.jsonl.d/`, including when `--since`
    selects an earlier date. Annual archives are not searched, so moving rows out would
    silently remove their failures and recheck signals from feedback. Retain the complete
    active ledger until archive-aware reading is implemented and verified.
-8. **Top-level doc drift sweep** (2026-06-17 added against entropy growth)
-   - **Machine-checkable**: run `python tools/check_doc_drift.py`. Fail-level drift
-     blocks the sweep (must fix in this cleanup, not the next). Warn-level drift
-     surfaces in the sweep report.
-   - **Narrative freshness**: if any of `README.md` / `README_CN.md` / `PHILOSOPHY.md` /
-     `ROADMAP.md` / `EVOLUTION.md` has not been touched in 12+ months while `CHANGELOG.md`
-     has had ≥5 entries since, spawn a fork agent: "compare README narrative section to
-     `SKILL.md` + `sources-index.md`; does it still describe the system honestly?"
-     The fork judges PASS or specific drift; cleanup pass records the verdict.
-   - **ROADMAP demotion**: any "Triggered work" item with no progress in 12 months → propose
-     demotion to "deferred" with reason. Per P3 monotonic evolution: triggers only
-     accumulate or get explicitly retired, never silently sit indefinitely.
-   - Full doctrine: `runbooks/doc-sync.md`.
-8. **Advance `## Last verified` only from scoped documentation verification.** At the
+7. **Advance `## Last verified` only from scoped documentation verification.** At the
    end of cleanup, accept a `verified` entry for a whole tool document only when
    `verification_scope` is `tool_documentation` and `evidence_ref` is nonempty.
    A successful capability call alone does not refresh the document or exempt it
@@ -503,49 +469,34 @@ the CHANGELOG can record both.
 
 ### Output
 
-In the sweep CHANGELOG entry, the cleanup pass gets its own section:
+The release notes for the sweep list deleted and merged files and the companion sync result
+(buckets cleared, renames, slugs tombstoned in the companion).
 
-```
-### Cleanup (mandatory per-sweep)
-- Deleted: <files>
-- Merged: <a> → <b>
-- Compressed: CHANGELOG pre-<version>
-- PII stripped from: <N> READMEs
-
-### Downstream config sync (when companion repo present)
-- sync-check buckets cleared: B=<n>, C=<n>, D=<n>, E=<n>, F=<n>
-- Renames: <old> → <new>
-- Tombstoned in config: <slug> (code D-xxx)
-```
-
-## After the sweep, landing checklist (2026-06-17 added)
+## After the sweep, landing checklist
 
 Once the sweep produces ADD/REPLACE/WATCH/SKIP verdicts, the actual landing is a 7-step
 mechanical sequence. Skip any step and the matrix drifts:
 
 1. **Edit `domains/<X>.md`**, add/replace/tombstone rows per verdict. A retirement must meet
-   `CONSTITUTION.md` C4 and retain a row marked `⚠ Avoid (dead, D-xxx)`.
+   Catalog Rule 4 and retain a row marked `⚠ Avoid (dead, D-xxx)`.
 2. **Update `sources-index.md`**, only if a domain's top pick changed. Most sweeps don't touch this.
 3. **Update `tools/<slug>.md`** for every add, replacement, rename or tombstone. Keep retired
    cards with their death banner. Per-tool naming rule: `companion-config-spec.md §3.1`.
 4. **Update `tools/index.md` and `tools/registry.json` together**, including canonical source
    and operation metadata. Retain marked index rows and registry records for tombstoned tools.
-5. **Run `python tools/verify_matrix.py`**, including REGISTRY / TOOLS consistency. Any BLOCK
+5. **Run `python skills/market-intel/scripts/verify_matrix.py`**, including REGISTRY / TOOLS consistency. Any BLOCK
    must be resolved before continuing.
 6. **Resolve the optional companion** using `companion-config-spec.md` §1. Report an explicitly selected invalid path. If a companion
    exists, run `python "<resolved-companion>/scripts/sync-check.py"` and address its reported
    buckets; missing checker or failed execution is an unresolved sync gap, never a clean check.
-7. **Prepare and review the release commit**, including the public changelog entry,
-   plugin version and derived documentation, through the normal hooks. Then run
-   `tools/release.ps1` with `-Version`, the PRIVATE `-ConfigRepo` path and
-   `-DryRun`. It validates the prepared clean commit without editing or committing
-   files. Remove `-DryRun` only after publication authorization; see
-   `../../../runbooks/release.md` for exact tag/push and remote-readback requirements.
+7. **Commit with the refresh trailers** (Catalog Rules), then **release**: the catalog is shipped
+   behavior, so cut a release with skill-smith's `bump_version.py <repo> minor --notes <file>`, notes
+   written from the diff since the last `v` tag.
 
 Discovery agents writing `git@` SSH or `/blob/` URLs is normal, `l0_verify.py` and the
-post-sweep `verify_matrix.py` GHACTIVE gate both sanitize them, so no extra step needed.
+post-sweep `verify_matrix.py` GHACTIVE check both sanitize them, so no extra step needed.
 
 ## Trigger
 
 - Manual: ask "refresh the market-intel source matrix" / "刷新工具库".
-- Scheduled: none. The monthly Windows Task `RefreshMarketIntel` and its local `refresh-market-intel.sh` runner were retired on 2026-10-01.
+- Scheduled: none.

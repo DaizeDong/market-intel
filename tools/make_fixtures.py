@@ -95,11 +95,7 @@ def generate(out=None, *, check=False):
         f"**{discovery['name']}**: {discovery['one_line_pitch']} "
         f"({discovery['signal']}) {discovery['url']}\n"
     ).encode("utf-8")
-    surface = {**sample["maintenance"]["surface"],
-               "discovered_at": sample["inventory"]["generated"]}
-    payloads["surface-inbox.jsonl.example"] = (
-        json.dumps(surface, sort_keys=True) + "\n").encode("utf-8")
-    payloads["skills/market-intel/metrics/live-runs.jsonl.example"] = (
+    payloads["skills/market-intel/reference/live-runs.jsonl.example"] = (
         "".join(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n"
                 for row in synthetic_rows()).encode("utf-8"))
     mismatches = []

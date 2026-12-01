@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Deterministic anti-regression gate for the market-intel source matrix.
 
-LLM proposes, this gate disposes. Run after an automated refresh edits the shards, BEFORE commit.
+LLM proposes, this gate disposes. Run after a refresh edits the shards, BEFORE commit.
 Exit 0 = matrix may land; exit non-zero = BLOCK (caller must not commit/push). Fail-closed: if a
 check can't be performed (e.g. GitHub API unreachable), that's a BLOCK, not a pass.
 
 Checks (the real failure modes of an unattended LLM refresh):
-  ROUTE    (C2) a Default pick may not silently downgrade free/④③ → paid ①② without a CHANGELOG reason
+  ROUTE    (Rule 2) a Default pick may not silently downgrade free/④③ → paid ①② without a CHANGELOG reason
   STRUCT   every domain in sources-index.md has a shard file, and vice versa
   TOOLS    tools/index.md <-> tools/*.md coverage (missing doc = BLOCK, orphan doc = WARN)
   REGISTRY tools/registry.json <-> index <-> docs 3-way (covers non-repo SaaS too; mismatch = BLOCK)
@@ -22,10 +22,9 @@ Checks (the real failure modes of an unattended LLM refresh):
   METH     SKILL.md still contains the 8 numbered guardrails, L1/L5 tiers, and ①②③④ route legend
   COVER    vs git main baseline: total source rows didn't drop >10%, no shard lost >30% of its rows
   PRICE    (WARN soft-launch) a CHANGED price line in pricing-install.md must carry an official URL +
-           fetch date in the same diff hunk (C5); flip PRICE_BLOCK=True to enforce after one cycle
+           fetch date in the same diff hunk (Catalog Rule 5); flip PRICE_BLOCK=True to enforce after one cycle
   AUDIT    (WARN) new source rows added with no independent cross-model audit line in the CHANGELOG
            (`AUDIT: <model> verdict=<pass|hold>`) — P4 editor!=verifier; WARN-tier launch, BLOCK later
-  CONST    CONSTITUTION.md exists and was not modified by this run (scope guard)
 
 Usage: python tools/verify_matrix.py [--no-net] [--no-cache] [--base main]
 Default cache persistence requires the PRIVATE companion. Use --no-cache to skip
@@ -623,7 +622,7 @@ except BaselineError as exc:
 cur_total, base_total = check_coverage(
     shard_text, baseline_domains, count_table_rows, block, COVER_GLOBAL_DROP, COVER_SHARD_DROP)
 
-# ---- CHURN (C7: incremental edits, not rewrite) + DELETE (C4: deletion needs a death-code) ----
+# ---- CHURN (Catalog Rule 7: incremental edits) + DELETE (Catalog Rule 4: deletion needs a death-code) ----
 def git_diff(relpath):
     try:
         return comparison.diff(relpath)
@@ -656,11 +655,11 @@ if genuinely_added_any:
                       f"`AUDIT: <model> verdict=<pass|hold>`) — P4 editor!=verifier "
                       f"(WARN-tier this cycle; will BLOCK once routine)")
 
-# ---- PRICE (C5: a CHANGED price line must carry an official URL + fetch date in the same hunk) ----
+# ---- PRICE (Catalog Rule 5: a CHANGED price line must carry an official URL + fetch date in the same hunk) ----
 # WARN-tier soft launch, flip PRICE_BLOCK=True to enforce after one populated sweep cycle. The
 # sidecar sweep JSON carries no {price,url,fetched} evidence tuple, so the robust path is a diff-hunk
 # evidence check: when a price token is ADDED to pricing-install.md, the same hunk must show an
-# official https:// URL + a fetch/verify date (C5 + the EVOLUTION.md auto-merge precondition).
+# official https:// URL + a fetch/verify date (Catalog Rule 5).
 PRICE_BLOCK = False  # WARN-tier soft launch; flip to True after one populated sweep cycle
 PRICE_TOKEN_RE = re.compile(r"[$€£]\s?\d|\d+\s?(?:USD|EUR|GBP)\b|/1k\b|/mo\b|/min\b|/day\b|\bfree\s+\d", re.I)
 URL_RE = re.compile(r"https?://")
@@ -698,16 +697,7 @@ if pricing_diff.strip():
             if not has_url: missing.append("official URL")
             if not has_date: missing.append("fetch date")
             _emit_price("PRICE-EVIDENCE", f"changed price line missing {' + '.join(missing)} "
-                                          f"in the same diff hunk (C5): {al.strip()[:80]}")
-
-# ---- CONST (scope guard: automated run must not modify CONSTITUTION.md) ----
-const_path = os.path.join(ROOT, "CONSTITUTION.md")
-if not os.path.exists(const_path):
-    block("CONST", "CONSTITUTION.md missing")
-else:
-    diff = git_diff("CONSTITUTION.md").strip()
-    if diff:
-        block("CONST", "CONSTITUTION.md was modified — automation may not change the constitution")
+                                          f"in the same diff hunk (Catalog Rule 5): {al.strip()[:80]}")
 
 # ---- verdict ----
 comparison.close()

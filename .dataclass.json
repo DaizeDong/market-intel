@@ -1,41 +1,21 @@
 {
   "_comment": [
-    "Every path in a public skill repo belongs to exactly one class (Skill Repo Spec v1 s9).",
-    "TOOL    = code, SKILL.md, reference docs, and metrics ABOUT THE SKILL. Public.",
-    "FIXTURE = examples. Public, SYNTHETIC, produced by tools/make_fixtures.py.",
-    "DATA    = anything a REAL RUN produced. Versioned only in the PRIVATE companion",
-    "          config, resolved at runtime by fleet_guards.runtime. The repo ships only the schema.",
-    "",
-    "The line here is subtle and worth stating: metrics/ holds BOTH classes.",
-    "  history.jsonl / sweep-*.json / doc-drift-cache.json  -> TOOL. They measure the SKILL",
-    "      (domain counts, source-catalog diffs, a README hash). No real run is described.",
-    "  live-runs.jsonl                                      -> DATA. It is one line per source",
-    "      touched during a REAL research run, so it is a record of what the operator was",
-    "      actually investigating. Tool knowledge distilled FROM it (which source works, which",
-    "      route falls back) is published -- that is what reference/tools/*.md already is. The",
-    "      raw ledger is not.",
-    "Enforced by fleet-guards tools/data_boundary.py through the .githooks shims (git config fleet.guards).",
-    "",
-    "`tool` is not a fourth class. It is the per-path allowlist for check 4, which fails any tracked",
-    "file that WEARS the shape of real-run output (a jsonl under metrics/, a runs/ tree, a dated file",
-    "under an output dir, a live-ledger filename, a database). TOOL is the default class and needs no",
-    "entry -- except exactly here, where a TOOL file is shaped like a ledger and has to be argued for",
-    "in the diff rather than in a paragraph."
+    "Every path in this public repo belongs to one class.",
+    "TOOL    = code, SKILL.md and reference docs. Public. The default; needs no entry.",
+    "FIXTURE = synthetic examples produced by tools/make_fixtures.py. Public.",
+    "DATA    = anything a real run produced. Lives only in the PRIVATE companion, resolved at runtime by",
+    "          fleet_guards.runtime; the repo ships only a <path>.example schema.",
+    "Enforced by fleet-guards tools/data_boundary.py through the .githooks forwarders.",
+    "`tool` is the per-path allowlist for a TOOL file shaped like a ledger."
   ],
   "tool": [
-    "metrics/history.jsonl",
     "skills/market-intel/reference/live-run-schema.json"
   ],
-  "_tool_note": "One row per REFRESH PERIOD, not per run: domain/source counts and the free-route share, keyed by period and git sha. It measures the catalog, it names no subject and no query, and reference/tools/*.md is generated from it. It matches the check-4 metrics-ledger shape only because it is a jsonl under metrics/, which is precisely the shape the sibling DATA ledger has -- so it is enumerated instead of exempted by category.",
   "data": [
-    "skills/market-intel/metrics/live-runs.jsonl",
-    "skills/market-intel/metrics/live-runs.jsonl.d/",
     "metrics/live-runs.jsonl.d/",
     "inventory/availability-cache.json",
     "inventory/host-capabilities.json",
     "discovery-state.md",
-    "surface-inbox.jsonl",
-    "surface-inbox.jsonl.d/",
     "reports/",
     "runtime/",
     "profiles/",
@@ -63,16 +43,19 @@
     "udir/",
     "serpbear_data/",
     "browser_data/",
-    "weibo/"
+    "weibo/",
+    "surface-inbox.jsonl",
+    "surface-inbox.jsonl.d/",
+    "skills/market-intel/metrics/live-runs.jsonl",
+    "skills/market-intel/metrics/live-runs.jsonl.d/"
   ],
-  "_sealed_note": "Legacy public output paths are forbidden even when ignored. Real ledgers, discovery inboxes, reports, browser profiles and scraper caches belong only in the PRIVATE versioned companion.",
+  "_sealed_note": "Retired or legacy output paths stay forbidden even when ignored. Real ledgers, discovery state, reports, browser profiles and caches belong only in the PRIVATE companion.",
   "fixture": [
     "discovery-state.md.example",
-    "surface-inbox.jsonl.example",
     "skills/market-intel/reference/remaining-tools.md.example",
     "inventory/availability-cache.json.example",
     "inventory/host-capabilities.json.example",
-    "skills/market-intel/metrics/live-runs.jsonl.example"
+    "skills/market-intel/reference/live-runs.jsonl.example"
   ],
-  "_data_home": "PRIVATE versioned companion. All consumer writers resolve the final containing Git worktree and refuse destinations outside it or inside this source tree, including explicit output overrides; they start no process and check no visibility at runtime (commit-time hooks enforce PRIVATE publication). Discovery, surface and incident appends use a lock over read-modify-replace. Incident and surface rows go to one lane per machine, <ledger>.d/<CLAUDE_MACHINE_ID>.jsonl (for example surface-inbox.jsonl.d/node-a.jsonl), and readers merge every lane. No public fallback."
+  "_data_home": "PRIVATE versioned companion. Writers resolve the containing Git worktree and refuse destinations outside it or inside this source tree; they check no visibility at runtime (commit-time hooks enforce PRIVATE publication). Incident rows go to one lane per machine, metrics/live-runs.jsonl.d/<CLAUDE_MACHINE_ID>.jsonl, and readers merge every lane. No public fallback."
 }

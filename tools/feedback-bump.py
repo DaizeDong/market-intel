@@ -437,13 +437,13 @@ def check_p2_trigger(price_pressure: dict, since: str) -> bool:
     """Return True if >=3 distinct domains show D-PRICE-like barriers.
 
     Per refresh-protocol Step -1 table: the 3rd D-PRICE wave in the window is
-    the trigger to consider `transport: brokerage` per P2 ROADMAP.
+    the trigger to consider the `transport: brokerage` tier.
     """
     if sum(1 for n in price_pressure.values() if n >= 1) >= 3:
         print("")
         print(
             "WARNING: P2 trigger active: 3rd D-PRICE wave detected in window "
-            f"since {since} — consider transport: brokerage per ROADMAP.md"
+            f"since {since} — consider the brokerage tier in domains/web-scraping.md"
         )
         return True
     return False
@@ -598,7 +598,7 @@ def main(argv: list[str] | None = None) -> int:
         print("as a tool, not as somebody's research history. Point it at your own store:")
         print("    Initialize a versioned PRIVATE companion using CONFIG.md, then")
         print("    select it with MARKET_INTEL_CONFIG.")
-        print("The shape is in skills/market-intel/metrics/live-runs.jsonl.example.")
+        print("The shape is in skills/market-intel/reference/live-runs.jsonl.example.")
         print("\nStep -1 skipped: no feedback ledger is initialized.")
         return 0
 

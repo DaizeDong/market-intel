@@ -271,7 +271,7 @@ nominate sources flagged `dead` for the C4 deletion process. Publish only reusab
 findings in `reference/tools/*.md`; research history stays private.
 
 The canonical outcome vocabulary is defined in [live-run-schema.json](reference/live-run-schema.json).
-The [generated synthetic ledger](metrics/live-runs.jsonl.example) covers every supported outcome.
+The [generated synthetic ledger](reference/live-runs.jsonl.example) covers every supported outcome.
 Do not hand-write real-run records into public examples.
 
 ## Progressive loading rules
