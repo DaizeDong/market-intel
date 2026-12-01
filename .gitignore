@@ -14,12 +14,11 @@ desktop.ini
 .env.*
 tmp/
 scratch/
-.refresh-tmp/
 .claude/
 .sie/
 PROGRESS.md
 
-# Caches with TTL — not worth git history (scripts fork audit 2026-06-17)
+# Caches with TTL
 metrics/gh-api-cache.json
 metrics/l0-cache.json
 
@@ -47,17 +46,12 @@ claude.json
 !*.key.template
 !*.pem.template
 
-# --- Data boundary (Skill Repo Spec v1 s9) ---
-# metrics/ mixes TOOL and DATA, so the boundary is per-FILE, declared in .dataclass.json -- not
-# per-directory. history.jsonl / sweep-*.json / doc-drift-cache.json are TOOL: they describe the
-# SKILL (coverage counts, source-catalog diffs, a README hash) and stay public. live-runs.jsonl is
-# DATA: it records what happened during REAL research runs, which means it records what the
-# operator was researching. It lives in the private companion's data/, resolved by fleet_guards.runtime.companion_resolver.
+# --- Data boundary (.dataclass.json) ---
+# Real-run ledgers live only in the PRIVATE companion's data/.
 metrics/live-runs.jsonl
 metrics/live-runs.*.jsonl
 skills/market-intel/metrics/live-runs.jsonl
 skills/market-intel/metrics/live-runs.*.jsonl
-!skills/market-intel/metrics/live-runs.jsonl.example
 # Per-machine lanes (<ledger>.d/<CLAUDE_MACHINE_ID>.jsonl) live in the companion too.
 metrics/live-runs.jsonl.d/
 skills/market-intel/metrics/live-runs.jsonl.d/
