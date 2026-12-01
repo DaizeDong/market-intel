@@ -186,32 +186,6 @@
       }
     },
     {
-      "artifact_id": "operational-node",
-      "path_pattern": "scripts/*.cjs",
-      "purpose": "Browser storage bridge and its tests",
-      "schema": "CommonJS source; companion runbooks",
-      "producer": "Companion maintainer",
-      "consumer_or_final_deliverable": "Current browser storage adapter",
-      "rebuild_or_restore": "Restore from private Git",
-      "retention_rule": {
-        "class": "core",
-        "rule": "Keep the current bridge and its tests while browser reads use it."
-      }
-    },
-    {
-      "artifact_id": "legacy-helpers",
-      "path_pattern": "scripts/legacy/**",
-      "purpose": "Superseded helper implementations",
-      "schema": "Historical source files",
-      "producer": "Earlier maintenance",
-      "consumer_or_final_deliverable": "No current runtime consumer",
-      "rebuild_or_restore": "Use integrated current helpers",
-      "retention_rule": {
-        "class": "retired",
-        "rule": "Remove after confirming no current entrypoint imports them and recording any still-needed fix."
-      }
-    },
-    {
       "artifact_id": "python-cache",
       "path_pattern": "scripts/__pycache__/**",
       "purpose": "Interpreter cache",
@@ -251,19 +225,6 @@
       }
     },
     {
-      "artifact_id": "archived-runbooks",
-      "path_pattern": "runbooks/archive/**",
-      "purpose": "Superseded operational descriptions",
-      "schema": "Historical Markdown",
-      "producer": "Earlier maintenance",
-      "consumer_or_final_deliverable": "No current runtime requirement",
-      "rebuild_or_restore": "Use current runbooks",
-      "retention_rule": {
-        "class": "retired",
-        "rule": "Remove after extracting instructions still needed by active recovery paths."
-      }
-    },
-    {
       "artifact_id": "live-ledger",
       "path_pattern": "data/metrics/live-runs.jsonl.d/*.jsonl",
       "purpose": "Source observations and corrections",
@@ -274,19 +235,6 @@
       "retention_rule": {
         "class": "core",
         "rule": "Keep observations needed by active feedback and unresolved corrections. Exact duplicate legacy copies may be removed after a lossless locked merge."
-      }
-    },
-    {
-      "artifact_id": "legacy-ledgers",
-      "path_pattern": "data/metrics/live-runs.legacy*.jsonl",
-      "purpose": "Superseded ledger copies",
-      "schema": "Legacy live-run JSONL",
-      "producer": "Earlier migration",
-      "consumer_or_final_deliverable": "Current ledger supersedes these copies",
-      "rebuild_or_restore": "Use the verified consolidated live ledger",
-      "retention_rule": {
-        "class": "retired",
-        "rule": "Remove only after every distinct record exists in the current ledger."
       }
     },
     {
@@ -485,32 +433,6 @@
       }
     },
     {
-      "artifact_id": "retired-source-residue",
-      "path_pattern": "data/retired-source-residue/**",
-      "purpose": "Temporary private holding of obsolete files removed from the public source worktree",
-      "schema": "Original file bytes; hashes and move receipt in data/maintenance/storage-convergence.json",
-      "producer": "Explicit source data-boundary repair",
-      "consumer_or_final_deliverable": "No current runtime consumer; pending physical retirement",
-      "rebuild_or_restore": "Not required by current operation; original hashes remain in the convergence receipt",
-      "retention_rule": {
-        "class": "retired",
-        "rule": "This holding path repairs the public data boundary only. Remove after the reviewed retirement operation can execute; placement in private Git does not make these files core data."
-      }
-    },
-    {
-      "artifact_id": "legacy-empty-worktree-directory",
-      "path_pattern": ".claude/worktrees/**",
-      "purpose": "Unused checkout directory left by earlier maintenance",
-      "schema": "Filesystem directory",
-      "producer": "Earlier local maintenance",
-      "consumer_or_final_deliverable": "No current consumer",
-      "rebuild_or_restore": "Not needed by current operation",
-      "retention_rule": {
-        "class": "retired",
-        "rule": "Remove after confirming the directory is empty and no live worktree uses it."
-      }
-    },
-    {
       "artifact_id": "refresh-worktrees",
       "path_pattern": "data/refresh-worktrees/**",
       "purpose": "Temporary refresh checkouts",
@@ -644,6 +566,19 @@
       "retention_rule": {
         "class": "core",
         "rule": "Keep the selected active session and any recovery copy still required after rotation. Retire superseded credentials only after replacement and recovery verification."
+      }
+    },
+    {
+      "artifact_id": "config-bridge-audit",
+      "path_pattern": "metrics/config-bridge.audit.jsonl",
+      "purpose": "Append-only audit of config-bridge runs: one JSONL line per registry slug action and its result",
+      "schema": "JSONL lines {slug, action, result, detail} written by audit() in scripts/config-bridge.py",
+      "producer": "scripts/config-bridge.py (companion helper; no-op in dry-run)",
+      "consumer_or_final_deliverable": "Operator review of which sweep ADDs were applied to the companion configuration",
+      "rebuild_or_restore": "Not rebuildable; restore from this companion's history",
+      "retention_rule": {
+        "class": "core",
+        "rule": "Keep while config-bridge.py writes here; move together with the script if its METRICS_DIR changes."
       }
     }
   ]
