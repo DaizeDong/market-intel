@@ -572,7 +572,7 @@
       "artifact_id": "config-bridge-audit",
       "path_pattern": "metrics/config-bridge.audit.jsonl",
       "purpose": "Append-only audit of config-bridge runs: one JSONL line per registry slug action and its result",
-      "schema": "JSONL lines {slug, action, result, detail} written by audit() in scripts/config-bridge.py",
+      "schema": "JSONL lines {ts, slug, action, result, detail} written by audit() in scripts/config-bridge.py",
       "producer": "scripts/config-bridge.py (companion helper; no-op in dry-run)",
       "consumer_or_final_deliverable": "Operator review of which sweep ADDs were applied to the companion configuration",
       "rebuild_or_restore": "Not rebuildable; restore from this companion's history",
