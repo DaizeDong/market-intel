@@ -15,7 +15,7 @@ to everything*; the exact per-tool command + price lives one level down.
 | **L0 overview** (this file) | `reference/install-guide.md` | prerequisites, MCP transport types, the `add` mechanics, secret hygiene, Windows notes, how to verify |
 | **L1 per-domain** | `reference/pricing-install.md` (+ each `domains/<domain>.md` "Install guidance" line) | the exact install command + price for every source, grouped by domain |
 | **L2 per-tool** | `reference/tools/<slug>.md` → `## Install` | exact steps + auth + gotchas for one specific tool. Find the slug in `reference/tools/index.md` |
-| **L3a ops state, overview** | `reference/companion-config-repo.md` | the recommended pattern + tutorial for managing **your** install state in a per-user private companion repo separate from this public matrix |
+| **L3a ops state, overview** | `reference/companion-config-repo.md` | the recommended pattern for managing **your** install state in a per-user private companion repo separate from this public matrix |
 | **L3b ops state, formal spec** | `reference/companion-config-spec.md` (version 1) | machine-readable contract: discovery convention, `registry.json` schema, template formats, conformance checklist. What skills + tooling actually consume. |
 | **L3c ops state, GitHub hardening** | `reference/companion-config-hardening.md` | Policy-preserving review for a PRIVATE companion: visibility, existing security gates, scoped optional settings, access inventory and synthetic support exports. Review before adding runtime state or credentials. |
 

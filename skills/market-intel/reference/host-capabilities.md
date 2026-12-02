@@ -115,8 +115,8 @@ a nested repository is the worktree that owns its paths.
 
 These are path checks only: no Git or `gh` process runs and repository visibility
 is not checked at runtime. The commit and push hooks enforce that the
-companion stays PRIVATE. See the
-[companion guide](companion-config-repo.md#runtime-data)
+companion stays PRIVATE. See
+[DATA.md](../../../DATA.md#initialize)
 for initialization requirements.
 
 The destination is `inventory/availability-cache.json` below the resolved DATA

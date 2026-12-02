@@ -42,9 +42,8 @@ It triggers on phrases such as "market research", "competitor analysis", "X sent
 intel", "市场调研" or "竞品分析". Say "refresh the market-intel source matrix" to update the catalog.
 
 Configuration, credentials and real-run records live in a separate PRIVATE companion repository,
-selected by `MARKET_INTEL_CONFIG`; see the
-[companion guide](skills/market-intel/reference/companion-config-repo.md). Its layout is declared
-in [storage.contract.json](storage.contract.json). Without a companion, research still works with
+selected by `MARKET_INTEL_CONFIG`; setup is in [CONFIG.md](CONFIG.md) and the runtime data layout
+in [DATA.md](DATA.md). Without a companion, research still works with
 the tools the host exposes; writers fail instead of writing here.
 
 ## Limits
@@ -55,6 +54,13 @@ the tools the host exposes; writers fail instead of writing here.
   price on the official site before relying on it.
 - `skills/market-intel/scripts/verify_matrix.py` checks catalog structure and GitHub facts, not whether a source works
   for a given operation.
+
+## Documentation
+
+- [PHILOSOPHY.md](PHILOSOPHY.md)
+- [CONFIG.md](CONFIG.md)
+- [DATA.md](DATA.md)
+- [ROADMAP.md](ROADMAP.md)
 
 ## Acknowledgements and Citation
 

@@ -1,3 +1,3 @@
 # Core catalog, discovery and validation dependencies.
-# Model drafting uses the operator's optional llmcall installation (skills/market-intel/reference/companion-config-repo.md#model-adapter).
+# Model drafting uses the operator's optional llmcall installation (CONFIG.md#model-adapter).
 requests

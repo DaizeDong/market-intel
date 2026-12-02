@@ -533,8 +533,8 @@ Tooling (apply.py, verify.sh, capture-key) is RECOMMENDED but not part of confor
 
 ## 10. Companion to this spec, see also
 
-- [`companion-config-repo.md`](companion-config-repo.md), overview + tutorial (the
-  rationale, the recommended bootstrap flow, the file-format examples).
+- [`companion-config-repo.md`](companion-config-repo.md), overview (selection, evidence,
+  credential policy, recovery); the bootstrap steps are in the repository root's `CONFIG.md`.
 - [`companion-config-hardening.md`](companion-config-hardening.md), GitHub-side hardening
   runbook (visibility, Features lockdown, Actions disable, GitHub Apps audit, Copilot
   training opt-out, periodic re-audit). Run this BEFORE the first push.

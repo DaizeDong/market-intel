@@ -5,6 +5,7 @@
   "rationale": "The skill consumes selected private configuration and needs domain-specific readiness validation.",
   "documentation": [
     "README.md",
+    "CONFIG.md",
     "skills/market-intel/reference/companion-config-repo.md",
     "skills/market-intel/reference/companion-config-spec.md"
   ],
