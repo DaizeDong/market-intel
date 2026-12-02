@@ -1,7 +1,7 @@
 # Apify, mechanical install / auth / usage
 
 > **auto.md**, mechanical, refreshable. Pair file to [`apify.md`](apify.md) (judgment).
-> Per `companion-config-spec.md §11`, this file holds the parts that upstream MCP-
+> Per `companion-config-spec.md` section 7, this file holds the parts that upstream MCP-
 > registry metadata can eventually supply automatically (install command, env vars,
 > token endpoints, basic usage shape). When the official registry exposes these,
 > `auto.md` becomes generated; `core.md` remains hand-authored matrix value.

@@ -481,12 +481,12 @@ mechanical sequence. Skip any step and the matrix drifts:
    Catalog Rule 4 and retain a row marked `⚠ Avoid (dead, D-xxx)`.
 2. **Update `sources-index.md`**, only if a domain's top pick changed. Most sweeps don't touch this.
 3. **Update `tools/<slug>.md`** for every add, replacement, rename or tombstone. Keep retired
-   cards with their death banner. Per-tool naming rule: `companion-config-spec.md §3.1`.
+   cards with their death banner. Per-tool naming rule: `companion-config-spec.md` section 6.
 4. **Update `tools/index.md` and `tools/registry.json` together**, including canonical source
    and operation metadata. Retain marked index rows and registry records for tombstoned tools.
 5. **Run `python skills/market-intel/scripts/verify_matrix.py`**, including REGISTRY / TOOLS consistency. Any BLOCK
    must be resolved before continuing.
-6. **Resolve the optional companion** using `companion-config-spec.md` §1. Report an explicitly selected invalid path. If a companion
+6. **Resolve the optional companion** using the discovery order in CONFIG.md (`config_cli.py where` prints the result). Report an explicitly selected invalid path. If a companion
    exists, run `python "<resolved-companion>/scripts/sync-check.py"` and address its reported
    buckets; missing checker or failed execution is an unresolved sync gap, never a clean check.
 7. **Commit with the refresh trailers** (Catalog Rules), then **release**: the catalog is shipped

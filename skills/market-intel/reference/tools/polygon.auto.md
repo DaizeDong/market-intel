@@ -1,7 +1,7 @@
 # Polygon (Massive), mechanical install / auth / usage / pricing snapshot
 
 > **auto.md**, mechanical, refreshable. Pair file to [`polygon.md`](polygon.md) (judgment).
-> Per `companion-config-spec.md §11`, this file holds the parts that upstream MCP-
+> Per `companion-config-spec.md` section 7, this file holds the parts that upstream MCP-
 > registry metadata can eventually supply automatically. When the official registry
 > exposes these for Polygon's MCP, this file becomes generated; `polygon.md` remains
 > hand-authored matrix value.

@@ -17,25 +17,16 @@ def resolver():
     return companion_resolver(source_root=ROOT)
 
 
-def _directory(value, label):
-    if not value or not str(value).strip():
-        raise ValueError(label + " is empty")
-    path = Path(value).expanduser().resolve()
-    if not path.is_dir():
-        raise ValueError(label + " is not an existing config directory")
-    resolver().assert_outside_own_repo(path, SKILL)
-    return path
-
-
 def companion_root(override=None):
-    """An explicit CLI path, else the shared resolver's companion root (or None)."""
-    if override is not None:
-        return _directory(override, "explicit companion")
-    root = resolver().resolve_companion_root(SKILL)
-    return None if root is None else Path(root).resolve()
+    """The configuration root: an explicit path, else the shared resolver's order (or None).
+
+    The order is --config-dir, MARKET_INTEL_CONFIG, MARKET_INTEL_DATA_DIR when it ends in data,
+    then the proven sibling market-intel-config (CONFIG.md)."""
+    found = resolver().resolve_config_root(SKILL, explicit=override)
+    return None if found is None else Path(found[0]).resolve()
 
 
 def data_directory():
-    """Real-run output lives at <companion>/data."""
-    root = companion_root()
-    return None if root is None else root / "data"
+    """Real-run output lives at <companion>/data, the companion found by the DATA resolver."""
+    root = resolver().resolve_companion_root(SKILL)
+    return None if root is None else Path(root).resolve() / "data"

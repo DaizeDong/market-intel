@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:skill-config:market-intel",
+  "title": "Market-Intel Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry"],
+  "properties": {
+    "registry": {"$ref": "#/$defs/registry"}
+  },
+  "x-config": {
+    "schema_version": 1,
+    "skill": "market-intel",
+    "discovery": {"env": "MARKET_INTEL_CONFIG", "sibling": "market-intel-config"},
+    "documents": {"registry": {"artifact": "config-registry"}},
+    "env": {
+      "MARKET_INTEL_HOST": {"type": "string", "description": "Host whose current-session evidence applies, codex or claude; host_capabilities.py refuses readiness without it."},
+      "MARKET_INTEL_SESSION_ID": {"type": "string", "description": "Identifier of the active host session; capability evidence must name the same session."},
+      "MARKET_INTEL_CAPABILITIES": {"type": "string", "description": "Path to the current-session capability evidence file (schema v1, see reference/host-capabilities.md); unset means every operation reports setup."},
+      "MARKET_INTEL_C7_REVIEW": {"type": "string", "description": "Path to an operator review that human_review.py and verify_matrix.py match against exact public source content."},
+      "CLAUDE_MACHINE_ID": {"type": "string", "description": "This machine's ledger lane name; incident_helper.py refuses to write a live-run row without it."},
+      "CLAUDE_MACHINE_ROLE": {"type": "string", "description": "primary or secondary; read with CLAUDE_MACHINE_ID to name the ledger lane."}
+    },
+    "checks": ["skills/market-intel/scripts/registry_checks.py:unique_slugs"],
+    "commands": {"cli": "skills/market-intel/scripts/config_cli.py"}
+  },
+  "$defs": {
+    "registry": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The sources this companion has set up, one entry per source.",
+      "properties": {
+        "tools": {
+          "type": "array", "default": [], "x-scope": "shared",
+          "items": {"$ref": "#/$defs/tool"},
+          "examples": [[{"slug": "example-source", "installed": true, "matrix_slug": "example-source-mcp",
+                         "domain": "finance-markets", "tier": "freemium", "transport": "http",
+                         "mcp_server_name": "example", "expires": "never", "notes": "Free 100 requests a day; REST only."}]],
+          "description": "Configured sources. Empty is valid; verify_config.py reports NOT READY until one entry is installed.",
+          "x-doc": "console.py --refresh copies each entry into the inventory snapshot, keyed by matrix_slug and by slug, so the four-state table can tell an installed source from a catalog-only one. Observations about a source (health, dated capability checks, repair notes) are DATA in data/registry-observations.json, never here."
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "installed"],
+      "description": "One configured source.",
+      "properties": {
+        "slug": {
+          "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "x-scope": "shared",
+          "examples": ["example-source"],
+          "description": "Kebab-case identifier, unique in the list; names tools/<slug>/ and secrets/<slug>.env in the companion."
+        },
+        "installed": {
+          "type": "boolean", "x-scope": "per-machine", "examples": [true],
+          "description": "True while this source is set up for use; verify_config.py requires its templates only when true."
+        },
+        "matrix_slug": {
+          "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "default": null, "x-scope": "shared",
+          "examples": ["example-source-mcp"],
+          "description": "The catalog card reference/tools/<matrix_slug>.md this entry maps to; null means the source has no catalog card yet."
+        },
+        "matrix_origin": {
+          "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "default": null, "x-scope": "shared",
+          "examples": ["shopping-aggregator"],
+          "description": "The skill whose catalog holds matrix_slug when it is not market-intel; null means market-intel."
+        },
+        "domain": {
+          "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "default": null, "x-scope": "shared",
+          "examples": ["finance-markets"],
+          "description": "Routing hint naming the data domain the source serves; null means unclassified."
+        },
+        "tier": {
+          "type": ["string", "null"], "minLength": 1, "default": null, "x-scope": "shared",
+          "examples": ["freemium"],
+          "description": "Short pricing summary such as free, freemium or paid; null means not recorded."
+        },
+        "transport": {
+          "type": ["string", "null"], "enum": ["stdio", "http", "sse", "rest", "python-lib", "cli", "brokerage", null],
+          "default": null, "x-scope": "shared", "examples": ["http"],
+          "description": "How the source is reached; null means not recorded.",
+          "x-doc": "stdio, http and sse are MCP servers rendered from tools/<slug>/claude.json.template. rest is a credential used directly over HTTP, python-lib an installed Python library, cli a command-line client and brokerage a pay-per-query wrapper; these use an empty mcpServers template (reference/companion-config-spec.md section 2)."
+        },
+        "transports": {
+          "type": "array", "default": [], "uniqueItems": true, "x-scope": "shared",
+          "items": {"type": "string", "enum": ["stdio", "http", "sse", "rest", "python-lib", "cli", "brokerage"]},
+          "description": "Further transports the same entry also offers, beyond transport."
+        },
+        "mcp_server_name": {
+          "type": ["string", "null"], "minLength": 1, "default": null, "x-scope": "shared",
+          "examples": ["example"],
+          "description": "Exact mcpServers key of the live MCP for this entry; companion sync and check import match on it. Null for non-MCP transports."
+        },
+        "read_route": {
+          "type": "object", "x-optional": true, "additionalProperties": false,
+          "required": ["kind", "command", "args", "cwd", "runbook"],
+          "description": "A direct read command used instead of an MCP; off while absent.",
+          "properties": {
+            "kind": {"type": "string", "enum": ["direct_cli"], "x-scope": "shared",
+                     "description": "The route kind; direct_cli runs a command in the companion."},
+            "command": {"type": "string", "minLength": 1, "x-scope": "per-machine", "examples": ["python"],
+                        "description": "The program to run."},
+            "args": {"type": "array", "items": {"type": "string"}, "x-scope": "shared",
+                     "examples": [["scripts/example_read.py", "--query", "<QUERY>"]],
+                     "description": "Arguments, relative to cwd."},
+            "cwd": {"type": "string", "minLength": 1, "x-scope": "shared", "examples": ["example-companion"],
+                    "description": "Working directory, named relative to the companion."},
+            "runbook": {"type": "string", "minLength": 1, "x-scope": "shared", "examples": ["runbooks/example.md#read"],
+                        "description": "The companion runbook section that explains the route and its limits."}
+          }
+        },
+        "ban_risk": {
+          "type": ["string", "null"], "enum": ["low", "medium", "high", null], "default": null, "x-scope": "shared",
+          "examples": ["low"],
+          "description": "Likelihood of an IP or account ban when this source is used against its target; null means not assessed."
+        },
+        "model_tier": {
+          "type": ["string", "null"], "enum": ["local-ok", "frontier-required", null], "default": null, "x-scope": "shared",
+          "examples": ["local-ok"],
+          "description": "The model class sufficient to operate the source well; null means not assessed."
+        },
+        "deprecation_code": {
+          "type": ["string", "null"], "enum": ["D-404", "D-PRICE", "D-STALE", "D-TOS", "D-SUPERSEDED", null], "default": null,
+          "x-scope": "shared", "examples": ["D-SUPERSEDED"],
+          "description": "Why the owner stopped relying on this source; null means it is not deprecated. Companion sync prints the matching action."
+        },
+        "replacement_for": {
+          "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "default": null, "x-scope": "shared",
+          "examples": ["example-successor"],
+          "description": "With deprecation_code D-SUPERSEDED, the slug that replaces this source; null otherwise."
+        },
+        "expires": {
+          "type": ["string", "null"], "minLength": 1, "default": null, "x-scope": "per-user",
+          "examples": ["never", "2031-01-02 (free tier hard cap)"],
+          "description": "When the provider expires the credential: never, or a date with its reason; null means not recorded."
+        },
+        "rotate_after": {
+          "type": ["string", "null"], "minLength": 1, "default": null, "x-scope": "per-user",
+          "examples": ["annual (hygiene rotation)"],
+          "description": "The owner's own rotation deadline, distinct from expires; null means not recorded."
+        },
+        "credential_ref": {
+          "type": ["string", "null"], "minLength": 1, "default": null, "x-scope": "per-machine", "x-path": "home",
+          "examples": ["~/.config/example/credentials.json"],
+          "description": "Where the source's own client keeps a credential file outside secrets/; market-intel never opens it. Null means the credential, if any, is secrets/<slug>.env."
+        },
+        "evidence_url": {
+          "type": ["string", "null"], "pattern": "^https?://", "default": null, "x-scope": "shared",
+          "examples": ["https://example.com/pricing"],
+          "description": "Public page backing the claims in notes, re-read by catalog sweeps; null means notes are unbacked."
+        },
+        "notes": {
+          "type": ["string", "null"], "minLength": 1, "default": null, "x-scope": "shared",
+          "examples": ["Free 100 requests a day; REST only."],
+          "description": "Owner's note on plan limits and route choice for this source; never account details. Null means no note."
+        }
+      }
+    }
+  }
+}

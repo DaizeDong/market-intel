@@ -1,0 +1,23 @@
+{
+  "transitions": [
+    {
+      "from": 0,
+      "to": 1,
+      "kind": "transform",
+      "module": "0001_from_legacy.py",
+      "summary": "Adopt config.schema.json: the root registry.json becomes config/registry.json holding configuration only; health, dated capability checks and repair observations move to data/registry-observations.json",
+      "legacy_markers": [
+        "registry.json"
+      ],
+      "sources": [
+        "registry.json",
+        "data/registry-observations.json"
+      ],
+      "retire": [
+        "/schema_version",
+        "/spec",
+        "/spec_url"
+      ]
+    }
+  ]
+}

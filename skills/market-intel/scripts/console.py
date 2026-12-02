@@ -19,10 +19,11 @@ import shutil
 import sys
 
 if __package__:
-    from . import host_capabilities, private_inventory
+    from . import host_capabilities, private_inventory, skill_config
 else:
     import host_capabilities
     import private_inventory
+    import skill_config
 
 # Force UTF-8 on stdout/stderr: the Windows console defaults to GBK on this machine and chokes on
 # the table glyphs (▸ ★ ✓ █). Python 3.7+ exposes .reconfigure; fall back silently if unavailable.
@@ -248,37 +249,48 @@ def probe_python_modules():
     return mods
 
 
-def find_companion_repo():
-    """Use the writer's selected, verified companion without a registry fallback."""
-    return str(private_inventory.resolve_destination().repository)
+def load_registry_config():
+    """(config, note): the loaded companion configuration, or None with the reason it is absent."""
+    try:
+        return skill_config.load_config(__file__), None
+    except skill_config.Uninitialized:
+        return None, None
+    except skill_config.ConfigProblem as exc:
+        return None, "configuration not loaded (%s); run verify_config.py" % type(exc).__name__
+
+
+def read_observations(root):
+    """Per-slug observations from the companion DATA file; absent or unreadable means none."""
+    data = read_json(os.path.join(str(root), "data", "registry-observations.json"), default={})
+    tools = data.get("tools") if isinstance(data, dict) else None
+    return tools if isinstance(tools, dict) else {}
 
 
 def probe_companion():
-    """Read the companion repo registry if present. Returns {"present":bool, "tools":{slug:entry}}.
+    """The companion registry, indexed by slug. Returns {"present":bool, "tools":{slug:entry}}.
 
-    Per companion-config-spec §3.1: tools[] entries carry slug/installed/tier/transport. We index
-    by slug (and matrix_slug) so the four-state model can answer 'did the user install this + is a
-    key present'. Absent companion → present:False, dimension simply skipped (not an error).
+    Entries come from config/registry.json through the config loader (config.schema.json), merged
+    with their observations from data/registry-observations.json. They are indexed by matrix_slug
+    and by slug so the four-state model can answer 'did the user install this + is a key present'.
+    No companion -> present:False and the dimension is skipped (not an error).
     """
-    path = find_companion_repo()
-    if not path:
-        return {"present": False, "path": None, "tools": {}}
-    registry_path = os.path.join(path, "registry.json")
-    if not os.path.isfile(registry_path):
-        return {"present": False, "path": path, "tools": {}, "note": "registry.json missing"}
-    reg = read_json(registry_path, default={})
-    if not isinstance(reg, dict):
-        return {"present": True, "path": path, "tools": {}, "note": "registry.json not an object"}
+    cfg, note = load_registry_config()
+    if cfg is None:
+        out = {"present": note is not None, "path": None, "tools": {}}
+        if note:
+            out["note"] = note
+        return out
+    path = str(cfg.root)
+    tools = skill_config.thaw(cfg.get("registry", "/tools"))
+    observed = read_observations(path)
     by_slug = {}
-    for t in reg.get("tools", []) or []:
-        if not isinstance(t, dict):
-            continue
+    for t in tools:
+        t = dict(t, **observed.get(t["slug"], {}))
         key = t.get("matrix_slug") or t.get("slug")
         if key:
             by_slug[key] = t
         # also index by raw slug so either matches
-        if t.get("slug"):
-            by_slug.setdefault(t["slug"], t)
+        by_slug.setdefault(t["slug"], t)
     # does a secret file exist for this slug? (presence only, never read contents)
     # Secrets are named by the CONFIG slug; the matrix carries a different (often -mcp-suffixed)
     # slug. Map config slug -> matrix_slug so a key credits the matrix-side tool too, otherwise
@@ -286,8 +298,7 @@ def probe_companion():
     # account/credential files (not per-tool secrets).
     secrets_dir = os.path.join(path, "secrets")
     have_secret = set()
-    slug_to_matrix = {t["slug"]: t.get("matrix_slug") for t in reg.get("tools", []) or []
-                      if isinstance(t, dict) and t.get("slug")}
+    slug_to_matrix = {t["slug"]: t.get("matrix_slug") for t in tools}
     if os.path.isdir(secrets_dir):
         for fn in os.listdir(secrets_dir):
             if fn.endswith(".env") and not fn.startswith("_"):
@@ -297,7 +308,7 @@ def probe_companion():
                 if ms:
                     have_secret.add(ms)
     return {"present": True, "path": path, "tools": by_slug, "have_secret": sorted(have_secret),
-            "schema_version": reg.get("schema_version")}
+            "schema_version": cfg.skill.version}
 
 
 def build_snapshot():
@@ -636,7 +647,7 @@ def cmd_connect(args, snap, source):
     print(f"  Exact endpoint/cost/auth for this tool: "
           f"{os.path.relpath(doc, ROOT) if doc else 'reference/pricing-install.md'}")
     print("  Where install-state + keys are tracked durably: the companion config repo")
-    print("  (reference/companion-config-spec.md). Only explicit --refresh writes private inventory.")
+    print("  (CONFIG.md). Only explicit --refresh writes private inventory.")
     return 0
 
 

@@ -1,0 +1,15 @@
+{
+  "tools": [
+    {
+      "domain": "finance-markets",
+      "expires": "never",
+      "installed": true,
+      "matrix_slug": "example-source-mcp",
+      "mcp_server_name": "example",
+      "notes": "Free 100 requests a day; REST only.",
+      "slug": "example-source",
+      "tier": "freemium",
+      "transport": "http"
+    }
+  ]
+}

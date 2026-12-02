@@ -55,7 +55,8 @@
     "skills/market-intel/reference/remaining-tools.md.example",
     "inventory/availability-cache.json.example",
     "inventory/host-capabilities.json.example",
-    "skills/market-intel/reference/live-runs.jsonl.example"
+    "skills/market-intel/reference/live-runs.jsonl.example",
+    "registry.json.example"
   ],
   "_data_home": "PRIVATE versioned companion. Writers resolve the containing Git worktree and refuse destinations outside it or inside this source tree; they check no visibility at runtime (commit-time hooks enforce PRIVATE publication). Incident rows go to one lane per machine, metrics/live-runs.jsonl.d/<CLAUDE_MACHINE_ID>.jsonl, and readers merge every lane. No public fallback."
 }

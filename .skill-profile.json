@@ -1,11 +1,6 @@
 {
+  "schema_version": 1,
   "selected": {
-    "CONFIG.md": {
-      "why": "companion setup, switching and the model adapter need steps",
-      "watch": [
-        "skills/market-intel/scripts/model_adapter.py"
-      ]
-    },
     "DATA.md": {
       "why": "users initialize the companion data directory and retention matters",
       "watch": [

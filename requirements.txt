@@ -1,3 +1,5 @@
 # Core catalog, discovery and validation dependencies.
 # Model drafting uses the operator's optional llmcall installation (CONFIG.md#model-adapter).
+# Companion discovery also needs the fleet_guards package (CONFIG.md#first-setup).
 requests
+jsonschema>=4.17

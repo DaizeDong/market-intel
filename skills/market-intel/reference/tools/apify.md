@@ -6,8 +6,8 @@
 
 > **core.md**, judgment + 踩坑 + failure signals. The mechanical install/auth/usage facts
 > live in [`apify.auto.md`](apify.auto.md), where they can be regenerated from upstream
-> metadata when `registry.modelcontextprotocol.io` matures. See `companion-config-spec.md
-> §11` for the core/auto split convention.
+> metadata when `registry.modelcontextprotocol.io` matures. See `companion-config-spec.md`
+> section 7 for the core/auto split convention.
 
 ## What it does / when to pick it
 A marketplace of 3,000+ prebuilt "actors" (hosted scrapers) for social, e-commerce, maps, and more, plus an MCP that can discover and run them. **Decision rule:** pick Apify when a *maintained prebuilt actor* already exists for your exact target (e.g. a specific Instagram/TikTok/Maps/Amazon scraper) and you'd rather rent it than build a route-④ scraper. For generic JS scraping use **Firecrawl**; for hard anti-bot use **Bright Data**; for search use **Tavily/Exa**. Apify wins on *coverage of niche platforms* with a ready actor. Cross-serves x-twitter (tweet actors ~$0.1 to 0.25/1k), reddit-community, and e-commerce.

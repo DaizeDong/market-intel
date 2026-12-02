@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the console's reproducible synthetic evidence; never inspect a host."""
+"""Generate the console's reproducible synthetic evidence and the config example; never inspect a host."""
 from __future__ import annotations
 
 import argparse
@@ -69,12 +69,20 @@ def fixture():
     }
 
 
+def config_example():
+    """The registry document example, from the synthetic `examples` in config.schema.json."""
+    schema = json.loads((ROOT / "config.schema.json").read_text(encoding="utf-8"))
+    tools = schema["$defs"]["registry"]["properties"]["tools"]["examples"][0]
+    return {"tools": tools}
+
+
 def generate(out=None, *, check=False):
     sample = fixture()
     objects = {
         "inventory/availability-cache.json.example": sample["inventory"],
         "inventory/host-capabilities.json.example": sample["evidence"],
         "skills/market-intel/reference/live-run-schema.json": schema(),
+        "registry.json.example": config_example(),
     }
     payloads = {name: (json.dumps(value, indent=2, sort_keys=True) + "\n").encode("utf-8")
                 for name, value in objects.items()}

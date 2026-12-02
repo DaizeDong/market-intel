@@ -23,12 +23,14 @@ not because the runtime proves it.
 | `console.py --refresh`, the explicit inventory snapshot | `inventory/availability-cache.json` |
 | `verify_matrix.py` and `l0_verify.py` during a refresh | `cache/gh-api-cache.json`, `cache/l0-cache.json` |
 | `feedback-bump.py --out`, the ledger summary a refresh reads | `reports/feedback.json` |
+| The companion's own check import and registration helpers, never the skill | `registry-observations.json`, per-source health and dated capability checks |
 
 Each machine appends only its own ledger lane, named by `CLAUDE_MACHINE_ID`; an unset id fails the
 write, and readers merge every lane. Inventory is replaced atomically through the declared
 `.staging/` paths, so a failed write keeps the previous snapshot and returns nonzero. Nothing here
 commits automatically; commit through the companion's own workflow. Catalog browsing reads no DATA
-and collects no inventory.
+and collects no inventory; `console.py --refresh` reads `registry-observations.json` and merges it
+into the snapshot's companion block.
 
 ## Retention
 

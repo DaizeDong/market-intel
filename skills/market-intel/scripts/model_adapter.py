@@ -14,7 +14,7 @@ class ModelUnavailable(RuntimeError):
         super().__init__(
             "UNINITIALIZED: the optional llmcall interface is unavailable. "
             "Install the operator's configured llmcall package into this Python "
-            "environment; see reference/companion-config-repo.md#model-adapter. "
+            "environment; see CONFIG.md#model-adapter. "
             "Then run: python skills/market-intel/scripts/model_adapter.py --check"
         )
 

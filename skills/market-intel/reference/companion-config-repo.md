@@ -5,8 +5,9 @@ options. A separate PRIVATE companion repository stores the operator's configura
 installed-tool inventory, account details and real runtime DATA. Keeping these separate
 allows the public tool to remain uninitialized and reproducible.
 
-The [formal configuration contract](companion-config-spec.md) defines registry and
-template formats. The [current-session evidence contract](host-capabilities.md) defines
+[CONFIG.md](../../../CONFIG.md), generated from config.schema.json, defines the registry;
+[companion-config-spec.md](companion-config-spec.md) defines per-source template and
+credential formats. The [current-session evidence contract](host-capabilities.md) defines
 when a selected operation is available. Configuration conformance and historical
 inventory do not establish current execution, authorization or useful response content.
 
@@ -16,12 +17,14 @@ runtime DATA layout, retention and recovery.
 
 ## Locate and Validate the Companion
 
-The installed `fleet_guards` resolver selects the companion in this order: an explicit CLI path,
-`MARKET_INTEL_DATA_DIR`, `MARKET_INTEL_CONFIG`, then a proven sibling checkout named
+The installed `fleet_guards` resolver selects the configuration root in this order:
+`--config-dir`, `MARKET_INTEL_CONFIG`, `MARKET_INTEL_DATA_DIR` when it ends in `data` (its
+parent must prove itself as the companion), then a proven sibling checkout named
 `market-intel-config`. There is no home-directory location and no separate XDG search.
-`MARKET_INTEL_DATA_DIR`, when set, must select the same companion's existing `data/`
-child. Explicit invalid or conflicting selectors fail without choosing another root.
-A resolved path does not by itself prove configuration readiness or PRIVATE storage.
+Explicit invalid selectors fail without choosing another root. `python
+skills/market-intel/scripts/config_cli.py where` prints the chosen root, its source and the
+data directory; `verify_config.py` then checks readiness. A resolved path does not by itself
+prove configuration readiness or PRIVATE storage.
 
 Before storing real configuration or DATA, confirm once during setup that the
 repository is PRIVATE (see the hardening runbook). The runtime only checks that the
@@ -37,8 +40,9 @@ the PRIVATE destination.
 
 ## Configuration Records and Evidence
 
-The registry records what was configured, installed or observed at a particular time.
-`health_last` and `health_checked` are historical inventory fields. An import proves
+`config/registry.json` records what was configured or installed; what was observed about each
+source at a particular time is DATA in `data/registry-observations.json`. `health_last` and
+`health_checked` there are historical inventory fields. An import proves
 library availability; a transport handshake proves transport behavior. Neither proves
 the required source operation worked or returned valid content.
 

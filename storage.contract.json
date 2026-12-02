@@ -7,7 +7,7 @@
       "artifact_id": "gitignore",
       "path_pattern": ".gitignore",
       "purpose": "Repository operation and current setup documentation",
-      "schema": "Git metadata or Markdown; reference/companion-config-repo.md governs configuration",
+      "schema": "Git metadata or Markdown; CONFIG.md governs configuration",
       "producer": "Repository maintainer",
       "consumer_or_final_deliverable": "Companion setup, versioning and recovery",
       "rebuild_or_restore": "Restore from the companion Git history",
@@ -20,7 +20,7 @@
       "artifact_id": "gitattributes",
       "path_pattern": ".gitattributes",
       "purpose": "Repository operation and current setup documentation",
-      "schema": "Git metadata or Markdown; reference/companion-config-repo.md governs configuration",
+      "schema": "Git metadata or Markdown; CONFIG.md governs configuration",
       "producer": "Repository maintainer",
       "consumer_or_final_deliverable": "Companion setup, versioning and recovery",
       "rebuild_or_restore": "Restore from the companion Git history",
@@ -33,7 +33,7 @@
       "artifact_id": "license",
       "path_pattern": "LICENSE",
       "purpose": "Repository operation and current setup documentation",
-      "schema": "Git metadata or Markdown; reference/companion-config-repo.md governs configuration",
+      "schema": "Git metadata or Markdown; CONFIG.md governs configuration",
       "producer": "Repository maintainer",
       "consumer_or_final_deliverable": "Companion setup, versioning and recovery",
       "rebuild_or_restore": "Restore from the companion Git history",
@@ -46,7 +46,7 @@
       "artifact_id": "root-documents",
       "path_pattern": "*.md",
       "purpose": "Repository operation and current setup documentation",
-      "schema": "Git metadata or Markdown; reference/companion-config-repo.md governs configuration",
+      "schema": "Git metadata or Markdown; CONFIG.md governs configuration",
       "producer": "Repository maintainer",
       "consumer_or_final_deliverable": "Companion setup, versioning and recovery",
       "rebuild_or_restore": "Restore from the companion Git history",
@@ -56,23 +56,75 @@
       }
     },
     {
-      "artifact_id": "registry",
-      "path_pattern": "registry.json",
-      "purpose": "Installed source configuration and scoped checks",
-      "schema": "skills/market-intel/reference/companion-config-spec.md section 3",
-      "producer": "Configuration and check import tools",
-      "consumer_or_final_deliverable": "Source selection and current operational checks",
-      "rebuild_or_restore": "Restore the private registry; new probes do not recreate past observations",
+      "artifact_id": "companion-marker",
+      "path_pattern": ".companion",
+      "purpose": "Resolver identity of the companion",
+      "schema": "One line: the skill name",
+      "producer": "skills/market-intel/scripts/config_cli.py init",
+      "consumer_or_final_deliverable": "fleet_guards.runtime.companion_resolver",
+      "rebuild_or_restore": "Regenerate with the skill name",
       "retention_rule": {
         "class": "core",
-        "rule": "Keep active configuration and the latest relevant source checks. Retire superseded check detail only after preserving its current conclusion and necessary evidence."
+        "rule": "Keep while the skill reads it."
+      }
+    },
+    {
+      "artifact_id": "config-stamp",
+      "path_pattern": ".skill-config.json",
+      "purpose": "The skill, schema version and release the configuration follows",
+      "schema": "JSON object: skill, integer schema_version, release",
+      "producer": "skills/market-intel/scripts/config_cli.py init and migrate --apply",
+      "consumer_or_final_deliverable": "skills/market-intel/scripts/skill_config.py",
+      "rebuild_or_restore": "Restore from the PRIVATE companion history",
+      "retention_rule": {
+        "class": "core",
+        "rule": "Keep while the skill reads it."
+      }
+    },
+    {
+      "artifact_id": "config-registry",
+      "path_pattern": "config/registry.json",
+      "purpose": "The sources this companion has set up: owner-written configuration only",
+      "schema": "config.schema.json#/$defs/registry",
+      "producer": "The owner through skills/market-intel/scripts/config_cli.py set, unset and migrate, and the companion's owner-run config-bridge.py",
+      "consumer_or_final_deliverable": "skills/market-intel/scripts/skill_config.py, read by console.py --refresh and verify_config.py",
+      "rebuild_or_restore": "Restore from the PRIVATE companion history; absent, the registry is empty",
+      "retention_rule": {
+        "class": "core",
+        "rule": "Keep while the skill reads it; entries for retired sources stay until the owner removes them."
+      }
+    },
+    {
+      "artifact_id": "legacy-registry",
+      "path_pattern": "registry.json",
+      "purpose": "Schema 0 registry mixing configuration and observations",
+      "schema": "Legacy JSON; skills/market-intel/config/migrations/0001_from_legacy.py maps every key",
+      "producer": "Earlier releases",
+      "consumer_or_final_deliverable": "skills/market-intel/scripts/config_cli.py migrate, which consumes it",
+      "rebuild_or_restore": "Restore from the PRIVATE companion history and rerun migrate",
+      "retention_rule": {
+        "class": "retired",
+        "rule": "Removed by migrate --apply; never written again."
+      }
+    },
+    {
+      "artifact_id": "registry-observations",
+      "path_pattern": "data/registry-observations.json",
+      "purpose": "Per-source health, dated capability checks and repair observations, keyed by slug",
+      "schema": "JSON object: schema_version 1, optional registry summary fields, and tools {slug: {health_last, health_checked, health_last_is_legacy, checks[], repair_observation, repair_observation_history[], browser_repair_observation}}",
+      "producer": "skills/market-intel/scripts/config_cli.py migrate (once) and the companion's record_checks.py and config-bridge.py",
+      "consumer_or_final_deliverable": "console.py --refresh (merged into the inventory snapshot) and the companion's account_inventory.py",
+      "rebuild_or_restore": "Restore from the PRIVATE companion history; a new probe does not reproduce an earlier observation",
+      "retention_rule": {
+        "class": "core",
+        "rule": "Keep the latest observation per source and client capability; superseded checks are replaced in place by newer receipts."
       }
     },
     {
       "artifact_id": "credentials",
       "path_pattern": "secrets/**",
       "purpose": "Credentials for enabled sources",
-      "schema": "reference/companion-config-spec.md storage modes and per-tool env.template",
+      "schema": "KEY=VALUE .env files named secrets/<slug>.env, one per configured slug; reference/companion-config-spec.md section 3",
       "producer": "Credential setup and rotation",
       "consumer_or_final_deliverable": "Enabled source authentication",
       "rebuild_or_restore": "Restore through the private companion and its recovery procedure",
@@ -85,7 +137,7 @@
       "artifact_id": "tool-templates",
       "path_pattern": "tools/*/*.template",
       "purpose": "Per-source connection templates",
-      "schema": "skills/market-intel/reference/companion-config-spec.md sections 2 and 6",
+      "schema": "claude.json.template and env.template per configured slug; reference/companion-config-spec.md section 2",
       "producer": "Configuration maintainer",
       "consumer_or_final_deliverable": "Template rendering and client setup",
       "rebuild_or_restore": "Restore from private Git",
@@ -98,7 +150,7 @@
       "artifact_id": "tool-notes",
       "path_pattern": "tools/*/*.md",
       "purpose": "Current per-source setup and limitations",
-      "schema": "Markdown; companion-config-spec.md",
+      "schema": "Markdown; reference/companion-config-spec.md section 2.3",
       "producer": "Source setup maintainer",
       "consumer_or_final_deliverable": "Operational recovery and scoped evidence interpretation",
       "rebuild_or_restore": "Restore from private Git",
@@ -280,7 +332,7 @@
       "artifact_id": "inventory",
       "path_pattern": "data/inventory/**",
       "purpose": "Latest machine and session evidence",
-      "schema": "reference/companion-config-repo.md and reference/host-capabilities.md",
+      "schema": "reference/host-capabilities.md; the snapshot's companion block copies config/registry.json entries merged with data/registry-observations.json",
       "producer": "skills/market-intel/scripts/console.py and the current-session adapter",
       "consumer_or_final_deliverable": "Selected-operation readiness",
       "rebuild_or_restore": "Recollect scoped inventory and current-session observations",

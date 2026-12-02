@@ -16,7 +16,7 @@ to everything*; the exact per-tool command + price lives one level down.
 | **L1 per-domain** | `reference/pricing-install.md` (+ each `domains/<domain>.md` "Install guidance" line) | the exact install command + price for every source, grouped by domain |
 | **L2 per-tool** | `reference/tools/<slug>.md` → `## Install` | exact steps + auth + gotchas for one specific tool. Find the slug in `reference/tools/index.md` |
 | **L3a ops state, overview** | `reference/companion-config-repo.md` | the recommended pattern for managing **your** install state in a per-user private companion repo separate from this public matrix |
-| **L3b ops state, formal spec** | `reference/companion-config-spec.md` (version 1) | machine-readable contract: discovery convention, `registry.json` schema, template formats, conformance checklist. What skills + tooling actually consume. |
+| **L3b ops state, formal spec** | `config.schema.json` and `CONFIG.md` at the root; `reference/companion-config-spec.md` | the registry schema, discovery and versions (generated CONFIG.md), plus per-source template and credential formats. What skills + tooling actually consume. |
 | **L3c ops state, GitHub hardening** | `reference/companion-config-hardening.md` | Policy-preserving review for a PRIVATE companion: visibility, existing security gates, scoped optional settings, access inventory and synthetic support exports. Review before adding runtime state or credentials. |
 
 Flow: triage the domain → open its shard → for the picked tool, read `tools/<slug>.md` `## Install`
@@ -78,8 +78,8 @@ must never be returned in tool output.
 
 ## MCP transport types, which to prefer
 
-> Canonical enum lives in `companion-config-spec.md §3.1` (`transport` field). Five values:
-> `stdio` · `http` · `sse` · `rest` · `python-lib`. Below is the operational guidance.
+> Canonical enum lives in `config.schema.json` (`registry /tools/*/transport`, listed in CONFIG.md):
+> `stdio` · `http` · `sse` · `rest` · `python-lib` · `cli` · `brokerage`. Below is the operational guidance.
 
 - **HTTP (hosted/remote)**, `claude mcp add --transport http <name> <url>`. **Prefer this on Windows**:
   no local Node/uv process, far fewer flakes. Many providers now ship a hosted MCP URL.

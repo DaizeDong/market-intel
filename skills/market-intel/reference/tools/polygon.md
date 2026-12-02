@@ -6,7 +6,7 @@
 
 > **core.md**, judgment + 踩坑 + failure signals. Mechanical install / auth / usage /
 > volatile pricing lives in [`polygon.auto.md`](polygon.auto.md). See
-> `companion-config-spec.md §11` for the core/auto split convention.
+> `companion-config-spec.md` section 7 for the core/auto split convention.
 
 ## What it does / when to pick it
 Full market-data API: realtime + ~20 years of history across stocks/options/indices/forex/crypto/futures, via REST, WebSocket streaming, and flat files. **Decision rule:** pick Polygon when the free trio (SEC EDGAR + FRED + Finnhub) can't deliver, specifically when you need *deep tick/aggregate history*, *WebSocket realtime*, or *reliable high-volume pulls*. It's the shard's designated **Pro** step-up. For a few quotes a day, Finnhub (60/min) or Twelve Data (800/day) free tiers are cheaper; pay for Polygon when scale, history depth, or true realtime is the requirement.
