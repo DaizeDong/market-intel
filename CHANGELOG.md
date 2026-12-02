@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0] - 2026-12-02
+
+### Changed
+
+- PHILOSOPHY.md is back, rewritten for the current skill: what it optimizes for, what it will not trade away, its boundaries and six principles, each with its reason and the alternative it rejects. SKILL.md's invariants link to it.
+- First-time setup, configuration switching and the model adapter are in CONFIG.md; the runtime DATA layout, retention and recovery are in DATA.md. The companion guide keeps companion selection, evidence, external-tool storage, the credential policy and verification, and links to both.
+- ROADMAP.md lists the committed public work: catalog age in reports, and three items that wait on outside events (agent-native browser cost, compliance fields, local-model routing).
+
 ## [1.0.0] - 2026-12-01
 
 Changes since `d052d17`; earlier history is in git.
