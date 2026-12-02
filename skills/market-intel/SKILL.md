@@ -11,6 +11,9 @@ the research to evidence rules. Retrieval, fan-out, verification and synthesis a
 
 ## Invariants
 
+The reasons behind these rules, and the alternatives they reject, are in `PHILOSOPHY.md` at the
+repository root.
+
 1. **Own the seam, delegate the depth.** This skill triages sources and sets evidence rules. The
    heavy work goes to `deep-research`, `research-lit` or subagents; never re-implement those engines.
    It is one-shot: recurring watch belongs in a user-owned `/schedule` or `/loop` that calls it.
@@ -82,8 +85,8 @@ throwaway accounts. Prefer HTTP-transport MCPs on Windows.
 
 When a needed source is missing, say which source would deepen which part of the topic, its cost
 (`reference/pricing-install.md`) and its setup path, then continue on an evidenced fallback. Never
-block on install. Setup, companion selection and credential storage follow
-`reference/companion-config-repo.md`; read `reference/install-guide.md` before handling any key.
+block on install. First-time setup follows `CONFIG.md` at the repository root; companion selection
+and credential storage follow `reference/companion-config-repo.md`; read `reference/install-guide.md` before handling any key.
 Four rules hold even without it: never snapshot a page that shows a key, never `claude mcp add` a
 secret-bearing MCP, never print a key (length only), and never rotate a key for the user.
 
