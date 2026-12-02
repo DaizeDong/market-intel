@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.0] - 2026-12-02
+
+### Changed
+
+- Configuration is defined up front in `config.schema.json` (schema 1): one document, `config/registry.json`, with every `tools[]` field typed, defaulted and described, plus the runtime variables the skill reads. CONFIG.md is generated from it; the hand-written `config.contract.json` and the registry tables in `companion-config-spec.md` are gone.
+- The generated loader (`skill_config.py`) and owner CLI (`config_cli.py`: `where`, `init`, `set`, `unset`, `show`, `doctor`, `migrate`) replace `init_config.py`. `console.py --refresh` and `verify_config.py` read the registry through the loader; observations from `data/registry-observations.json` are merged into the inventory snapshot as before.
+- Health, dated capability checks and repair observations are DATA in `data/registry-observations.json`, not configuration.
+- `verify_config.py` drops the `Active storage mode` marker check and instead checks that `.gitignore` keeps `secrets/*.env` out of history.
+- `profile.json` is now `.skill-profile.json`; the README carries the generated badge row; `registry.json.example` is generated from the schema's synthetic examples.
+
+### Upgrade
+
+- Schema 1 (transform): the root `registry.json` becomes `config/registry.json` (configuration only) and `data/registry-observations.json` (observations). Run `python skills/market-intel/scripts/config_cli.py migrate`, then `--apply --previous-release v1.1.0`, and commit in the companion. A domain written as `name (remark)` keeps the name and moves the remark into `notes`; a per-entry `comment` joins `notes`. No default changed.
+
 ## [1.1.0] - 2026-12-02
 
 ### Changed
