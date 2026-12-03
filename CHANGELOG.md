@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.1] - 2026-12-02
+
+- README now has a Simplified Chinese copy (README_CN.md) with a language switcher at the top of both files; badges, install and docs blocks render in each language.
+
 ## [1.2.0] - 2026-12-02
 
 ### Changed
