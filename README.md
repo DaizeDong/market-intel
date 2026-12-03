@@ -1,5 +1,9 @@
 # market-intel
 
+<!-- generated:languages -->
+**English** | [简体中文](README_CN.md)
+<!-- /generated:languages -->
+
 Pick the right specialized source for a commercial research question, prove it works in this
 session, and hold the report to evidence rules.
 
@@ -32,9 +36,11 @@ price comparison to the sister skill
 
 ## Install
 
+<!-- generated:install -->
 ```text
 /plugin install github:DaizeDong/market-intel
 ```
+<!-- /generated:install -->
 
 For a source checkout:
 
@@ -62,10 +68,12 @@ the tools the host exposes; writers fail instead of writing here.
 
 ## Documentation
 
-- [PHILOSOPHY.md](PHILOSOPHY.md)
+<!-- generated:docs -->
 - [CONFIG.md](CONFIG.md)
 - [DATA.md](DATA.md)
+- [PHILOSOPHY.md](PHILOSOPHY.md)
 - [ROADMAP.md](ROADMAP.md)
+<!-- /generated:docs -->
 
 ## Acknowledgements and Citation
 

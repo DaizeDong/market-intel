@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "creator_language": "zh-CN",
   "selected": {
     "DATA.md": {
       "why": "users initialize the companion data directory and retention matters",
