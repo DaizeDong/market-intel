@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.0] - 2026-12-04
+
+### Changed
+
+- The companion follows one tree, `layout.json`, designed from what the skill does, with a description on every node: `config/` (the source registry, per-source setup in `config/sources/<slug>/` and the owner's helpers in `config/helpers/`), `secrets/` (credential projections in `secrets/sources/`, client sessions, session snapshots), `data/` (run observations, source checks, discovery, kept reports, research, evidence, probes and maintenance records) and a machine-local root for the inventory snapshot, verification caches, the feedback summary and writer locks. `storage.contract.json` is gone; DATA.md renders the tree.
+- Scripts reach companion files by address through `fleet_guards.runtime.layout` (`observations`, `source-checks`, `inventory`, `github-cache`, `link-cache`, `feedback`) instead of spelling paths. Atomic writes stage beside their destination and lock through a machine-local lock, so the companion has no `.staging/` folder.
+- `feedback-bump.py --out` with no path saves the report to the machine-local `feedback` node.
+- `MARKET_INTEL_DATA_DIR` is retired; set `MARKET_INTEL_CONFIG` to the companion root.
+
+### Upgrade
+
+- Schema 2 (transform): run `python skills/market-intel/scripts/config_cli.py migrate`, then `--apply`, regenerate the companion README with skill-smith's `companion_readme.py`, and commit in the companion. Tracked files move with `git mv`; `data/registry-observations.json` becomes `data/source-checks.json` with its evidence references rewritten; in `config/registry.json` only stored companion paths change (read route helpers `scripts/` to `config/helpers/`, runbooks to `notes/runbooks/`, a credential path in notes to `secrets/sources/`). No default changed.
+- Then, on every machine, run `python skills/market-intel/config/migrations/0002_local.py --apply` for the ignored files (credential projections, session snapshots, caches, helper logs), and point the credential store's projection targets and any client configuration that names a credential file at `secrets/sources/`.
+
 ## [1.2.1] - 2026-12-02
 
 - README now has a Simplified Chinese copy (README_CN.md) with a language switcher at the top of both files; badges, install and docs blocks render in each language.
