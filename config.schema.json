@@ -9,10 +9,10 @@
     "registry": {"$ref": "#/$defs/registry"}
   },
   "x-config": {
-    "schema_version": 1,
+    "schema_version": 2,
     "skill": "market-intel",
     "discovery": {"env": "MARKET_INTEL_CONFIG", "sibling": "market-intel-config"},
-    "documents": {"registry": {"artifact": "config-registry"}},
+    "documents": {"registry": {"node": "registry"}},
     "env": {
       "MARKET_INTEL_HOST": {"type": "string", "description": "Host whose current-session evidence applies, codex or claude; host_capabilities.py refuses readiness without it."},
       "MARKET_INTEL_SESSION_ID": {"type": "string", "description": "Identifier of the active host session; capability evidence must name the same session."},
@@ -37,7 +37,7 @@
                          "domain": "finance-markets", "tier": "freemium", "transport": "http",
                          "mcp_server_name": "example", "expires": "never", "notes": "Free 100 requests a day; REST only."}]],
           "description": "Configured sources. Empty is valid; verify_config.py reports NOT READY until one entry is installed.",
-          "x-doc": "console.py --refresh copies each entry into the inventory snapshot, keyed by matrix_slug and by slug, so the four-state table can tell an installed source from a catalog-only one. Observations about a source (health, dated capability checks, repair notes) are DATA in data/registry-observations.json, never here."
+          "x-doc": "console.py --refresh copies each entry into the inventory snapshot, keyed by matrix_slug and by slug, so the four-state table can tell an installed source from a catalog-only one. Observations about a source (health, dated capability checks, repair notes) are DATA in the source-checks node, never here."
         }
       }
     },
@@ -50,7 +50,7 @@
         "slug": {
           "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "x-scope": "shared",
           "examples": ["example-source"],
-          "description": "Kebab-case identifier, unique in the list; names tools/<slug>/ and secrets/<slug>.env in the companion."
+          "description": "Kebab-case identifier, unique in the list; names config/sources/<slug>/ and secrets/sources/<slug>.env in the companion."
         },
         "installed": {
           "type": "boolean", "x-scope": "per-machine", "examples": [true],
@@ -80,7 +80,7 @@
           "type": ["string", "null"], "enum": ["stdio", "http", "sse", "rest", "python-lib", "cli", "brokerage", null],
           "default": null, "x-scope": "shared", "examples": ["http"],
           "description": "How the source is reached; null means not recorded.",
-          "x-doc": "stdio, http and sse are MCP servers rendered from tools/<slug>/claude.json.template. rest is a credential used directly over HTTP, python-lib an installed Python library, cli a command-line client and brokerage a pay-per-query wrapper; these use an empty mcpServers template (reference/companion-config-spec.md section 2)."
+          "x-doc": "stdio, http and sse are MCP servers rendered from config/sources/<slug>/claude.json.template. rest is a credential used directly over HTTP, python-lib an installed Python library, cli a command-line client and brokerage a pay-per-query wrapper; these use an empty mcpServers template (reference/companion-config-spec.md section 2)."
         },
         "transports": {
           "type": "array", "default": [], "uniqueItems": true, "x-scope": "shared",
@@ -102,11 +102,11 @@
             "command": {"type": "string", "minLength": 1, "x-scope": "per-machine", "examples": ["python"],
                         "description": "The program to run."},
             "args": {"type": "array", "items": {"type": "string"}, "x-scope": "shared",
-                     "examples": [["scripts/example_read.py", "--query", "<QUERY>"]],
+                     "examples": [["config/helpers/example_read.py", "--query", "<QUERY>"]],
                      "description": "Arguments, relative to cwd."},
             "cwd": {"type": "string", "minLength": 1, "x-scope": "shared", "examples": ["example-companion"],
                     "description": "Working directory, named relative to the companion."},
-            "runbook": {"type": "string", "minLength": 1, "x-scope": "shared", "examples": ["runbooks/example.md#read"],
+            "runbook": {"type": "string", "minLength": 1, "x-scope": "shared", "examples": ["notes/runbooks/example.md#read"],
                         "description": "The companion runbook section that explains the route and its limits."}
           }
         },
@@ -143,7 +143,7 @@
         "credential_ref": {
           "type": ["string", "null"], "minLength": 1, "default": null, "x-scope": "per-machine", "x-path": "home",
           "examples": ["~/.config/example/credentials.json"],
-          "description": "Where the source's own client keeps a credential file outside secrets/; market-intel never opens it. Null means the credential, if any, is secrets/<slug>.env."
+          "description": "Where the source's own client keeps a credential file outside the companion secrets; market-intel never opens it. Null means the credential, if any, is secrets/sources/<slug>.env."
         },
         "evidence_url": {
           "type": ["string", "null"], "pattern": "^https?://", "default": null, "x-scope": "shared",

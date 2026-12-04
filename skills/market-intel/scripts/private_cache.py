@@ -1,11 +1,11 @@
-"""Optional observation caches; persisted entries require the PRIVATE companion."""
+"""Optional verification caches, kept in the machine-local layout nodes github-cache and link-cache."""
 import json
-from pathlib import Path
 
 import private_inventory as storage
 
-GH_CACHE_PATH = Path("cache/gh-api-cache.json")
-L0_CACHE_PATH = Path("cache/l0-cache.json")
+# layout.json addresses of the machine-local verification caches
+GH_CACHE_PATH = "github-cache"
+L0_CACHE_PATH = "link-cache"
 
 
 def _decode(payload):
@@ -18,11 +18,11 @@ def _decode(payload):
     return cache
 
 
-def load_cache(relative_path, *, enabled=True):
+def load_cache(address, *, enabled=True):
     """An explicit disabled cache neither reads nor resolves persistent storage."""
     if enabled is False:
         return None, {}
-    destination = storage.resolve_destination(relative_path)
+    destination = storage.resolve_destination(address)
     try:
         payload = destination.path.read_text(encoding="utf-8") if destination.path.exists() else ""
     except (OSError, UnicodeError) as exc:
@@ -30,17 +30,17 @@ def load_cache(relative_path, *, enabled=True):
     return destination, _decode(payload)
 
 
-def prepare_write(relative_path, destination, *, enabled=True):
+def prepare_write(address, destination, *, enabled=True):
     """Preflight enabled persistence before observations; disabled mode performs no I/O."""
     if enabled is False:
         return None
     def preserve(previous):
         _decode(previous)
         return previous or "{}\n"
-    return storage.update_text(preserve, relative_path, destination)
+    return storage.update_text(preserve, address, destination)
 
 
-def save_entries(relative_path, entries, destination, *, enabled=True):
+def save_entries(address, entries, destination, *, enabled=True):
     """Merge enabled persistence; only an explicit disabled policy skips the write."""
     if enabled is False:
         return None
@@ -48,4 +48,4 @@ def save_entries(relative_path, entries, destination, *, enabled=True):
         cache = _decode(previous)
         cache.update(entries)
         return json.dumps(cache, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
-    return storage.update_text(merge, relative_path, destination)
+    return storage.update_text(merge, address, destination)

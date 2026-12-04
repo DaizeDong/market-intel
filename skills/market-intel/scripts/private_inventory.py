@@ -1,15 +1,15 @@
-"""Resolve the companion destination before inventory or incident writes.
+"""Resolve companion destinations by layout address before inventory, cache or ledger writes.
 
-The checks are path-only and start no process: the destination must resolve outside
-this consumer source tree and Git metadata, inside an existing Git worktree (the
-PRIVATE companion). Repository visibility is not checked at runtime; commit-time
-hooks enforce PRIVATE publication. An unresolved companion is an error; there
-is no in-repo fallback.
+Every destination comes from layout.json through fleet_guards.runtime: a companion node, or a
+machine-local node under the local root. An explicit --out path must resolve outside this source
+tree and Git metadata. An unresolved companion is an error; there is no in-repo fallback.
+Repository visibility is not checked at runtime; commit-time hooks enforce PRIVATE publication.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
 from contextlib import contextmanager
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,7 +18,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
-RELATIVE_PATH = Path("inventory/availability-cache.json")
+INVENTORY = "inventory"
 
 
 class InventoryError(RuntimeError):
@@ -28,66 +28,43 @@ class InventoryError(RuntimeError):
 @dataclass(frozen=True)
 class Destination:
     path: Path
-    repository: Path
+    address: str
+    params: tuple = ()
     requested_path: Path | None = None
 
+    @property
+    def where(self):
+        """A short label for messages: the node address, never the private path."""
+        return self.address
 
-def _data_directory():
-    """Runtime producers use the declared data/ layout; absence is uninitialized."""
-    from config_paths import data_directory
+
+def _layout():
+    from config_paths import layout
     try:
-        directory = data_directory()
+        return layout()
     except (OSError, ValueError, RuntimeError) as exc:
         raise InventoryError(str(exc)) from exc
-    if directory is None or not directory.is_dir():
-        raise InventoryError("companion data/ is missing; initialize the PRIVATE runtime data directory")
-    return directory
 
 
-def _resolve_destination(relative_path, path, directory):
-    """Resolve symlinks and the nearest containing repository without creating paths."""
+def resolve_destination(address=INVENTORY, *, path=None, **params):
+    """The file an address names, its parent created; an explicit path overrides the node."""
     try:
-        relative_path = Path(relative_path)
-        if relative_path.is_absolute() or ".." in relative_path.parts:
-            raise InventoryError("DATA destination must be a relative companion path")
-        lexical = Path(path).expanduser().absolute() if path is not None else _data_directory().absolute() / relative_path
-        try:
+        if path is not None:
+            lexical = Path(path).expanduser().absolute()
             target = lexical.resolve()
-        except RuntimeError as exc:
-            raise InventoryError("inventory destination contains a filesystem link loop") from exc
-        if lexical.is_relative_to(ROOT) or target.is_relative_to(ROOT.resolve()):
-            raise InventoryError("inventory cannot be stored inside the consumer source tree")
-        if any(part.lower() == ".git" for part in target.parts):
-            raise InventoryError("inventory cannot be stored inside Git metadata")
-        if directory and not target.is_dir():
-            raise InventoryError("private runtime destination requires an existing directory")
-        ancestor = target if directory else target.parent
-        while not ancestor.exists():
-            ancestor = ancestor.parent
-        if not ancestor.is_dir() or (target.exists() and not (target.is_dir() if directory else target.is_file())):
-            raise InventoryError("inventory destination is not a file in a directory")
-        repository = next((candidate for candidate in (ancestor, *ancestor.parents)
-                           if os.path.lexists(candidate / ".git")), None)
-        if repository is None:
-            raise InventoryError(
-                "inventory destination is not inside a Git worktree; "
-                "use the versioned PRIVATE companion")
-        repository = repository.resolve()
-        if repository.is_relative_to(ROOT.resolve()) or ROOT.resolve().is_relative_to(repository):
-            raise InventoryError("inventory destination is not outside the consumer source tree")
-        return Destination(target, repository, lexical if path is not None else None)
-    except (OSError, ValueError) as exc:
-        raise InventoryError("inventory destination is inaccessible or invalid") from exc
-
-
-def resolve_destination(relative_path=RELATIVE_PATH, *, path=None):
-    """Verify a file destination; the file itself may not exist yet."""
-    return _resolve_destination(relative_path, path, False)
-
-
-def resolve_directory(relative_path=Path("runtime"), *, path=None):
-    """Verify an existing directory, including a repository rooted at that directory."""
-    return _resolve_destination(relative_path, path, True)
+            if lexical.is_relative_to(ROOT) or target.is_relative_to(ROOT.resolve()):
+                raise InventoryError("output cannot be stored inside the consumer source tree")
+            if any(part.lower() == ".git" for part in target.parts):
+                raise InventoryError("output cannot be stored inside Git metadata")
+            if target.exists() and not target.is_file():
+                raise InventoryError("output destination is not a file")
+            return Destination(target, address, tuple(sorted(params.items())), lexical)
+        target = _layout().write_path(address, **params)
+        return Destination(Path(target), address, tuple(sorted(params.items())))
+    except InventoryError:
+        raise
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise InventoryError("%s destination is inaccessible or invalid: %s" % (address, exc)) from exc
 
 
 def write_snapshot(snapshot, destination=None):
@@ -96,12 +73,12 @@ def write_snapshot(snapshot, destination=None):
         payload = json.dumps(snapshot, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     except (TypeError, ValueError, UnicodeError) as exc:
         raise InventoryError("inventory serialization failed; previous snapshot was preserved") from exc
-    return write_text(payload, RELATIVE_PATH, destination)
+    return write_text(payload, INVENTORY, destination)
 
 
-def write_text(payload, relative_path, destination=None):
+def write_text(payload, address, destination=None, **params):
     """Atomically publish UTF-8 text; retain unpublished temporaries after failure."""
-    return _publish(payload, _revalidate(relative_path, destination))
+    return _publish(payload, _revalidate(address, destination, params))
 
 
 def _publish(payload, current):
@@ -110,8 +87,8 @@ def _publish(payload, current):
     try:
         current.path.parent.mkdir(parents=True, exist_ok=True)
         import uuid
-        temporary = current.repository / ".staging" / ("inventory-" + uuid.uuid4().hex + ".tmp")
-        temporary.parent.mkdir(parents=True, exist_ok=True)
+        # The candidate sits beside its destination (same volume, *.tmp is never versioned).
+        temporary = current.path.with_name(current.path.name + "." + uuid.uuid4().hex + ".tmp")
         with temporary.open("x", encoding="utf-8", newline="\n") as stream:
             opened = os.fstat(stream.fileno())
             if not stat.S_ISREG(opened.st_mode) or opened.st_nlink != 1:
@@ -131,19 +108,22 @@ def _publish(payload, current):
     return current
 
 
-def _revalidate(relative_path, destination):
+def _revalidate(address, destination, params=None):
+    params = dict(params or {})
     kwargs = {"path": destination.requested_path} if destination is not None and destination.requested_path is not None else {}
-    current = resolve_destination(relative_path, **kwargs)
+    current = resolve_destination(address, **kwargs, **params)
     if destination is not None and current != destination:
         raise InventoryError("inventory destination changed during refresh; retry after checking the companion")
     return current
 
 
 def _update_lock_path(destination):
-    """Use one companion-local coordination path for each destination."""
-    import hashlib
-    relative = os.path.normcase(destination.path.relative_to(destination.repository).as_posix())
-    return destination.repository / ".staging" / ("lock-" + hashlib.sha256(relative.encode()).hexdigest() + ".lock")
+    """One machine-local lock (the layout's locks node) per destination file."""
+    key = hashlib.sha256(os.path.normcase(str(destination.path)).encode("utf-8")).hexdigest()
+    try:
+        return Path(_layout().write_path("locks", lock=key))
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise InventoryError("lock destination is inaccessible or invalid: %s" % exc) from exc
 
 
 @contextmanager
@@ -215,9 +195,9 @@ def _exclusive_update(destination, timeout=10):
                 raise InventoryError(message) from cleanup_error
 
 
-def update_text(transform, relative_path, destination=None):
+def update_text(transform, address, destination=None, **params):
     """Check once, then lock the read/transform/atomic-write transaction."""
-    current = _revalidate(relative_path, destination)
+    current = _revalidate(address, destination, params)
     with _exclusive_update(current):
         try:
             previous = current.path.read_text(encoding="utf-8-sig") if current.path.exists() else ""

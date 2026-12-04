@@ -1,6 +1,6 @@
 # Configuration
 
-Everything market-intel reads from its private companion. The schema is [config.schema.json](config.schema.json); the blocks below are generated from it, the storage contract and the migrations, and the prose around them covers workflows.
+Everything market-intel reads from its private companion. The schema is [config.schema.json](config.schema.json); the blocks below are generated from it, [layout.json](layout.json) and the migrations, and the prose around them covers workflows.
 
 Research works without a companion, using whatever tools the host exposes. The companion is needed to keep a registry of the sources you set up, hold their templates and credentials, keep an inventory and record real runs ([DATA.md](DATA.md)). Run the commands below from the root of a full checkout, after `python -m pip install -r requirements.txt`.
 
@@ -19,24 +19,27 @@ Optional groups:
 - `registry /tools/*/read_route` is off while absent; turn it on with `set registry /tools/*/read_route/kind <value>` and `set registry /tools/*/read_route/command <value>` and `set registry /tools/*/read_route/args <value>` and `set registry /tools/*/read_route/cwd <value>` and `set registry /tools/*/read_route/runbook <value>`.
 <!-- /generated:config-setup -->
 
-After `init`, add sources with `set registry /tools <json-array>` or by editing `config/registry.json`, give each installed source its `tools/<slug>/` templates, then run `python skills/market-intel/scripts/verify_config.py`. Before the first real run, create `data/` as [DATA.md](DATA.md) describes.
+After `init`, add sources with `set registry /tools <json-array>` or by editing `config/registry.json`, give each installed source its `config/sources/<slug>/` templates, then run `python skills/market-intel/scripts/verify_config.py`. Data folders are created on first write; [DATA.md](DATA.md) lists them.
 
 ## How the Companion Is Organized
 
-The schema owns one document, `config/registry.json`: the sources you set up, one `tools[]` entry each. Only you write it, with `config_cli.py set` or a text editor; the skill never writes configuration. What the skill and your helper scripts observe about a source (health, dated capability checks, repair notes) is DATA in `data/registry-observations.json`.
+The schema owns one document, `config/registry.json`: the sources you set up, one `tools[]` entry each. Only you write it, with `config_cli.py set` or a text editor; the skill never writes configuration. What your helper scripts observe about a source (health, dated capability checks, repair notes) is DATA in the `source-checks` node, `data/source-checks.json`.
 
-Beside the document, each source may have files the schema cannot describe one by one, so the storage contract declares them:
+Beside the document, [layout.json](layout.json) declares the files the schema cannot describe one by one:
 
-- `tools/<slug>/claude.json.template` and `tools/<slug>/env.template`: the MCP template and the names of the variables it needs. [companion-config-spec.md](skills/market-intel/reference/companion-config-spec.md) gives their format.
-- `secrets/<slug>.env`: the values, kept out of Git by the companion's `.gitignore`. Nothing in market-intel reads a value; the console only checks that the file exists.
+- `config/sources/<slug>/claude.json.template` and `config/sources/<slug>/env.template` (node `sources`): the MCP template and the names of the variables it needs, beside the source's setup notes and any local launcher. [companion-config-spec.md](skills/market-intel/reference/companion-config-spec.md) gives their format.
+- `config/helpers/` (node `helpers`): your own setup, registration and probe scripts; the skill never runs them on the research path.
+- `secrets/sources/<slug>.env` (node `source-credentials`): the values, a projection of your credential store kept out of Git by the generated `.gitignore`. Nothing in market-intel reads a value; the console only checks that the file exists.
 
-`verify_config.py` is the verify step. It loads the configuration through the generated loader, then checks that every installed source has its templates and that `secrets/*.env` is ignored. It never calls a provider: provider access is proven in the session that uses the source ([host-capabilities.md](skills/market-intel/reference/host-capabilities.md)).
+`verify_config.py` is the verify step. It loads the configuration through the generated loader, then checks that every installed source has its templates and that `secrets/sources/` is ignored. It never calls a provider: provider access is proven in the session that uses the source ([host-capabilities.md](skills/market-intel/reference/host-capabilities.md)).
 
 ## Upgrading a Companion
 
 To upgrade a companion after a release, run `python skills/market-intel/scripts/config_cli.py migrate`, read the plan, then rerun it with `--apply` and commit in the companion. The plan names every file it writes or removes and never prints a value. A companion from before schema 1 also needs `--previous-release` with the release that was installed before.
 
 Schema 1 replaces the root `registry.json`. Its configuration keys move to `config/registry.json` unchanged, except that a domain written as `name (remark)` keeps the name and moves the remark into `notes`, and a per-entry `comment` joins `notes`. Its observation keys move to `data/registry-observations.json` keyed by slug. The old envelope (`schema_version`, `spec`, `spec_url`) is retired; the companion's `.skill-config.json` stamp replaces it. Companion helper scripts that read the root `registry.json` must read these two files instead.
+
+Schema 2 adopts [layout.json](layout.json). Nothing in `config/registry.json` changes except stored companion paths: read route arguments under `scripts/` now name `config/helpers/`, runbooks under `runbooks/` name `notes/runbooks/`, and a credential path in `notes` names `secrets/sources/`. `data/registry-observations.json` becomes `data/source-checks.json` with its evidence references rewritten. After `migrate --apply`, run `python skills/market-intel/config/migrations/0002_local.py --apply` on every machine for the ignored files ([DATA.md](DATA.md)).
 
 ## Switching Companions
 
@@ -62,7 +65,7 @@ Each companion is self-contained, so switching is one variable. Point `MARKET_IN
 | Pointer | Type | Default | Scope | Override | Description |
 |---|---|---|---|---|---|
 | `/tools` | array of object | `[]` | shared |  | Configured sources. Empty is valid; verify_config.py reports NOT READY until one entry is installed. |
-| `/tools/*/slug` | string | required | shared |  | Kebab-case identifier, unique in the list; names tools/<slug>/ and secrets/<slug>.env in the companion. |
+| `/tools/*/slug` | string | required | shared |  | Kebab-case identifier, unique in the list; names config/sources/<slug>/ and secrets/sources/<slug>.env in the companion. |
 | `/tools/*/installed` | boolean | required | per-machine |  | True while this source is set up for use; verify_config.py requires its templates only when true. |
 | `/tools/*/matrix_slug` | string or null | `null` | shared |  | The catalog card reference/tools/<matrix_slug>.md this entry maps to; null means the source has no catalog card yet. |
 | `/tools/*/matrix_origin` | string or null | `null` | shared |  | The skill whose catalog holds matrix_slug when it is not market-intel; null means market-intel. |
@@ -83,23 +86,23 @@ Each companion is self-contained, so switching is one variable. Point `MARKET_IN
 | `/tools/*/replacement_for` | string or null | `null` | shared |  | With deprecation_code D-SUPERSEDED, the slug that replaces this source; null otherwise. |
 | `/tools/*/expires` | string or null | `null` | per-user |  | When the provider expires the credential: never, or a date with its reason; null means not recorded. |
 | `/tools/*/rotate_after` | string or null | `null` | per-user |  | The owner's own rotation deadline, distinct from expires; null means not recorded. |
-| `/tools/*/credential_ref` | string or null | `null` | per-machine |  | Where the source's own client keeps a credential file outside secrets/; market-intel never opens it. Null means the credential, if any, is secrets/<slug>.env. Path: home. |
+| `/tools/*/credential_ref` | string or null | `null` | per-machine |  | Where the source's own client keeps a credential file outside the companion secrets; market-intel never opens it. Null means the credential, if any, is secrets/sources/<slug>.env. Path: home. |
 | `/tools/*/evidence_url` | string or null | `null` | shared |  | Public page backing the claims in notes, re-read by catalog sweeps; null means notes are unbacked. |
 | `/tools/*/notes` | string or null | `null` | shared |  | Owner's note on plan limits and route choice for this source; never account details. Null means no note. |
 
-- `/tools`: console.py --refresh copies each entry into the inventory snapshot, keyed by matrix_slug and by slug, so the four-state table can tell an installed source from a catalog-only one. Observations about a source (health, dated capability checks, repair notes) are DATA in data/registry-observations.json, never here. Synthetic example: `[{"slug": "example-source", "installed": true, "matrix_slug": "example-source-mcp", "domain": "finance-markets", "tier": "freemium", "transport": "http", "mcp_server_name": "example", "expires": "never", "notes": "Free 100 requests a day; REST only."}]`.
+- `/tools`: console.py --refresh copies each entry into the inventory snapshot, keyed by matrix_slug and by slug, so the four-state table can tell an installed source from a catalog-only one. Observations about a source (health, dated capability checks, repair notes) are DATA in the source-checks node, never here. Synthetic example: `[{"slug": "example-source", "installed": true, "matrix_slug": "example-source-mcp", "domain": "finance-markets", "tier": "freemium", "transport": "http", "mcp_server_name": "example", "expires": "never", "notes": "Free 100 requests a day; REST only."}]`.
 - `/tools/*/slug`: Synthetic example: `"example-source"`.
 - `/tools/*/installed`: Synthetic example: `true`.
 - `/tools/*/matrix_slug`: Synthetic example: `"example-source-mcp"`.
 - `/tools/*/matrix_origin`: Synthetic example: `"shopping-aggregator"`.
 - `/tools/*/domain`: Synthetic example: `"finance-markets"`.
 - `/tools/*/tier`: Synthetic example: `"freemium"`.
-- `/tools/*/transport`: stdio, http and sse are MCP servers rendered from tools/<slug>/claude.json.template. rest is a credential used directly over HTTP, python-lib an installed Python library, cli a command-line client and brokerage a pay-per-query wrapper; these use an empty mcpServers template (reference/companion-config-spec.md section 2). Synthetic example: `"http"`.
+- `/tools/*/transport`: stdio, http and sse are MCP servers rendered from config/sources/<slug>/claude.json.template. rest is a credential used directly over HTTP, python-lib an installed Python library, cli a command-line client and brokerage a pay-per-query wrapper; these use an empty mcpServers template (reference/companion-config-spec.md section 2). Synthetic example: `"http"`.
 - `/tools/*/mcp_server_name`: Synthetic example: `"example"`.
 - `/tools/*/read_route/command`: Synthetic example: `"python"`.
-- `/tools/*/read_route/args`: Synthetic example: `["scripts/example_read.py", "--query", "<QUERY>"]`.
+- `/tools/*/read_route/args`: Synthetic example: `["config/helpers/example_read.py", "--query", "<QUERY>"]`.
 - `/tools/*/read_route/cwd`: Synthetic example: `"example-companion"`.
-- `/tools/*/read_route/runbook`: Synthetic example: `"runbooks/example.md#read"`.
+- `/tools/*/read_route/runbook`: Synthetic example: `"notes/runbooks/example.md#read"`.
 - `/tools/*/ban_risk`: Synthetic example: `"low"`.
 - `/tools/*/model_tier`: Synthetic example: `"local-ok"`.
 - `/tools/*/deprecation_code`: Synthetic example: `"D-SUPERSEDED"`.
@@ -140,4 +143,5 @@ No secrets are declared.
 
 <!-- generated:config-versions -->
 - Schema 1 (transform): Adopt config.schema.json: the root registry.json becomes config/registry.json holding configuration only; health, dated capability checks and repair observations move to data/registry-observations.json.
+- Schema 2 (transform): Adopt layout.json: the companion follows one tree with a description on every node. Source setup and the owner's helpers move under config/, credentials under secrets/sources/, run observations to data/observations/, source observations to data/source-checks.json with evidence references rewritten, kept reports to data/reports/, evidence to data/evidence/, probe captures to data/probes/ and owner notes to notes/; caches and the inventory snapshot become machine-local. Each machine then runs config/migrations/0002_local.py for its ignored files.
 <!-- /generated:config-versions -->

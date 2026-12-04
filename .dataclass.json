@@ -20,7 +20,9 @@
     "runtime/",
     "profiles/",
     "cache/",
-    ".staging/"
+    ".staging/",
+    "observations/",
+    "discovery/"
   ],
   "data_sealed": [
     "skills/market-intel/reference/discovery-state.md",
@@ -58,5 +60,5 @@
     "skills/market-intel/reference/live-runs.jsonl.example",
     "registry.json.example"
   ],
-  "_data_home": "PRIVATE versioned companion. Writers resolve the containing Git worktree and refuse destinations outside it or inside this source tree; they check no visibility at runtime (commit-time hooks enforce PRIVATE publication). Incident rows go to one lane per machine, metrics/live-runs.jsonl.d/<CLAUDE_MACHINE_ID>.jsonl, and readers merge every lane. No public fallback."
+  "_data_home": "PRIVATE versioned companion, laid out by layout.json and resolved by address through fleet_guards.runtime.layout; caches and the inventory snapshot live in the machine-local root. Writers refuse destinations outside the companion or the local root; they check no visibility at runtime (commit-time hooks enforce PRIVATE publication). Run observations go to one lane per machine, data/observations/<CLAUDE_MACHINE_ID>.jsonl, and readers merge every lane. No public fallback."
 }

@@ -37,7 +37,7 @@ Flow: triage the domain → open its shard → for the picked tool, read `tools/
 ## Python install target, ASK FIRST on the first `pip install`
 
 The skill's scraper libs (`ddgs`, `trendspy`, `yt-dlp`, `ccxt`, `praw`, `botasaurus`,
-`patchright`, etc., see `scripts/install-libs.sh`) are pure Python and go wherever
+`patchright`, etc., see `config/helpers/install-libs.sh`) are pure Python and go wherever
 `pip` is pointed. Where they land matters: drop them in the user's `base` / system
 Python and they pollute every other project; drop them in the wrong project venv and
 they vanish next session.
@@ -51,7 +51,7 @@ options to offer:
 2. **Dedicated env** (`conda create -n market-intel python=3.13` or
    `python -m venv ~/.venvs/market-intel`), clean isolation. Cost: subagents must
    prefix calls with `conda run -n market-intel python ...` or activate the venv first;
-   `scripts/install-libs.sh` must reflect that.
+   `config/helpers/install-libs.sh` must reflect that.
 3. **Existing project env**, only if the user already has one they want everything in.
 
 Whatever the user picks, **record it** in their companion-config repo (a one-liner in
@@ -87,8 +87,8 @@ must never be returned in tool output.
   (path/shell quirks). Use only when there is no HTTP option.
 - **sse**, uncommon; mostly older hosted MCPs. Treat like HTTP for hygiene purposes.
 - **rest**, *not* an MCP; the credential is exercised by your subagent code via `os.environ`
-  loading `secrets/<slug>.env`. No `claude mcp add` step.
-- **python-lib**, Python library installed by `scripts/install-libs.sh`. No MCP transport;
+  loading the companion's `secrets/sources/<slug>.env`. No `claude mcp add` step.
+- **python-lib**, Python library installed by `config/helpers/install-libs.sh`. No MCP transport;
   imported directly. Credential (if any) loaded the same way as `rest`.
 
 ## Adding an MCP, two ways (and when to use each)

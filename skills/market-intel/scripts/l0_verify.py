@@ -15,9 +15,9 @@ Verdict rules per type:
   npm          registry.npmjs.org/<pkg>: time.modified within 12mo, not deprecated
   pypi         pypi.org/pypi/<pkg>/json: has releases, latest release within 12mo
 
-Cache: github checks share the PRIVATE companion's cache/gh-api-cache.json (verify_matrix.py schema; L0
+Cache: github checks share the machine-local github-cache node (verify_matrix.py schema; L0
 re-verdicts on read because verify_matrix WARNs >12mo stale, L0 BLOCKs it).
-HTTP/npm/pypi use its cache/l0-cache.json (7-day TTL, keyed by URL/pkg).
+HTTP/npm/pypi use the link-cache node (7-day TTL, keyed by URL/pkg); layout.json places both.
 
 CLI: python skills/market-intel/scripts/l0_verify.py --url <url> [--type <type>]
      exit 0 if PASS, 1 if BLOCK, 2 if UNCERTAIN.

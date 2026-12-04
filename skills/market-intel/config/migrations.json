@@ -18,6 +18,43 @@
         "/spec",
         "/spec_url"
       ]
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "kind": "transform",
+      "module": "0002_layout.py",
+      "layout": "v2.json",
+      "summary": "Adopt layout.json: the companion follows one tree with a description on every node. Source setup and the owner's helpers move under config/, credentials under secrets/sources/, run observations to data/observations/, source observations to data/source-checks.json with evidence references rewritten, kept reports to data/reports/, evidence to data/evidence/, probe captures to data/probes/ and owner notes to notes/; caches and the inventory snapshot become machine-local. Each machine then runs config/migrations/0002_local.py for its ignored files.",
+      "sources": [
+        "data/registry-observations.json"
+      ],
+      "data_moves": [
+        {"from": "scripts", "to": "config/helpers"},
+        {"from": "tools", "to": "config/sources"},
+        {"from": "runbooks", "to": "notes/runbooks"},
+        {"from": "CHANGELOG.md", "to": "notes/CHANGELOG.md"},
+        {"from": "PHILOSOPHY.md", "to": "notes/PHILOSOPHY.md"},
+        {"from": "data/INFERENCE-MOVED.md", "to": "notes/inference-moved.md"},
+        {"from": "pending_registrations.md", "to": "data/pending-registrations.md"},
+        {"from": "data/metrics/live-runs.jsonl.d", "to": "data/observations"},
+        {"from": "data/surface-inbox.jsonl.d", "to": "data/discovery/inbox"},
+        {"from": "data/discovery-state.md", "to": "data/discovery/state.md"},
+        {"from": "data/accounts/inventory.json", "to": "data/account-inventory.json"},
+        {"from": "data/accounts", "to": "data/evidence"},
+        {"from": "data/deliverables/research", "to": "data/reports"},
+        {"from": "data/deliverables/maintenance/2026-09-23-pipeline-upgrade", "to": "data/reports/2026-09-23-pipeline-upgrade"},
+        {"from": "data/library-runs", "to": "data/probes/library-runs"},
+        {"from": "data/browser-runtime", "to": "data/probes/browser-runtime"},
+        {"from": "data/migrations/fleet-history-20261003", "to": "data/maintenance/fleet-history-20261003"},
+        {"from": "data/migrations/skill-fleet-resume-2235", "to": "data/maintenance/skill-fleet-resume-2235"}
+      ],
+      "data_deletes": [
+        "LICENSE",
+        "secrets/README.md",
+        "secrets/.gitkeep",
+        "data/inventory/availability-cache.json"
+      ]
     }
   ]
 }

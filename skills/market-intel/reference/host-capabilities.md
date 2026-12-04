@@ -119,23 +119,21 @@ companion stays PRIVATE. See
 [DATA.md](../../../DATA.md#initialize)
 for initialization requirements.
 
-The destination is `inventory/availability-cache.json` below the resolved DATA
-directory. Set `MARKET_INTEL_CONFIG` to the selected private companion. Its `data/` child
-must already exist; `MARKET_INTEL_DATA_DIR`, when set, must name that same child.
+The destination is the machine-local `inventory` node of [layout.json](../../../layout.json)
+(`inventory.json` under the local root of the selected companion). Set `MARKET_INTEL_CONFIG` to the
+selected private companion.
 Follow [the companion guide](companion-config-repo.md#locate-and-validate-the-companion) for selection and
 initialization. A failed explicit override never falls back.
 An atomic write preserves a previous snapshot if replacement fails; the CLI returns
-nonzero on a storage failure and names the companion on success. The
-console does not commit; include the snapshot in the companion's normal backup
-and versioning workflow. It never edits `.gitignore`.
+nonzero on a storage failure and names the node on success. The snapshot is
+rebuilt by the next refresh and is not versioned. The console never edits `.gitignore`.
 
 The console is maintenance code. The research workflow uses the host's tools and
 the evidence rules above without importing or invoking refresh scripts.
 
-The incident helper uses the same canonical destination checks for
-`metrics/live-runs.jsonl.d/<machine id>.jsonl` below DATA, before reading or replacing the ledger.
-Missing, unmanaged and consumer-tree destinations fail without directory
-creation. Successful writes name the companion;
+The incident helper resolves this machine's lane of the `observations` node
+(`data/observations/<machine id>.jsonl` in the companion) before reading or replacing the ledger.
+An unset machine id or a missing companion fails the write. Successful writes name the node;
 failed replacement preserves the previous ledger and returns a nonzero status.
 
 ## Catalog defaults and documentation aliases

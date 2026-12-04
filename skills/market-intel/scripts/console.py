@@ -19,8 +19,9 @@ import shutil
 import sys
 
 if __package__:
-    from . import host_capabilities, private_inventory, skill_config
+    from . import config_paths, host_capabilities, private_inventory, skill_config
 else:
+    import config_paths
     import host_capabilities
     import private_inventory
     import skill_config
@@ -261,7 +262,8 @@ def load_registry_config():
 
 def read_observations(root):
     """Per-slug observations from the companion DATA file; absent or unreadable means none."""
-    data = read_json(os.path.join(str(root), "data", "registry-observations.json"), default={})
+    path = config_paths.layout().read_path("source-checks")
+    data = read_json(str(path), default={}) if path is not None else {}
     tools = data.get("tools") if isinstance(data, dict) else None
     return tools if isinstance(tools, dict) else {}
 
@@ -270,8 +272,8 @@ def probe_companion():
     """The companion registry, indexed by slug. Returns {"present":bool, "tools":{slug:entry}}.
 
     Entries come from config/registry.json through the config loader (config.schema.json), merged
-    with their observations from data/registry-observations.json. They are indexed by matrix_slug
-    and by slug so the four-state model can answer 'did the user install this + is a key present'.
+    with their observations from the source-checks node. They are indexed by matrix_slug and by
+    slug so the four-state model can answer 'did the user install this + is a key present'.
     No companion -> present:False and the dimension is skipped (not an error).
     """
     cfg, note = load_registry_config()
@@ -294,25 +296,24 @@ def probe_companion():
     # does a secret file exist for this slug? (presence only, never read contents)
     # Secrets are named by the CONFIG slug; the matrix carries a different (often -mcp-suffixed)
     # slug. Map config slug -> matrix_slug so a key credits the matrix-side tool too, otherwise
-    # an already-keyed tool reads as needs-key purely from a suffix mismatch. Skip _-prefixed
-    # account/credential files (not per-tool secrets).
-    secrets_dir = os.path.join(path, "secrets")
+    # an already-keyed tool reads as needs-key purely from a suffix mismatch. Only dotenv key
+    # files in the source-credentials folder count; JSON key documents are not per-tool keys.
     have_secret = set()
     slug_to_matrix = {t["slug"]: t.get("matrix_slug") for t in tools}
-    if os.path.isdir(secrets_dir):
-        for fn in os.listdir(secrets_dir):
-            if fn.endswith(".env") and not fn.startswith("_"):
-                cfg_slug = fn[:-4]
-                have_secret.add(cfg_slug)
-                ms = slug_to_matrix.get(cfg_slug)
-                if ms:
-                    have_secret.add(ms)
+    folder = config_paths.layout().path("source-credentials")
+    for fn in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if fn.endswith(".env") and not fn.startswith("_"):
+            cfg_slug = fn[:-4]
+            have_secret.add(cfg_slug)
+            ms = slug_to_matrix.get(cfg_slug)
+            if ms:
+                have_secret.add(ms)
     return {"present": True, "path": path, "tools": by_slug, "have_secret": sorted(have_secret),
             "schema_version": cfg.skill.version}
 
 
 def build_snapshot():
-    """Run all live probes and assemble the snapshot dict written to availability-cache.json."""
+    """Run all live probes and assemble the snapshot dict written to the local inventory node."""
     snap = {
         "schema_version": 1,
         "generated": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
@@ -332,7 +333,7 @@ def load_snapshot(refresh: bool):
     destination = private_inventory.resolve_destination()
     snap = build_snapshot()
     saved = write_snapshot(snap, destination)
-    return snap, f"fresh inventory; PRIVATE companion {saved.repository.name}"
+    return snap, f"fresh inventory; local node {saved.where}"
 
 
 def write_snapshot(snap, destination=None):

@@ -2,9 +2,9 @@
 
 The configuration market-intel reads (the source registry, its discovery and its versions) is
 defined by [config.schema.json](../../../config.schema.json) and documented in the generated
-[CONFIG.md](../../../CONFIG.md); file paths and retention are in
-[storage.contract.json](../../../storage.contract.json). This file covers the per-source files a
-schema cannot describe one by one: the `tools/<slug>/` templates, the `secrets/` values, the
+[CONFIG.md](../../../CONFIG.md); every companion path is a node of
+[layout.json](../../../layout.json). This file covers the per-source files a
+schema cannot describe one by one: the `config/sources/<slug>/` templates, the `secrets/sources/` values, the
 companion's apply contract, inventory evidence and the catalog's per-tool naming. The
 GitHub-side lockdown (visibility, Actions, Apps, Copilot training opt-out) is in
 [companion-config-hardening.md](companion-config-hardening.md); run that checklist before
@@ -14,21 +14,23 @@ committing the first secret.
 
 ```
 <companion>/
-├── config/registry.json        # the schema document (CONFIG.md)
-├── tools/<slug>/               # per configured slug (§2)
-│   ├── claude.json.template
-│   ├── env.template
-│   └── README.md               # recommended
-├── secrets/<slug>.env          # values, ignored by Git (§3)
-└── data/                       # DATA (DATA.md), including registry-observations.json
+├── config/
+│   ├── registry.json           # the schema document (CONFIG.md)
+│   ├── sources/<slug>/         # per configured slug (§2)
+│   │   ├── claude.json.template
+│   │   ├── env.template
+│   │   └── README.md           # recommended
+│   └── helpers/                # the owner's setup and probe scripts (§4)
+├── secrets/sources/<slug>.env  # values, ignored by Git (§3)
+├── data/                       # DATA (DATA.md), including source-checks.json
+└── notes/                      # the owner's runbooks, never read by the skill
 ```
 
-Other paths (`scripts/`, `runbooks/`) are the owner's tooling and are declared in the storage
-contract.
+[layout.json](../../../layout.json) declares each of these as a node; DATA.md shows the full tree.
 
-## 2. Per-Tool Directory: `tools/<slug>/`
+## 2. Per-Tool Directory: `config/sources/<slug>/`
 
-When `tools/<slug>/` exists, it MUST contain at minimum:
+When `config/sources/<slug>/` exists, it MUST contain at minimum:
 
 | File | Status | Purpose |
 |---|---|---|
@@ -74,7 +76,7 @@ source has both templates and that `claude.json.template` holds an `mcpServers` 
 prove apply support.
 
 **Placeholder syntax**: a token of the form `<NAME>` where `NAME` matches `[A-Z][A-Z0-9_]*`
-(UPPER_SNAKE_CASE) is a placeholder for substitution from `secrets/<slug>.env`. A placeholder
+(UPPER_SNAKE_CASE) is a placeholder for substitution from `secrets/sources/<slug>.env`. A placeholder
 MUST resolve to a value at apply time; if any placeholder is missing its value, apply MUST
 fail loudly and refuse to write the resulting JSON.
 
@@ -90,7 +92,7 @@ fail loudly and refuse to write the resulting JSON.
 ### 2.2 `env.template` Format
 
 Plain `KEY=VALUE` lines, one per env var the tool needs. Values MUST be empty (the template
-documents the variable names; real values go in `secrets/<slug>.env`).
+documents the variable names; real values go in `secrets/sources/<slug>.env`).
 
 ```bash
 # <tool name> — register at <provider URL>
@@ -122,7 +124,7 @@ absence):
 - `## What it provides`, 2-5 bullets on capabilities.
 - `## Tier`, pricing tier + rate limits.
 - `## Register`, provider's signup URL.
-- `## Reinstall on a new machine`, typically just `python3 scripts/apply.py --tool <slug>`.
+- `## Reinstall on a new machine`, typically just `python3 config/helpers/apply.py --tool <slug>`.
 
 Per-account identifying info (email, username, phone, account IDs) MUST NOT appear in this
 README; that information belongs in the companion's private credential storage under
@@ -135,10 +137,8 @@ Mode B uses a vault projection (see §3.1 and §3.3).
 
 | File | Status | Purpose |
 |---|---|---|
-| `secrets/<slug>.env` | OPTIONAL per slug | Real env values for `tools/<slug>/`; versioned in Mode A, gitignored in Mode B. |
+| `secrets/sources/<slug>.env` | OPTIONAL per slug | Real env values for `config/sources/<slug>/`; versioned in Mode A, gitignored in Mode B. |
 | `secrets/_account-info.env` | OPTIONAL | Cross-service metadata (default email/username/auth-method preference, per-service registration log). Leading underscore = "not-a-tool". Under a vault projection this metadata stays in vault records and no `_`-prefixed file is projected. |
-| `secrets/README.md` | RECOMMENDED | Human-readable note explaining the directory. |
-| `secrets/.gitkeep` | RECOMMENDED | Ensures the dir exists after fresh clone. |
 
 ### 3.2 File Format
 
@@ -156,7 +156,7 @@ threat model.
 
 #### Mode A, Committed to the Private Repository
 
-- `secrets/*.env` is **committed** alongside templates.
+- `secrets/sources/*.env` is **committed** alongside templates.
 - **Pros**: single source of truth; `git clone` + `apply.py` is the full new-machine
   bootstrap; git history is the backup.
 - **Cons**: GitHub data-breach / OAuth-token compromise / accidental-public-flip / forking
@@ -170,12 +170,12 @@ threat model.
 
 #### Mode B, Ignored by Git with an Out-of-Band Backup
 
-- `secrets/*.env` is **gitignored**; real values backed up via cloud-storage sync, encrypted
+- `secrets/sources/*.env` is **gitignored**; real values backed up via cloud-storage sync, encrypted
   USB, or a dedicated secret-management tool.
 - **Pros**: keys never enter git; no GitHub exposure surface; safe to add collaborators.
 - **Cons**: bootstrap is two-step (`git clone` + restore).
 - **Vault projection (a Mode B variant)**: the values live in an encrypted credential
-  vault kept outside the companion, and each `secrets/<slug>.env` is a generated,
+  vault kept outside the companion, and each `secrets/sources/<slug>.env` is a generated,
   gitignored plaintext projection of one vault target (a `materialize` step per tool).
   The projection is disposable: regenerate it, never edit, commit or hand-copy it.
   Writers (the companion's key-capture script and `config-bridge.py --register`) store
@@ -183,17 +183,9 @@ threat model.
   key or its tool they fail and write nothing anywhere else. Readers that find a
   projection missing report the regeneration command and must not restore plaintext
   from Git history or another machine. The same Mode B ignore patterns apply.
-- **Required `.gitignore` patterns under Mode B**:
-  ```
-  secrets/*
-  !secrets/README.md
-  !secrets/.gitkeep
-  *.env
-  !*.env.template
-  !env.template
-  claude.json
-  .claude.json
-  ```
+- **Ignore rules under Mode B**: the companion `.gitignore` is generated from
+  [layout.json](../../../layout.json) (skill-smith `companion_readme.py`); it ignores
+  `secrets/sources/`, `secrets/sessions/` and `secrets/snapshots/`. Do not edit it by hand.
 
 #### Which Mode Applies
 
@@ -202,29 +194,29 @@ The reference companion deployment declares Mode B with a vault projection (sinc
 Mode A remains in that repository's history; switching modes does not remove it, so a
 key exposed there stays exposed until it is rotated at the provider.
 
-`config_cli.py init` writes a `.gitignore` that keeps `secrets/*` out of Git, and
-`verify_config.py` checks that `secrets/*.env` stays ignored. Neither proves PRIVATE
+The generated `.gitignore` keeps `secrets/sources/` out of Git, and
+`verify_config.py` checks that it stays ignored. Neither proves PRIVATE
 visibility, credential backup durability or host readiness; verify those separately before
 writing credentials or applying configuration.
 
 ### 3.4 Backup
 
 - **Mode A**: git is the backup (pushing to a private remote covers durability).
-- **Mode B**: backup mechanism is the user's choice. `scripts/backup-secrets.sh` +
-  `scripts/restore-from-onedrive.sh` are conventional helpers but not required.
+- **Mode B**: backup mechanism is the user's choice. `config/helpers/backup-secrets.sh` +
+  `config/helpers/restore-from-onedrive.sh` are conventional helpers but not required.
 - **Mode B with a vault projection**: the vault and its key are the backup; projections
   are regenerated after restore and are never backed up as plaintext. Recovery needs
   the companion, the vault and the vault key.
 
 ## 4. The Apply Contract
 
-A conforming companion repo SHOULD ship a script (canonically `scripts/apply.py`) that:
+A conforming companion repo SHOULD ship a script (canonically `config/helpers/apply.py`) that:
 
 | MUST | The script |
 |---|---|
 | **Idempotency** | be idempotent: re-runs produce the same `~/.claude.json` content. |
 | **No-echo** | NEVER print secret values to stdout/stderr. Log length-only summaries. |
-| **Fail-loud** | refuse to write when a `claude.json.template` placeholder has no matching `secrets/<slug>.env` value. |
+| **Fail-loud** | refuse to write when a `claude.json.template` placeholder has no matching `secrets/sources/<slug>.env` value. |
 | **Backup** | back up the existing `~/.claude.json` before writing. |
 | **Merge semantics** | merge each tool's rendered snippet into `~/.claude.json`'s `mcpServers` section without touching other top-level fields. |
 | **Atomic write** | write via a temp file + atomic rename. |

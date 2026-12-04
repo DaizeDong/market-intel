@@ -28,7 +28,7 @@ sweep is doubled regardless of cadence.
 > 「候选池（candidate pool）」，核实/差分阶段只处理通过准入门槛的候选 + 旧条目复检。
 
 -1. **Step -1, 消费 live-run 账本（必跑，v0.17.0 起）。** 账本在**私有 store**（`<伴生仓>/
-    data/metrics/live-runs.jsonl.d/` 下每台机器一条分道，由 `fleet_guards.runtime` 解析），**不在本仓**：它记录你真实在调研什么，是
+    data/observations/` 下每台机器一条分道，由 `fleet_guards.runtime` 解析），**不在本仓**：它记录你真实在调研什么，是
     data 而非工具知识。在 Horizon scan 之前,先读账本自上次 refresh 以来的所有条目（按 `ts` 过滤;首次跑取最近 90 天）,按
     `outcome` 分桶:
 
@@ -411,10 +411,10 @@ get buried.
    and delete the stub.
 2. **Stale storage-mode references**, runbooks must match the companion's declared
    mode (spec §5.3). Under Mode B with a vault projection, no runbook may tell operators
-   to edit, commit or restore `secrets/*.env`; they change the vault and regenerate the
-   projection. The OneDrive backup scripts in `scripts/legacy/` (v0.9.0 convention) apply
+   to edit, commit or restore `secrets/sources/*.env`; they change the vault and regenerate the
+   projection. The OneDrive backup scripts in `config/helpers/legacy/` (v0.9.0 convention) apply
    only to plain Mode B; if a runbook references them as live elsewhere, fix it.
-3. **PII drift in committed READMEs**, grep `tools/*/README.md` for email patterns,
+3. **PII drift in committed READMEs**, grep `config/sources/*/README.md` for email patterns,
    phone numbers, real usernames. Per spec §4.3 these belong in the companion's private
    credential storage (vault records under a vault projection, otherwise
    `secrets/_credentials.env` + `secrets/_account-info.env`), not in committed docs.
@@ -424,10 +424,10 @@ get buried.
    merge candidates.
 5. **Per-tool docs with `## Last verified` >9mo old**, covered by the STALE gate, but
    the cleanup pass should triage: re-verify, deprecate, or tombstone (`⚠ Avoid (dead)`).
-6. **The live-run ledger** (`<data>/metrics/live-runs.jsonl.d/`, one lane per machine, in the PRIVATE store, NOT this
+6. **The live-run ledger** (`data/observations/`, one lane per machine, in the PRIVATE store, NOT this
    repo), keep all entries in the active lanes; this is the feedback ledger and the refresh
    consumes it. Do not compress it or move older entries into annual files.
-   `feedback-bump.py` reads only the active lanes in `live-runs.jsonl.d/`, including when `--since`
+   `feedback-bump.py` reads only the active lanes of the `observations` node, including when `--since`
    selects an earlier date. Annual archives are not searched, so moving rows out would
    silently remove their failures and recheck signals from feedback. Retain the complete
    active ledger until archive-aware reading is implemented and verified.
@@ -446,11 +446,11 @@ installed + keyed tools), the matrix changes from the sweep need to be reconcile
 downstream, otherwise the config repo accumulates orphan secrets, dead MCP entries,
 and broken `installed:true` flags.
 
-After the sweep, run **`python scripts/sync-check.py`** in the config repo. It reports
+After the sweep, run **`python config/helpers/sync-check.py`** in the config repo. It reports
 six drift buckets (A: matrix has it / config doesn't · B: config points to a missing
 skill doc / renamed-or-deleted · C: config points to a tombstoned doc · D: orphan secret
 · E: orphan MCP · F: `installed:true` with no secret file). Per-bucket action is in the
-config repo's `runbooks/sync-with-skill.md`.
+config repo's `notes/runbooks/sync-with-skill.md`.
 
 Key invariant: the link between the two repos is the config registry's
 `matrix_slug` field == the skill's `tools/<slug>.md` filename. If you rename a tool in
@@ -487,7 +487,7 @@ mechanical sequence. Skip any step and the matrix drifts:
 5. **Run `python skills/market-intel/scripts/verify_matrix.py`**, including REGISTRY / TOOLS consistency. Any BLOCK
    must be resolved before continuing.
 6. **Resolve the optional companion** using the discovery order in CONFIG.md (`config_cli.py where` prints the result). Report an explicitly selected invalid path. If a companion
-   exists, run `python "<resolved-companion>/scripts/sync-check.py"` and address its reported
+   exists, run `python "<resolved-companion>/config/helpers/sync-check.py"` and address its reported
    buckets; missing checker or failed execution is an unresolved sync gap, never a clean check.
 7. **Commit with the refresh trailers** (Catalog Rules), then **release**: the catalog is shipped
    behavior, so cut a release with skill-smith's `bump_version.py <repo> minor --notes <file>`, notes

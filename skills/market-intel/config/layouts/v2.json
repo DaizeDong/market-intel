@@ -1,0 +1,180 @@
+{
+  "layout_version": 2,
+  "skill": "market-intel",
+  "companion": {
+    "config": {
+      "nodes": {
+        "registry": {
+          "path": "registry.json",
+          "format": "json",
+          "description": "Configured sources: one entry per source with its route, client and whether it is enabled."
+        },
+        "sources": {
+          "path": "sources",
+          "type": "tree",
+          "description": "One folder per configured source: client connection template, environment template, setup notes and any local launcher."
+        },
+        "helpers": {
+          "path": "helpers",
+          "type": "tree",
+          "description": "The owner's setup, registration, credential projection and probe helpers; run by the owner and by machine restore, never on the research path."
+        }
+      }
+    },
+    "secrets": {
+      "nodes": {
+        "source-credentials": {
+          "path": "sources",
+          "track": "local",
+          "recovery": "credential-store",
+          "writer": "owner",
+          "description": "Folder of credential files, one per source: <source>.env, or a JSON key document; a projection of the owner's credential store, never edited by hand."
+        },
+        "client-sessions": {
+          "path": "sessions",
+          "track": "local",
+          "recovery": "re-login",
+          "description": "Folder of saved login sessions of library clients, one subfolder per client."
+        },
+        "session-snapshots": {
+          "path": "snapshots",
+          "track": "local",
+          "recovery": "never-regenerate",
+          "writer": "owner",
+          "description": "Folder of encrypted browser session snapshots with a receipt naming the selected one; readable only by the user and machine that wrote them."
+        }
+      }
+    },
+    "data": {
+      "nodes": {
+        "observations": {
+          "path": "observations",
+          "entry": "{machine}.jsonl",
+          "format": "jsonl",
+          "schema": "skills/market-intel/reference/live-run-schema.json",
+          "protect": true,
+          "description": "One observation per source used in a research run (step 6), appended to this machine's lane; the catalog refresh reads every lane."
+        },
+        "source-checks": {
+          "path": "source-checks.json",
+          "format": "json",
+          "writer": "importer",
+          "protect": true,
+          "description": "Per-source health, dated capability checks and repair observations, keyed by source; recorded by the owner's helpers and merged into the inventory."
+        },
+        "account-inventory": {
+          "path": "account-inventory.json",
+          "format": "json",
+          "writer": "importer",
+          "rebuild": "python config/helpers/account_inventory.py",
+          "description": "Which account and credential projection backs each configured source; never any credential value."
+        },
+        "pending-registrations": {
+          "path": "pending-registrations.md",
+          "format": "md",
+          "writer": "importer",
+          "description": "Sources that setup found but that still need an owner action, such as a signup or a key."
+        },
+        "setup-log": {
+          "path": "setup-log.jsonl",
+          "format": "jsonl",
+          "writer": "importer",
+          "protect": true,
+          "description": "Append-only record of each registration change the owner's setup helper applied, with its result."
+        },
+        "discovery": {
+          "path": "discovery",
+          "nodes": {
+            "discovery-state": {
+              "path": "state.md",
+              "format": "md",
+              "schema": "discovery-state.md.example",
+              "description": "Pending source candidates and the reasons earlier candidates were rejected; read and updated by each catalog refresh."
+            },
+            "discovery-inbox": {
+              "path": "inbox",
+              "entry": "{machine}.jsonl",
+              "format": "jsonl",
+              "writer": "importer",
+              "description": "Unreviewed candidate sources from surface scans, one lane per machine; cleared into the discovery state during a refresh."
+            }
+          }
+        },
+        "reports": {
+          "path": "reports",
+          "type": "tree",
+          "writer": "owner",
+          "protect": true,
+          "description": "Final research and maintenance reports the owner kept, one dated folder per topic with its cited evidence."
+        },
+        "research": {
+          "path": "research",
+          "type": "tree",
+          "writer": "owner",
+          "protect": true,
+          "description": "Working material behind kept research: captures, intermediate runs and analysis, one folder per topic."
+        },
+        "evidence": {
+          "path": "evidence",
+          "type": "tree",
+          "writer": "importer",
+          "protect": true,
+          "description": "Proof behind source checks: account, route and repair captures, one dated folder per operation."
+        },
+        "probes": {
+          "path": "probes",
+          "type": "tree",
+          "writer": "importer",
+          "description": "Raw captures of source probes and reads; superseded once their conclusions land in source checks or evidence."
+        },
+        "maintenance": {
+          "path": "maintenance",
+          "type": "tree",
+          "writer": "owner",
+          "protect": true,
+          "description": "Records of storage and pipeline maintenance: working notes, receipts and preserved history bundles."
+        }
+      }
+    },
+    "optional": ["notes"]
+  },
+  "local": {
+    "nodes": {
+      "inventory": {
+        "path": "inventory.json",
+        "format": "json",
+        "rebuild": "python skills/market-intel/scripts/console.py --refresh",
+        "description": "This machine's snapshot of installed clients and configured sources, merged with source checks; guides setup, never grants readiness."
+      },
+      "github-cache": {
+        "path": "cache/github.json",
+        "format": "json",
+        "rebuild": "python skills/market-intel/scripts/verify_matrix.py",
+        "description": "Cached repository metadata used by catalog verification."
+      },
+      "link-cache": {
+        "path": "cache/links.json",
+        "format": "json",
+        "rebuild": "python skills/market-intel/scripts/l0_verify.py",
+        "description": "Cached link, package and repository checks used by catalog verification, kept for seven days."
+      },
+      "feedback": {
+        "path": "feedback.json",
+        "format": "json",
+        "rebuild": "python skills/market-intel/scripts/feedback-bump.py --out",
+        "description": "Summary of recorded observations per source since the last refresh, read by the next catalog refresh."
+      },
+      "locks": {
+        "path": "locks",
+        "entry": "{lock}.lock",
+        "params": {"lock": "[0-9a-f]{64}"},
+        "description": "Writer locks that serialize updates to one file on this machine."
+      },
+      "scratch": {
+        "path": "scratch",
+        "type": "tree",
+        "description": "Temporary checkouts and working files of a catalog refresh."
+      }
+    }
+  }
+}

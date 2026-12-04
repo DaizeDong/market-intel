@@ -3,8 +3,8 @@
 
 It loads the configuration through skill_config.py (stamp, stored schema, defaults, effective
 schema and the declared cross-field checks), then checks what a schema cannot see: every
-installed source has its tools/<slug>/ templates with an mcpServers object, the companion
-ignores secrets/*.env, and config/registry.json names no absolute path. It never opens a
+installed source has its config/sources/<slug>/ templates with an mcpServers object, the companion
+ignores its credential projections (secrets/sources/), and config/registry.json names no absolute path. It never opens a
 credential, never calls a provider and prints no value; provider access is verified in the
 session that uses the source (reference/host-capabilities.md).
 
@@ -29,10 +29,10 @@ def template_problems(root, tools):
     for index, tool in enumerate(tools):
         if not tool["installed"]:
             continue
-        directory = os.path.join(root, "tools", tool["slug"])
+        directory = os.path.join(root, "config", "sources", tool["slug"])
         for filename in ("claude.json.template", "env.template"):
             if not os.path.isfile(os.path.join(directory, filename)):
-                problems.append("tools[%d] needs tools/<slug>/%s" % (index, filename))
+                problems.append("tools[%d] needs config/sources/<slug>/%s" % (index, filename))
         template = os.path.join(directory, "claude.json.template")
         if os.path.isfile(template):
             try:
@@ -46,17 +46,17 @@ def template_problems(root, tools):
 
 
 def ignores_secrets(root):
-    """True when .gitignore keeps secrets/<slug>.env files out of history."""
+    """True when .gitignore keeps the credential projections (secrets/sources/) out of history."""
     path = os.path.join(root, ".gitignore")
     if not os.path.isfile(path):
         return False
     with open(path, encoding="utf-8", errors="replace") as stream:
         rules = [line.strip() for line in stream if line.strip() and not line.startswith("#")]
-    probe = "secrets/example.env"
+    probe = "secrets/sources/example.env"
     ignored = False
     for rule in rules:
         negate = rule.startswith("!")
-        pattern = rule[1:] if negate else rule
+        pattern = (rule[1:] if negate else rule).lstrip("/")
         if fnmatch.fnmatch(probe, pattern) or fnmatch.fnmatch(probe, pattern.rstrip("/") + "/*") \
                 or fnmatch.fnmatch("example.env", pattern):
             ignored = not negate
@@ -85,8 +85,8 @@ def main(argv=None):
                     "configure an entry with installed=true" if not installed else ""))
     problems = template_problems(root, tools)
     results.append(("templates for installed sources", not problems, "; ".join(problems)))
-    results.append((".gitignore keeps secrets/*.env out of history", ignores_secrets(root),
-                    "add secrets/*.env to the companion .gitignore"))
+    results.append((".gitignore keeps secrets/sources/ out of history", ignores_secrets(root),
+                    "regenerate the companion .gitignore: companion_readme.py <market-intel> <companion>"))
     registry = os.path.join(root, "config", "registry.json")
     text = open(registry, encoding="utf-8", errors="replace").read() if os.path.isfile(registry) else ""
     results.append(("config/registry.json names no absolute path", not any(s in text for s in ABSOLUTE),

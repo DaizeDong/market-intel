@@ -47,4 +47,4 @@ Barrier-route legend (see each shard for detail):
 
 Death-code legend (`⚠ Avoid (dead, D-xxx)` tombstones): D-404 / D-TOS / D-PRICE / D-STALE
 / D-SUPERSEDED. **Canonical semantics + per-code action**: `refresh-protocol.md` Catalog Rule 4
-(skill side) and the companion's `runbooks/sync-with-skill.md` §C (config side). Don't paraphrase here.
+(skill side) and the companion's `notes/runbooks/sync-with-skill.md` §C (config side). Don't paraphrase here.

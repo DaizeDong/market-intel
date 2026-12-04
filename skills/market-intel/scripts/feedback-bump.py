@@ -6,7 +6,7 @@ This script implements two pieces of the refresh-protocol (skills/market-intel/
 reference/refresh-protocol.md):
 
     1. Step -1 (Procedure full sweep): consume every machine lane under
-       metrics/live-runs.jsonl.d/ since the last refresh, bucket entries by `outcome`, and emit the structured
+       the companion observations lanes since the last refresh, bucket entries by `outcome`, and emit the structured
        report that drives the rest of the sweep:
          - hot_domains (Discovery budget x2)
          - forced_recheck_slugs
@@ -31,7 +31,7 @@ Usage:
     python skills/market-intel/scripts/feedback-bump.py
 
     # 90-day catch-up window, dump JSON
-    python skills/market-intel/scripts/feedback-bump.py --since 2026-03-16 --out <absolute-private-companion-report-path>
+    python skills/market-intel/scripts/feedback-bump.py --since 2026-03-16 --out
 
     # actually mutate tool docs (cleanup pass auto-bump)
     python skills/market-intel/scripts/feedback-bump.py --mode bump --since 2026-03-16
@@ -58,7 +58,7 @@ from pathlib import Path
 # --- paths -----------------------------------------------------------------
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config_paths import data_directory
+import config_paths
 from live_run_contract import VALID_OUTCOMES, REVIEW_OUTCOMES, documentation_verified
 from document_io import DocumentError, read_document, replace_document
 import private_inventory
@@ -69,7 +69,7 @@ TOOLS_DIR = REPO_ROOT / "skills" / "market-intel" / "reference" / "tools"
 SKILL = "market-intel"
 
 
-def live_runs_path() -> Path | None:
+def live_runs_path() -> list[Path] | None:
     """The live-run ledger, in the PRIVATE store. None when this skill is uninitialized.
 
     live-runs.jsonl records what happened during REAL research runs, which means it records what
@@ -82,10 +82,13 @@ def live_runs_path() -> Path | None:
     (incident_helper.py) must NOT degrade -- silently dropping a real observation, or worse,
     falling back to a path inside the repo, is the whole bug this boundary exists to close.
 
-    The ledger is a directory of per-machine lanes (`<machine id>.jsonl`); the reader merges all.
+    The ledger is the layout's observations node, one lane per machine (`<machine id>.jsonl`);
+    the reader merges all. None means no companion.
     """
-    d = data_directory()
-    return None if d is None or not d.is_dir() else d / "metrics" / "live-runs.jsonl.d"
+    lay = config_paths.layout()
+    if lay.companion_root(required=False) is None:
+        return None
+    return sorted(path for path, _params in lay.entries("observations"))
 
 LAST_VERIFIED_RE = re.compile(r"^(## Last verified:\s*)(\d{4}-\d{2})\s*$", re.MULTILINE)
 
@@ -113,15 +116,14 @@ def timestamp_utc(value: str) -> datetime:
         raise ValueError("timestamp is outside the supported UTC range") from exc
 
 
-def load_live_runs(path: Path, since: str) -> list[dict]:
-    """Read every lane in live-runs.jsonl.d/, tolerate UTF-8 BOM, and filter by ts >= since.
+def load_live_runs(lanes: list[Path], since: str) -> list[dict]:
+    """Read every observations lane, tolerate UTF-8 BOM, and filter by ts >= since.
 
     Malformed lines become explicit unknown events. A damaged ledger must not
     produce an empty, clean report or expose raw values in an error message.
     """
-    lanes = sorted(path.glob("*.jsonl")) if path.is_dir() else []
     if not lanes:
-        print(f"WARN: no live-run lanes found in {path}", file=sys.stderr)
+        print("WARN: no live-run lanes found in the observations node", file=sys.stderr)
         return []
 
     entries: list[dict] = []
@@ -562,8 +564,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     p.add_argument(
         "--out",
+        nargs="?",
+        const="",
         default=None,
-        help="Optional report path inside the PRIVATE versioned companion.",
+        help="Save the JSON report: alone, to the machine-local feedback node; with a path, there.",
     )
     return p.parse_args(argv)
 
@@ -581,9 +585,9 @@ def main(argv: list[str] | None = None) -> int:
         return 64
 
     destination = None
-    if args.out:
+    if args.out is not None:
         try:
-            destination = private_inventory.resolve_destination("reports/feedback.json", path=args.out)
+            destination = private_inventory.resolve_destination("feedback", path=args.out or None)
         except private_inventory.InventoryError as exc:
             print(f"ERROR: report destination refused: {exc}", file=sys.stderr)
             return 2
@@ -618,14 +622,14 @@ def main(argv: list[str] | None = None) -> int:
         print_bump_results(results)
         report["bump_results"] = results
 
-    if args.out:
+    if args.out is not None:
         try:
             saved = private_inventory.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",
-                                                 "reports/feedback.json", destination)
+                                                 "feedback", destination)
         except private_inventory.InventoryError as exc:
             print(f"ERROR: report persistence failed: {exc}", file=sys.stderr)
             return 2
-        print(f"\nReport written; PRIVATE companion {saved.repository.name}")
+        print(f"\nReport written; node {saved.where}")
 
     # exit-code policy:
     #   2 if P2 trigger fires (highest priority signal)

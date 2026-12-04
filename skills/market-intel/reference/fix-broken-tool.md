@@ -8,7 +8,7 @@ into a permanent matrix improvement plus a feedback-loop record, without silent 
 
 ---
 
-## 1. Log to the live-run ledger (`<data>/metrics/live-runs.jsonl.d/<machine id>.jsonl`, PRIVATE store, not this repo)
+## 1. Log to the live-run ledger (`data/observations/<machine id>.jsonl`, PRIVATE store, not this repo)
 
 Use the incident helper to append one record through the PRIVATE
 destination and its locked update transaction. Never append by shell redirection.
@@ -108,14 +108,14 @@ discovery establishes that no companion is configured.
 For a resolved companion, run its checker without reading or printing secret values:
 
 ```
-python "<resolved-companion>/scripts/sync-check.py"
+python "<resolved-companion>/config/helpers/sync-check.py"
 ```
 
 A missing checker or failed command is an unresolved synchronization gap.
 
 Step 3 creates the retained tool-card tombstone used by **bucket C** ("Config points to a
 skill doc tombstoned `⚠ Avoid (dead, D-xxx)`"). Inspect the actual report and follow the
-resolved companion's `runbooks/sync-with-skill.md` §C. Preserve versioned retirement and
+resolved companion's `notes/runbooks/sync-with-skill.md` §C. Preserve versioned retirement and
 replacement metadata. Update configured install state before changing its dependent host
 configuration, and handle credentials under the selected storage and rotation policy. A
 catalog retirement alone does not authorize deleting credentials or changing a live host.
