@@ -7,7 +7,7 @@ Research works without a companion, using whatever tools the host exposes. The c
 ## First Setup
 
 <!-- generated:config-setup -->
-Discovery: `--config-dir`, then `MARKET_INTEL_CONFIG`, then `MARKET_INTEL_DATA_DIR` when it ends in `data`, then a proven sibling `market-intel-config`.
+Discovery: `--config-dir`, then `MARKET_INTEL_CONFIG`, then a proven sibling `market-intel-config`; `MARKET_INTEL_DATA_DIR` is retired and refused.
 
 ```bash
 python skills/market-intel/scripts/config_cli.py init --config-dir <private-clone>
